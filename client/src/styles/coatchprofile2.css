@@ -1,0 +1,543 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+  background: url("../images/back1.jpg") no-repeat center center fixed;
+  background-size: cover;
+  direction: ltr;
+}
+
+.container {
+
+  display: flex;
+  height: 100vh;
+}
+
+.container1 {
+
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+
+  background-color: rgba(61, 107, 77, 0.558);
+
+  background-size: cover; /* تنظیم اندازه تصویر */
+  color: #fff;
+  margin-top: 30px;
+  margin-right: 20px;
+  margin-bottom: 27px;
+  padding-top: 24px;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.sidebar7 {
+  direction: ltr;
+  width: 17%;
+  background-color: rgba(61, 107, 77, 0.558);
+  color: #fff;
+  margin-top: 30px;
+  margin-right: 20px;
+  margin-bottom: 27px;
+  padding-top: 24px;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+ 
+  gap: 26px;
+  border-radius: 20px;
+  font-size: 16px;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.sidebar7 a {
+  direction: rtl;
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.01);
+}
+
+.main {
+  direction: rtl;
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.main1 {
+  width: 80%;
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin: 0;
+}
+
+.cardd26 {
+  position: relative; /* اطمینان از موقعیت‌بندی درست */
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 0;
+  width: 100%;
+  height: 88%;
+  overflow-y: auto;
+
+  background-image: url('../images/Background.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+
+}
+
+
+
+
+.slam{
+  direction: rtl;
+  background-color: #fff;
+  border-radius: 10px;
+  height: 10%;
+  display: flex;
+  justify-content: space-between;
+  gap: 100px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 1px;
+}
+
+.slam .left{
+  display: flex;
+  flex-direction: row-reverse;
+  margin-left: 15px;
+  font-weight: bold;
+  gap: 50px;
+  padding-right: 30px;
+}
+
+.slam .right{
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  padding-left: 30px;
+}
+
+.slam .left span{
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.topbar .left span {
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.topbar .right {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}
+
+.topbar .left {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.coach-photo img {
+  background-color: #e67e22;
+  width: 50%;
+  border-radius: 12px;
+  justify-content: end;
+}
+
+.coach-details h1 {
+  color: #e67e22;
+  margin-bottom: 15px;
+}
+
+.features-list {
+  list-style: none;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.features-list li {
+  margin-bottom: 10px;
+}
+
+.contract-box {
+  background-color: #e0f7dc;
+  color: #2e7d32;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.equipment-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.note {
+  font-size: 17px;
+  color: #444;
+  line-height: 2;
+  margin-top: 20px;
+  width: 100%;
+  background-color: #e67e22;
+}
+
+.con {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 94%;
+  background-color: rgba(223, 229, 225, 0.89);
+  position: relative;
+  z-index: 1;
+}
+
+.con1 {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 94%;
+  background-color: rgba(223, 229, 225, 0.89);
+  position: relative;
+  z-index: 1;
+}
+
+
+.underbox {
+  display: flex;
+  flex-direction: row;
+}
+
+.center-section {
+  display: flex;
+  flex-direction: row;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.left .col{
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
+.leftt1{
+
+  display: flex;
+  flex-direction: column;
+   width: 45%;
+   gap: 12%
+} 
+
+.leftt1 img{
+  width: 99%;
+}
+
+.paeench{
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 5%;
+  padding-right: 5%;
+}
+
+.vasat{
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 30%;
+}
+
+.vasat img{
+   width: 2rem;
+ 
+}
+
+.rightt{
+ 
+  width: 55%;
+  gap: 20%;
+  display: flex;
+  flex-direction: column;
+ align-items: end;
+}
+
+.oodd h1{
+  color: #e67e22;
+  padding-left: 60px;
+  direction: rtl;
+}
+
+.oodd p{
+  
+
+  direction: rtl;
+}
+
+
+.bala {
+ display: flex;
+ flex-direction: row;
+ justify-content: flex-end;
+}
+.rast5{
+  width: 250px;
+}
+
+.rast5 h2{
+ background-color: #0f431f;
+ 
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ color: #fff;
+ border-radius: 30px;
+}
+
+.rast5 h4{
+  
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  
+ }
+
+ .chap5{
+    display: flex;
+    flex-direction: row;
+    gap: 100%;
+ }
+
+.wecdqq{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+}
+
+.wecdqq img{
+
+    width: 3rem;
+}
+
+
+
+
+@media (max-width: 600px) {
+
+
+
+}
+
+
+.pa2 .pva img {
+  width: 330px; /* تغییر سایز تصاویر */
+  height: auto;
+  object-fit: contain;
+}
+
+/* Tooltip سکه‌ها */
+.pva {
+  position: relative;
+}
+
+
+/* Badge سکه‌ها */
+.coin-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid #FFD700;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: coinPulse 2s infinite;
+}
+
+.coin-badge:hover {
+  transform: scale(1.2);
+  background: rgba(255, 215, 0, 0.3);
+}
+
+@keyframes coinPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+
+
+/* Badge سکه‌ها - نسخه بهبود یافته */
+.coin-badge {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: coinFloat 3s ease-in-out infinite, coinGlow 2s ease-in-out infinite;
+  box-shadow: 
+    0 4px 15px rgba(255, 215, 0, 0.4),
+    0 0 20px rgba(255, 165, 0, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  z-index: 10;
+}
+
+.coin-badge::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, #FFD700, #FFA500, #FF8C00, #FFD700);
+  border-radius: 50%;
+  z-index: -1;
+  animation: rotateGradient 3s linear infinite;
+  opacity: 0.7;
+}
+
+.coin-badge::after {
+  content: '🪙';
+  position: absolute;
+  font-size: 1.4rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.coin-badge:hover::after {
+  opacity: 1;
+}
+
+.coin-badge span {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+  position: relative;
+}
+
+.coin-badge:hover {
+  transform: scale(1.25) rotate(10deg);
+  box-shadow: 
+    0 6px 25px rgba(255, 215, 0, 0.6),
+    0 0 30px rgba(255, 165, 0, 0.5),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  background: linear-gradient(135deg, #FFA500 0%, #FF8C00 50%, #FF6347 100%);
+}
+
+@keyframes coinFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes coinGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 4px 15px rgba(255, 215, 0, 0.4),
+      0 0 20px rgba(255, 165, 0, 0.3),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+      inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  }
+  50% { 
+    box-shadow: 
+      0 4px 25px rgba(255, 215, 0, 0.7),
+      0 0 40px rgba(255, 165, 0, 0.5),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+      inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  }
+}
+
+@keyframes rotateGradient {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}

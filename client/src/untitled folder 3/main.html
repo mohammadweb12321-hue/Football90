@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>پروفایل مربی - فیروز کریمی</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      background: url('https://img.freepik.com/free-vector/green-grass-soccer-field-texture_1017-14516.jpg') no-repeat center center fixed;
+      background-size: cover;
+      direction: rtl;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: rgba(28, 63, 38, 0.95);
+      color: #fff;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .main {
+      flex-grow: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 20px;
+    }
+
+    .topbar .right span,
+    .topbar .left span {
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 30px;
+    }
+
+    .coach-photo img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .coach-details h1 {
+      color: #e67e22;
+      margin-bottom: 15px;
+    }
+
+    .features-list {
+      list-style: none;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .features-list li {
+      margin-bottom: 10px;
+    }
+
+    .contract-box {
+      background-color: #e0f7dc;
+      color: #2e7d32;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      width: fit-content;
+      margin-bottom: 20px;
+    }
+
+    .equipment-img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .note {
+      font-size: 14px;
+      color: #444;
+      line-height: 2;
+      margin-top: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <a href="#">🏠 صفحه اصلی</a>
+      <a href="#">👤 پروفایل مربی</a>
+      <a href="#">📊 لیگ‌های من</a>
+      <a href="#">📋 تمرین و تاکتیک</a>
+      <a href="#">🏋️‍♂️ کمپ تمرینی</a>
+      <a href="#">🧍 بازیکنان</a>
+      <a href="#">🎓 مربی</a>
+      <a href="#">🛒 فروشگاه</a>
+      <a href="#">💬 پشتیبانی</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <!-- Topbar -->
+      <div class="card topbar">
+        <div class="right">
+          <span>نام تیم: سی تی</span>
+          <img src="https://upload.wikimedia.org/wikipedia/en/3/3e/Paris_Saint-Germain_F.C..svg" width="30">
+        </div>
+        <div class="left">
+          <span>🪙 1,293,000</span>
+          <span>🎁 47 اسکناس</span>
+          <span>📈 آمار</span>
+          <span>📝 ثبت‌نام در کاپ حذف</span>
+        </div>
+      </div>
+
+      <!-- Profile Info -->
+      <div class="card">
+        <div class="profile-grid">
+          <div class="coach-photo">
+            <img src="/43dTsdAd06GgymszsvqoLmJI6UVlw6wJle33K3kI (1)/فیروز-کریمی.png" alt="فیروز کریمی">
+          </div>
+          <div class="coach-details">
+            <h1>فیروز کریمی</h1>
+            <ul class="features-list">
+              <li>👤 تمرین اختصاصی: <strong>۱ بازیکن در روز</strong></li>
+              <li>🧑‍🤝‍🧑 تمرین گروهی: <strong>هر ۶ روز یک‌بار</strong></li>
+              <li>📋 تاکتیک و ترکیب: <strong>۱ ترکیب</strong></li>
+            </ul>
+            <div class="contract-box">
+              🕒 قرارداد: دائمی | تمدید: ثبت شده
+            </div>
+            <img class="equipment-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Agility_training_equipment.jpg/800px-Agility_training_equipment.jpg" alt="تجهیزات تمرین">
+            <div class="note">
+              <p>تمرین اختصاصی: برای افزایش ویژگی‌های خاص بازیکن استفاده می‌شود.</p>
+              <p>تمرین گروهی: ویژگی‌هایی به گروه بازیکنان اضافه می‌کند.</p>
+              <p>تاکتیک و ترکیب: امکان تنظیم ترکیب و چینش تیم فراهم می‌شود.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

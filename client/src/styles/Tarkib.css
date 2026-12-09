@@ -1,0 +1,557 @@
+.balsd{
+    display: flex;
+    background-color: rgb(45, 54, 41);
+    width: 50%;
+    
+}
+
+.cadrd23{
+    display: flex;
+    flex-direction: row-reverse;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+    gap: 0px;
+    width: 100%;
+    height: 88%;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+/* اصلاح اصلی balsd */
+.balsd {
+    display: flex;
+    background-color: rgb(45, 54, 41);
+    width: 100%;
+    min-height: 700px;
+}
+
+.balsd img{
+    width: 20px;
+}
+
+.bala1{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    
+    align-items: end;
+}
+
+/* aval1 و aval3 ارتفاع ثابت */
+.aval1, .aval3 {
+    height: auto;
+    min-height: 700px;
+    overflow-y: auto;
+}
+
+
+
+.aval1{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+    width: 22%;
+    gap: 20px;
+    background-color:#082e29;
+    padding-top: 10px;
+
+}
+/* تنظیم aval2 برای نمایش زمین فوتبال در وسط */
+.aval2 {
+    width: 56%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* کانتینر زمین فوتبال با اندازه ثابت */
+.aval2 > div {
+    width: 100%;
+    height: 600px;
+    position: relative;
+    background-color: #1a4d2a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* تصویر زمین فوتبال */
+.aval2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.aval3{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+    width: 22%;
+    gap: 200px;
+    background-color:#082e29;
+   
+}
+
+
+.players-list-container {
+    margin: 20px 0;
+    padding: 15px;
+    
+    border-radius: 8px;
+  }
+  
+  .players-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .player-item {
+    flex-direction: row-reverse;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    color: white;
+    border-radius: 5px;
+  }
+  
+  .player-number {
+    font-weight: bold;
+    color: #eee5e4;
+    min-width: 10px;
+  }
+  
+  .player-position {
+    background-color: #3498db;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 0.6em;
+  }
+
+  .aval3{
+    overflow-x: scroll;
+  }
+
+  .questions-container {
+    width: 100%; /* عرض کامل صفحه */
+    max-width: 600px; /* حداکثر عرض برای دسکتاپ */
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  .question-box {
+    margin-bottom: 20px;
+    padding: 1px;
+    background-color: #b3b0b0; /* رنگ نقره‌ای/خاکستری روشن */
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+   width: 150px;
+  }
+  
+  .question-text {
+    font-size: 17px;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #333;
+  }
+  
+  .options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    overflow-y: hidden;
+    overflow-x: hidden;
+  }
+  
+  .option-btn {
+    padding: 5px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+  
+  .yes-btn {
+   width: 6px;
+    color: rgb(24, 23, 23);
+  }
+  
+  .no-btn {
+    width: 6px;
+    color: rgb(5, 5, 5);
+  }
+  
+  .option-btn:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+
+
+
+  /* بخش انتخاب ترکیب */
+.formation-section {
+  background-color: #b9b3b3; /* رنگ نقره‌ای/خاکستری روشن */
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: white;
+  }
+  
+  .formation-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    padding: 1px;
+    background-color: #b3b0b0; /* رنگ نقره‌ای/خاکستری روشن */
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+   width: 150px;
+  }
+  
+  .formation-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    background-color: #b3b0b0; /* رنگ نقره‌ای/خاکستری روشن */
+    color: rgb(35, 32, 32);
+    border: none;
+    width: 100px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+ 
+  
+  .player-roles {
+    margin-top: 20px;
+    background-color: #1189ec;
+  }
+  
+  .role-group {
+    margin-bottom: 15px;
+  }
+  
+  .role-group h5 {
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+  
+  .player-role-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background-color: #444;
+    margin-bottom: 8px;
+    border-radius: 5px;
+  }
+  
+  .player-role-item label {
+    margin-left: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+  
+  .player-role-item input[type="checkbox"] {
+    margin-left: 5px;
+    cursor: pointer;
+  }
+
+
+
+
+  .state-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+  }
+  
+  .state-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: center
+  }
+  
+  .state-item {
+   height: 20px;
+    width: 96%;
+    flex: 1;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   
+    background-color: #cec3c3;
+  }
+  
+  .state-item h3 {
+    font-size: 13px;
+    margin-top: 0;
+    color: #333;
+  }
+  
+  .save-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1189ec;
+    color: white;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+  
+    align-self: flex-end;
+  }
+  
+  .save-button:hover {
+    background-color: #45a049;
+  }
+
+  .aval1{
+    overflow-y: scroll;
+    overflow-y: scroll;
+  }
+
+
+
+
+
+  .dov1 {
+    width: 100%;
+    height: 30%;
+   
+
+    color: rgb(12, 11, 11);
+    font-family: sans-serif;
+    width: 350px;
+  }
+
+
+  
+  
+  .title {
+    color: rgb(237, 152, 24); /* متن نارنجی */
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: start;
+    direction: rtl;
+  }
+  
+  .list p {
+    direction: rtl;
+    margin: 0;
+    font-size: 16px;
+    color: #1a1818;
+    padding-right: 1rem;
+   margin-top: 1rem;
+   margin-bottom: 1rem;
+  }
+  
+
+
+
+  .swap-section {
+    color: rgb(237, 152, 24); /* متن نارنجی */
+    font-size: 1.5rem;
+    font-weight: bold;
+   direction: rtl;
+    padding: 10px;
+   
+    
+    margin-bottom: 10px;
+    text-align: start;
+  }
+  .swap-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .swap-row {
+    display: flex;
+    gap: 20px;
+  }
+  .swap-item {
+    
+    padding: 10px;
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+   
+   
+  }
+  .btn-green {
+    background-color: #2a7c3f;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    margin-bottom: 8px;
+   
+    cursor: pointer;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  .btn-red {
+    background-color: #b33f4a;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  .select-field {
+    width: 100%;
+    padding: 5px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+  }
+  .buttons-row {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .save-btn, .clear-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+  .save-btn {
+    background-color: #2857a7;
+    color: white;
+  }
+  .clear-btn {
+    background-color: #dc3545;
+    color: white;
+  }
+
+
+
+
+  .bala1{
+    overflow-y: scroll;
+    overflow-x: scroll;
+  }
+
+
+
+
+ 
+  .layout-container{
+
+    align-items: end;
+    justify-content: end;
+    display: flex;
+    height: 100vh;
+    width: 100%;
+  }
+  
+  /* مربی سمت راست - عرض 20% و طول 100% */
+  .coach-image {
+    width: 20%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    /* عکس مربی را خودتان با یکی از روش‌های زیر اضافه کنید:
+       - در CSS: background-image: url('/مسیر/عکس.jpg');
+       - یا در JSX به صورت استایل inline 
+    */
+  }
+  
+  /* بخش نارنجی کنار مربی */
+  .status-panel {
+    width: 100%;
+   
+    padding: 10px;
+    color: #cc820c;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    gap: 8px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  
+  /* بخش توضیحات مشکی */
+  .info-section {
+    flex-grow: 1;
+    background-color: white;
+    color: black;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  
+  .status-item{
+    display: flex;
+    flex-direction: row-reverse;
+   
+    
+  }
+
+   
+  .status-item span{
+   color: #0e0c0c;
+  }
+
+  .dasak{
+    width: 150px;
+    background-color: #c6baba;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .dasak h4{
+    font-size: 13px;
+  }
+
+  .fdsq{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #c6baba;
+  }
+
+  .qrw{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }

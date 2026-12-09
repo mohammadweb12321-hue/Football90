@@ -1,0 +1,327 @@
+.slam {
+    direction: rtl;
+    background-color: #fff;
+    border-radius: 10px;
+    min-height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+    position: relative;
+    padding: 10px 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .slam .left {
+    display: flex;
+    flex-direction: row-reverse;
+    margin-left: 15px;
+    font-weight: bold;
+    gap: 30px;
+    align-items: center;
+    flex: 1;
+    justify-content: flex-start;
+  }
+  
+  .slam .right {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  
+  .slam .left span {
+    margin-left: 8px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  
+  /* استایل آیتم‌های هدر */
+  .slam .left > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .slam .left img {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  /* استایل عکس تیم */
+  .slam .col1 img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #16a34a;
+  }
+  
+  /* استایل آیتم‌های راست */
+  .slam .right .va {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  
+  .slam .right .va:hover {
+    transform: scale(1.1);
+  }
+  
+  /* ===== ریسپانسیو تبلت ===== */
+  @media (max-width: 1024px) {
+    .slam {
+      padding: 10px 15px;
+    }
+  
+    .slam .left {
+      gap: 20px;
+    }
+  
+    .slam .left img {
+      width: 30px;
+      height: 30px;
+    }
+  
+    .slam .col1 img {
+      width: 40px;
+      height: 40px;
+    }
+  
+    .slam .left span {
+      font-size: 0.85rem;
+    }
+  }
+  
+  /* ===== ریسپانسیو موبایل عمودی ===== */
+  @media (max-width: 768px) {
+    .slam {
+      flex-direction: column;
+      flex-wrap: wrap;
+      padding: 12px 10px;
+      gap: 12px;
+      min-height: auto;
+    }
+  
+    .slam .left {
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      width: 100%;
+      padding-right: 0;
+    }
+  
+    .slam .left > div {
+      font-size: 0.8rem;
+    }
+  
+    .slam .left img {
+      width: 28px;
+      height: 28px;
+    }
+  
+    .slam .col1 img {
+      width: 35px;
+      height: 35px;
+    }
+  
+    .slam .left span {
+      font-size: 0.75rem;
+      white-space: normal;
+    }
+  
+    .slam .right {
+      width: 100%;
+      justify-content: center;
+      padding-left: 0;
+      gap: 20px;
+    }
+  
+    .slam .right .va div {
+      font-size: 1.2rem;
+    }
+  
+    .slam .right .va h5 {
+      font-size: 0.65rem !important;
+    }
+  }
+  
+  /* ===== ریسپانسیو موبایل کوچک ===== */
+  @media (max-width: 480px) {
+    .slam {
+      padding: 10px 8px;
+      gap: 8px;
+    }
+  
+    .slam .left {
+      gap: 10px;
+    }
+  
+    .slam .left > div {
+      font-size: 0.7rem;
+    }
+  
+    .slam .left img {
+      width: 24px;
+      height: 24px;
+    }
+  
+    .slam .col1 img {
+      width: 30px;
+      height: 30px;
+    }
+  
+    .slam .left span {
+      font-size: 0.7rem;
+    }
+  
+    .slam .right {
+      gap: 12px;
+    }
+  
+    .slam .right .va div {
+      font-size: 1.1rem;
+    }
+  
+    .slam .right .va h5 {
+      font-size: 0.6rem !important;
+    }
+  }
+  
+  /* ===== موبایل افقی (landscape) ===== */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .slam {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      padding: 5px 15px;
+      gap: 8px;
+      min-height: 50px;
+    }
+  
+    .slam .left {
+      gap: 12px;
+    }
+  
+    .slam .left img {
+      width: 25px;
+      height: 25px;
+    }
+  
+    .slam .col1 img {
+      width: 30px;
+      height: 30px;
+    }
+  
+    .slam .left span {
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+  
+    .slam .right {
+      gap: 10px;
+    }
+  
+    .slam .right .va div {
+      font-size: 1.2rem;
+    }
+  
+    .slam .right .va h5 {
+      display: none; /* در حالت افقی متن مخفی شود */
+    }
+  }
+  
+  /* ===== کانتینر اصلی ===== */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+  }
+  
+  .kenar {
+    width: 250px;
+    background-color: rgba(61, 107, 77, 0.558);
+    background-size: cover;
+    color: #fff;
+    margin-top: 30px;
+    margin-right: 20px;
+    margin-bottom: 27px;
+    padding-top: 24px;
+    padding-right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 20px;
+    font-size: 16px;
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    transition: transform 0.3s ease;
+  }
+  
+  .kenar a {
+    direction: rtl;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.01);
+  }
+  
+  .card92 {
+    display: flex;
+    flex-direction: row-reverse;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    gap: 0px;
+    width: 100%;
+    height: 88%;
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+  
+  .container1 {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+  
+  .con1 {
+    display: flex;
+    flex-direction: row-reverse;
+    width: 100%;
+  }
+  
+  .main1 {
+    flex: 1;
+  }
+  
+  /* ریسپانسیو سایدبار */
+  @media (max-width: 1024px) {
+    .profile-grid {
+      grid-template-columns: 250px 1fr;
+      gap: 15px;
+    }
+  
+    .kenar {
+      width: 200px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .profile-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .kenar {
+      width: 100%;
+      margin-right: 0;
+      margin-top: 0;
+      position: static;
+    }
+  }

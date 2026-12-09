@@ -1,0 +1,876 @@
+
+/*سایز موبایل عمودی پ*/
+
+@media screen and (min-height:768px){
+  .togle-btn{
+    display: none;
+  }
+
+  .sidebarr{
+    transform: translateX(o);
+  }
+ 
+     .oodd h1{
+  color: #307d59;
+  padding-left: 60px;
+  direction: rtl;
+
+}
+
+}
+
+/*سایز موبایل اقفی پ*/
+
+@media (max-height: 400px) {
+  .background-main {
+    background-image: url('../images/عکس-صفحه-اصلی-با-موبایل\ 2.jpg'); /* موبایل */
+  }
+
+  .body h1{
+    font-size: 3px;
+  }
+
+  .footer{
+    gap: 2rem;
+    background-color: #2a2a72;
+    display: flex;
+    flex-direction: column;
+   
+}
+.sdf{
+  background-color: #2a2a72;
+  display: flex;
+  flex-direction: column;
+}
+
+.righttt{
+
+  width: 55%;
+  gap: 4%;
+  display: flex;
+  flex-direction: column;
+  
+ 
+}
+
+.leftt{
+
+  display: flex;
+  flex-direction: column;
+  width: 45%;
+  
+} 
+
+.leftt img{
+  width: 100%;
+  height: 100%;
+  
+}
+
+.oodd{
+  background-color: aqua;
+}
+ 
+    .oodd h1{
+  color: rgb(187, 255, 0);
+  padding-left: 6px;
+  direction: rtl;
+  background-color: #2a2a72;
+  font-size:  20px;
+}
+
+   .oodd p{
+  color: #307d59;
+  padding-left: 60px;
+  direction: rtl;
+  background-color: rgb(187, 255, 0);
+  font-size:  10px;
+}
+
+.rast5 h3{
+  font-size: 8px;
+}
+
+.kwnwedwj h5{
+  font-size: 8px;
+  
+}
+
+.kwnwedwj img{
+  width: 1.5rem;
+  
+}
+.oodd{
+
+}
+
+.vasat{ 
+  padding-left: 15px;
+
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 25%;
+  align-items: center;
+  
+
+}
+
+.vasat img{
+   width: 1.5rem;
+ 
+}
+
+.paeen{
+
+}
+
+.ldlsd{
+  
+ 
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.dcsdcd{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  
+}
+
+.dccdcdas{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  
+}
+
+.dcsdcd h3{
+
+  font-size: 7px;
+}
+
+.dcsdcd p{
+
+  font-size: 7px;
+}
+
+.dccdcdas h3{
+  font-size: 7px;
+}
+
+.dccdcdas p{
+  font-size: 7px;
+}
+
+.paeen h6{
+  font-size: 7px;
+}
+
+.paeench h3{
+  font-size: 5px;
+}
+
+.card24 {
+  display: flex;
+  flex-direction: row-reverse;
+  background: linear-gradient(90deg, #2196f3 0%, #536dfe 50%, #7b1fa2 100%);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  height: 88%;
+  overflow-y: auto;
+  overflow-x: auto;
+ 
+}
+
+.card24 img{
+     width: 40%;
+    height: 80%;
+    padding-right: 10px;
+   
+    top: 0%;
+  }
+
+  .card24 h1{
+    font-size: 10px;
+    width: 100px;
+    height: 50px;
+    background-color: rgb(218, 167, 37);
+    border-radius: 10px;
+    padding: 6px;
+    margin-top: 10px;
+    align-items: center;
+    justify-content: center;
+    border: solid 1px #161717;
+ }
+
+  
+
+.fdeasdw{
+  border-radius: 15px;
+   display: flex;
+   direction: rtl;
+   padding-bottom: 10px;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    color: #161717;
+    background-color: #3cc441;
+    border: solid 0.5px #161717;
+ }
+
+  .ssk h3{
+   font-size: 0.8rem;
+  }
+
+  .ssk h4{
+ font-size: 0.6rem;
+  }
+
+  .eiked{
+ 
+  }
+
+  .eiked h1{
+    
+    font-size:  1.1rem;
+  }
+
+  .eiked h4{
+   
+    font-size: 1rem;
+  }
+
+  .eiked h5{
+    
+    font-size: 0.9rem;
+  }
+
+  .sasdfdfewqq p{
+     font-size: 1rem;
+  }
+
+   .ssccx {
+    visibility: hidden;
+  }
+
+   .tamba{
+ 
+}
+
+.pss{
+
+  padding-top: 15px;
+  padding-right: 15px;
+}
+
+.pasdpa{
+  
+  direction: ltr;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+}
+
+.pasdpa h4{
+ background-color: rgb(0, 110, 255);
+ padding: 0px;
+ border-radius: 10px;
+ font-size: 0.7rem;
+}
+
+.pasdpa h6{
+color: #fff;
+  font-weight: bolder;
+   font-size: 0.6rem;
+
+ }
+
+ .pasdpa {
+color: #fff;
+  font-weight: bolder;
+   font-size: 0.6rem;
+
+ }
+
+.cljlcs{
+  align-items: center;
+  justify-self: end;
+  direction: rtl;
+  width: 15%;
+  background-color: #e67e22;
+  border-radius: 10px;
+  padding: 0px;
+  font-weight: bold;
+  font-size: 0.6rem;
+}
+
+
+
+.lkdsa {
+  width: 4rem;
+    padding: 0;
+    background-color: #6c757d;  /* خاکستری */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  
+
+}
+
+.lkdsa h6{
+ font-size: 0.5rem;
+   
+}
+
+
+/* حالت group */
+.lkdsa.group {
+    background-color: #007bff;  /* آبی */
+}
+
+/* حالت hover برای هر دو */
+.lkdsa:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+
+.cwcoclcmej{
+  border-radius: 5px;
+  padding: 30px;
+  width: 80%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(90deg, #2196f3 0%, #536dfe 50%, #2f33a9 100%);
+  justify-content: space-between;
+}
+
+.cwcoclcmej label{
+ font-weight: bolder;
+}
+
+.cwcoclcmej meter{
+  width: 100%;
+  height: 20px;
+ }
+
+.sdscha{
+  padding: 4%;
+  margin-right: 20rem;
+  display: flex;
+  flex-direction: row-reverse;
+  width: 50%;
+ 
+}
+
+.jkwdxqwd{
+  display: flex;
+  flex-direction: row;
+  gap: 5%;
+}
+
+
+.tampa {
+  width: 100%;
+  height: 50%;
+  background-color: rgba(36, 36, 36, 0.7); /* نوک مدادی با شفافیت 70% */
+}
+
+
+.tampa h5{
+display: flex;
+ justify-content: end;
+ color: #fff;
+ margin-right: 2%;
+}
+
+.asas{
+  display: flex;
+  flex-direction: row-reverse;
+  font-size: 0.8rem;
+}
+
+
+.sa{
+   
+  padding-top: 30px;
+  gap: 0px;
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 60%;
+}
+
+
+
+
+.sa .baraa, .sa .bachaa {
+  padding-bottom: 50px;
+  padding-right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 26%;
+  width: 50%;
+}
+
+.sa .baraa h3,
+.sa .bachaa h3 {
+  font-weight: bolder;
+  font-size: 0.7rem;
+  color: #ece2e2;
+  padding-left: 100px;
+}
+
+.wecdqq {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end; /* متن و تصویر به سمت راست */
+}
+
+.wecdqq h3 {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap; /* متن در یک خط */
+  flex-shrink: 0;
+  font-size: 0.7rem;
+}
+
+.wecdqq img {
+  max-height: 1rem;  /* اندازه تصاویر مناسب */
+  width: auto;
+}
+
+
+
+.pa2{
+  overflow-y: scroll;
+  
+  display: flex;
+  flex-direction: row-reverse;
+  height: 40%;
+  width: 100%;
+  gap: 50px;
+  
+
+}
+
+.pva{
+
+  height: 80px;
+}
+
+.pva h5{
+  font-size: 1rem;
+  color: #e0f7dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f431f;
+  border:  1.2px solid #78b12e;
+  width: 100rem;
+  border-radius: 30px;
+}
+
+.pva img{
+  width: 0.2rem;
+  }
+
+  .dsfa{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 30%;
+}
+
+.dsfa h2{
+  color: #000000;
+  display: flex;
+  font-weight: bold;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.sada{
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+
+}
+
+.sada h1{
+  color: #dc7b27;
+  font-weight: bolder;
+font-size: 1rem;
+
+}
+
+
+
+.sada img{
+  width: auto;
+  height: 5rem; /* یا هر مقدار دلخواه */
+  display: block;
+  margin: 0 auto;
+}
+
+.lkjk{
+   display: flex;
+   justify-content: space-between;
+   gap: 10px;
+ 
+   align-items: center;
+   height: 50%;
+}
+
+.rewards{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+ gap: 0.6rem;
+ color: #000000;
+}
+
+
+.rewards img{
+  width: 30px;
+  height: 30px;
+}
+
+.reward-item{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem; 
+  font-size: large;
+  
+  font-size: 1rem;
+}
+
+
+.reward-item h6{
+ 
+  font-size: 0.5rem;
+}
+
+.reward-item h4{
+ 
+  font-size: 0.5rem;
+}
+
+.reward-item img{
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.dsfa img{
+  transform: rotate(90deg);
+  width: auto;
+  height: 200px; /* یا هر مقدار دلخواه */
+  display: block;
+  margin: 0 auto;
+}
+
+
+.adfsd{
+  
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid green; /* بوردر سبز */ 
+  border-radius: 60px;
+}
+
+.table th {
+  background-color: #e6f4e6; /* سبز خیلی روشن (سفید مایل به سبز) */
+  color: rgb(136, 195, 128);
+  padding: 0.1rem;
+  border-bottom: 2px solid green; /* خط فقط بین تی هد و تی بادی */
+  text-align: center;
+}
+
+.table td {
+  padding: 0.1rem;
+  text-align: center;
+  border-bottom: none; /* حذف بوردرد داخلی تی بادی */
+}
+
+/* رنگ پس‌زمینه ردیف‌های tbody یکی در میان */
+.table tbody tr:nth-child(odd) {
+  background-color: rgb(136, 195, 128);
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #e6f4e6; /* سبز خیلی روشن (سفید مایل به سبز) */
+}
+
+
+.ssdez{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ssdez h3{
+ font-size: 0.9rem;
+}
+
+
+
+.pa2{
+  background-color: #e67e22;
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 90%;
+ justify-content: center;
+ align-items: center;
+}
+
+.pva{
+  height: 100%;
+  background-color: #aeacac;
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pra{
+  height: 100%;
+  
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pva img{
+  height: 100%;
+  
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pra img{
+  height: 520px;
+
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pra h5{
+  display: flex;
+  color: #e0f7dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f431f;
+  border:  1.2px solid #78b12e;
+  width: 230px;
+  border-radius: 30px;
+}
+
+.pva h5{
+  display: flex;
+  color: #e0f7dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f431f;
+  border:  1.2px solid #78b12e;
+  width: 230px;
+  border-radius: 30px;
+}
+
+.left .col{
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
+.sds{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1%;
+}
+
+.sscdee {
+  padding-left: 13%;
+  padding-right: 13%;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: #fff;
+  background-color: #0f431f;
+  width: 50%;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 5px;
+  transition: all 0.3s;
+  opacity: 0.6;
+  border: none;
+}
+
+/* حالت انتخاب شده (cash) */
+.sscdee.cash {
+  opacity: 1;
+  border: 3px solid red;
+}
+
+.sscdee1{
+  padding-left: 13%;
+  padding-right: 13%;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  background-color: #78b12e;
+  width: 50%;
+   cursor: pointer;
+  border-radius: 8px;
+  padding: 5px;
+  transition: all 0.3s;
+  opacity: 0.6;
+  border: none;
+}
+
+.sscdee1.coin {
+  opacity: 1;
+  border: 3px solid gold;
+}
+
+
+
+.sscdee img{
+  display: flex;
+  width: 1rem;
+  height: 1rem;
+}
+
+.sscdee h2{
+ font-size: 0.8rem;
+}
+
+.sscdee1 img{
+  display: flex;
+  width: 1rem;
+  height: 1rem;
+}
+
+.sscdee1 h2{
+ font-size: 0.6rem;
+}
+
+.iwew{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+
+.iwew h6{
+  color: rgb(239, 62, 62);
+  font-size: 0.5rem;
+}
+
+
+.sdjdja{
+  background-color: #aeacac;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  gap: 6%;
+  height: 5rem;
+  width: 20rem;
+  
+}
+.wes{
+  background-color: #087045;
+  height: 1rem;
+
+}
+
+.sas{
+  height: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10%;
+  background-color: #2e7d32;
+  overflow-y: scroll;
+  overflow-x: scroll;
+}
+
+.jsjsqz{
+
+}
+
+
+
+}
+
+/*سایز دکستاپ*/
+
+@media (min-width: 768px) {
+  .background-main {
+    background-image: url('../images/عکس-صفحه-اصلی-با-موبایل\ 2.jpg'); /* موبایل */
+  }
+
+
+  .footer{
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 200px;
+  justify-content: center;
+  align-items: center;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  background-color: #25902a;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.eded2 {
+    display: flex;
+    width: 50%;
+  
+  }
+
+  .eded2 img{
+    width: 190px;
+    
+  }
+
+  
+  
+
+
+
+
+}
+

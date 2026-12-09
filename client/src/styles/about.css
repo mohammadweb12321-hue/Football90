@@ -1,0 +1,49 @@
+.card23.about-card {
+    background: linear-gradient(135deg, #e3eaff, #f5fcff 75%);
+    padding: 2.5rem 2rem;
+    margin: 2rem 0;
+    border-radius: 16px;
+    box-shadow: 0 6px 32px rgba(68, 70, 231, 0.11), 0 1.5px 8px rgba(0, 0, 0, 0.09);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: box-shadow 0.3s;
+    border: 1.5px solid #dde2ee;
+  }
+  
+  .card23.about-card:hover {
+    box-shadow: 0 10px 40px rgba(68, 70, 231, 0.17), 0 2px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .about-title {
+    font-family: 'Vazirmatn', 'YekanBakh', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1b2970;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.5px;
+    text-align: center;
+  }
+  
+  .about-paragraph {
+    color: #444b66;
+    font-size: 1.14rem;
+    line-height: 2.2;
+    text-align: justify;
+    margin-bottom: 1.1rem;
+    font-family: 'Vazirmatn', 'YekanBakh', sans-serif;
+  }
+  
+  @media (max-width: 600px) {
+    .card23.about-card {
+      padding: 1.2rem 0.5rem;
+      border-radius: 10px;
+    }
+    .about-title {
+      font-size: 1.45rem;
+    }
+    .about-paragraph {
+      font-size: 0.98rem;
+    }
+  }
+  

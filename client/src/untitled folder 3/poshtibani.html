@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>صفحه اصلی</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      color: #333;
+    }
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    th {
+      background: #f8f9fa;
+      color: #333;
+      font-weight: bold;
+    }
+    .status-red {
+      color: red;
+      font-weight: bold;
+    }
+    .status-green {
+      color: green;
+      font-weight: bold;
+    }
+    .btn-income {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .btn-income:hover {
+      background: #0056b3;
+    }
+    .btn-error {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .btn-error:hover {
+      background: #c82333;
+    }
+    .checkbox-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .checkbox-cell input[type="checkbox"] {
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="table-container">
+    <h2>نمایش تراکنش‌ها</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>(2) وضعیت</th>
+          <th>(0) تاریخ</th>
+          <th>(1) شناسه</th>
+          <th>(1) درآمد</th>
+          <th>(4) عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="checkbox-cell"><span class="status-red">خطا</span> <span class="status-green">پایان</span> <input type="checkbox"></td>
+          <td>03:55 - 1404/04/05</td>
+          <td>Hamedgokar</td>
+          <td>درآمد</td>
+          <td><button class="btn-income">درآمد</button></td>
+        </tr>
+        <tr>
+          <td class="checkbox-cell"><span class="status-red">خطا</span> <span class="status-green">پایان</span> <input type="checkbox"></td>
+          <td>20:36:06 - 1404/04/05</td>
+          <td>2796261873</td>
+          <td>درآمد</td>
+          <td><button class="btn-error">خطا</button></td>
+        </tr>
+        <tr>
+          <td class="checkbox-cell"><span class="status-red">خطا</span> <span class="status-green">پایان</span> <input type="checkbox"></td>
+          <td>21:17:54 - 1404/04/05</td>
+          <td>5863313096</td>
+          <td>درآمد</td>
+          <td><button class="btn-error">خطا</button></td>
+        </tr>
+        <tr>
+          <td class="checkbox-cell"><span class="status-red">خطا</span> <span class="status-green">پایان</span> <input type="checkbox"></td>
+          <td>21:17:54 - 1404/04/05</td>
+          <td>5863313096</td>
+          <td>درآمد</td>
+          <td><button class="btn-error">خطا</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

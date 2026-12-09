@@ -1,0 +1,520 @@
+/* =========================================
+   AUTHENTICATION - LOGIN PAGE
+   Modern Football UI / UX
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+.auth-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  isolation: isolate;
+  direction: rtl;
+  font-family: 'Vazirmatn', sans-serif;
+  overflow: hidden;
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+.auth-background-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(5, 25, 17, 0.35),
+      rgba(5, 35, 20, 0.12),
+      rgba(5, 25, 17, 0.4)
+    );
+  pointer-events: none;
+}
+
+/* کارت اصلی */
+
+.auth-card {
+  width: 100%;
+  max-width: 465px;
+  background: #ffffff;
+  padding: 38px 42px 28px;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.20),
+    0 5px 20px rgba(0, 0, 0, 0.06);
+  animation: authEnter 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* نوار بالای کارت */
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    #15803d,
+    #22c55e,
+    #86efac,
+    #22c55e,
+    #15803d
+  );
+}
+
+/* هدر */
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-logo-wrapper {
+  width: 94px;
+  height: 94px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  border: 3px solid #16a34a;
+  box-shadow: 0 8px 25px rgba(22, 163, 74, 0.16);
+  transition: transform 0.3s ease;
+}
+
+.auth-logo-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+.auth-logo {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.auth-brand svg {
+  font-size: 14px;
+}
+
+.auth-header h1 {
+  color: #15803d;
+  font-size: 25px;
+  font-weight: 900;
+  margin: 0 0 9px;
+  letter-spacing: -0.5px;
+}
+
+.auth-header p {
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* فرم */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.auth-field label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-field label::before {
+  content: '';
+  width: 3px;
+  height: 15px;
+  background: #16a34a;
+  border-radius: 5px;
+}
+
+.auth-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ورودی‌ها */
+
+.auth-input-wrapper {
+  width: 100%;
+  min-height: 57px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: #f8fafc;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 13px;
+  transition: all 0.25s ease;
+}
+
+.auth-input-wrapper:focus-within {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.09);
+}
+
+.auth-input-icon {
+  color: #9ca3af;
+  font-size: 16px;
+  margin-right: 17px;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.auth-input-wrapper:focus-within .auth-input-icon {
+  color: #16a34a;
+}
+
+.auth-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 55px;
+  padding: 0 13px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+  direction: rtl;
+}
+
+.auth-input-wrapper input[dir="ltr"] {
+  text-align: left;
+  direction: ltr;
+}
+
+.auth-input-wrapper input::placeholder {
+  color: #b0bac8;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.auth-input-wrapper input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* نمایش رمز عبور */
+
+.auth-password-toggle {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  padding: 10px 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.auth-password-toggle:hover {
+  color: #16a34a;
+}
+
+/* دکمه ورود */
+
+.auth-submit-button {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 13px;
+  margin-top: 7px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 7px 20px rgba(22, 163, 74, 0.24);
+  transition: all 0.25s ease;
+}
+
+.auth-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 25px rgba(22, 163, 74, 0.32);
+  background: linear-gradient(135deg, #15803d, #166534);
+}
+
+.auth-submit-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.auth-submit-button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.auth-button-arrow {
+  font-size: 19px;
+  position: absolute;
+  left: 20px;
+}
+
+/* لودینگ */
+
+.auth-spinner {
+  width: 19px;
+  height: 19px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: authSpin 0.7s linear infinite;
+}
+
+@keyframes authSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* پیام خطا و موفقیت */
+
+.auth-message {
+  margin-top: 20px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.9;
+  animation: authFade 0.3s ease;
+}
+
+.auth-message.success {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.auth-message.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.auth-message-icon {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.auth-message.success .auth-message-icon {
+  background: #bbf7d0;
+}
+
+.auth-message.error .auth-message-icon {
+  background: #fecaca;
+}
+
+/* فوتر ثبت نام */
+
+.auth-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 27px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.auth-footer a {
+  color: #16a34a;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.auth-footer a:hover {
+  color: #166534;
+  text-decoration: underline;
+}
+
+/* متن پایین */
+
+.auth-bottom-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: #c0c7d1;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.auth-bottom-line {
+  height: 1px;
+  flex: 1;
+  background: #f1f5f9;
+}
+
+/* انیمیشن */
+
+@keyframes authEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes authFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* تبلت */
+
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 30px 18px;
+  }
+
+  .auth-card {
+    max-width: 440px;
+    padding: 34px 30px 25px;
+  }
+}
+
+/* موبایل */
+
+@media (max-width: 480px) {
+  .auth-page {
+    min-height: 100svh;
+    padding: 20px 14px;
+  }
+
+  .auth-card {
+    padding: 31px 23px 24px;
+    border-radius: 21px;
+  }
+
+  .auth-logo-wrapper {
+    width: 82px;
+    height: 82px;
+  }
+
+  .auth-logo {
+    width: 68px;
+    height: 68px;
+  }
+
+  .auth-header {
+    margin-bottom: 27px;
+  }
+
+  .auth-header h1 {
+    font-size: 22px;
+  }
+
+  .auth-header p {
+    font-size: 12px;
+  }
+
+  .auth-form {
+    gap: 19px;
+  }
+
+  .auth-input-wrapper {
+    min-height: 53px;
+  }
+
+  .auth-input-wrapper input {
+    height: 51px;
+    font-size: 13px;
+  }
+
+  .auth-submit-button {
+    min-height: 51px;
+    font-size: 14px;
+  }
+}
+
+/* کاهش انیمیشن برای کاربران حساس به حرکت */
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page *,
+  .auth-page *::before,
+  .auth-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

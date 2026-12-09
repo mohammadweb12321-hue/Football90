@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>پروفایل مربی - فیروز کریمی</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      background-color: #e6f1e8;
+      direction: rtl;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #1c3f26;
+      color: #fff;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar a i {
+      margin-left: 10px;
+    }
+
+    /* Main content */
+    .main {
+      flex-grow: 1;
+      background-color: white;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      background: linear-gradient(to left, #fafafa, #ffffff);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .topbar .left,
+    .topbar .right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .topbar img.icon {
+      width: 24px;
+    }
+
+    .content {
+      display: flex;
+      padding: 30px;
+      gap: 40px;
+    }
+
+    .coach-photo img {
+      height: 400px;
+    }
+
+    .coach-details {
+      flex: 1;
+    }
+
+    .coach-details h1 {
+      color: #d35400;
+      margin-bottom: 20px;
+    }
+
+    .features-list {
+      list-style: none;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .features-list li {
+      margin-bottom: 10px;
+    }
+
+    .contract-box {
+      background-color: #dff0d8;
+      padding: 10px 15px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .equipment-img {
+      max-width: 400px;
+      margin-top: 20px;
+    }
+
+    .note {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #444;
+      margin-top: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <a href="#"><i>🏠</i> صفحه اصلی</a>
+      <a href="#"><i>👤</i> پروفایل مربی</a>
+      <a href="#"><i>📊</i> لیگ‌های من</a>
+      <a href="#"><i>📋</i> تمرین و تاکتیک</a>
+      <a href="#"><i>🏋️‍♂️</i> کمپ تمرینی</a>
+      <a href="#"><i>🧍</i> بازیکنان</a>
+      <a href="#"><i>🎓</i> مربی</a>
+      <a href="#"><i>🛒</i> فروشگاه</a>
+      <a href="#"><i>💬</i> پشتیبانی</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="right">
+          <span>نام تیم: سی تی</span>
+          <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3e/Paris_Saint-Germain_F.C..svg/1200px-Paris_Saint-Germain_F.C..svg.png" alt="تیم" class="icon" style="width: 24px;">
+        </div>
+        <div class="left">
+          <span>تعداد اسکناس: 1,293,000</span>
+          <span>تعداد اسکناس: 47</span>
+          <span>📊 آمار</span>
+          <span>📝 ثبت نام در کاپ حذف</span>
+        </div>
+      </div>
+
+      <!-- Main Profile -->
+      <div class="content">
+        <div class="coach-photo">
+          <img src="https://s3.thr1.sotoon.ir/projectcontent/617596/zvcpsUWI4roQsx94nVBbgbHDCrAGhq7kk6hGy0fg.png" alt="فیروز کریمی">
+        </div>
+        <div class="coach-details">
+          <h1>فیروز کریمی</h1>
+          <ul class="features-list">
+            <li>👤 قابلیت تمرین اختصاصی: <strong>۱ بازیکن در روز</strong></li>
+            <li>🧑‍🤝‍🧑 تمرین گروهی: <strong>هر ۶ روز یک‌بار</strong></li>
+            <li>📋 قابلیت چیدمان ترکیب و تاکتیک: <strong>۱ ترکیب</strong></li>
+          </ul>
+
+          <div class="contract-box">
+            🕒 مدت قرارداد: دائمی | تمدید: ثبت شده
+          </div>
+
+          <img class="equipment-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Agility_training_equipment.jpg/800px-Agility_training_equipment.jpg" alt="تجهیزات تمرین">
+
+          <div class="note">
+            <p>تمرین اختصاصی: مربی تمرین قادر است با انجام تمرین اختصاصی روی یک بازیکن خاص، به آن ویژگی‌هایی اضافه کند.</p>
+            <p>تمرین گروهی: مربی تمرین قادر است با برگزاری تمرین گروهی، به بازیکنان ویژگی‌هایی اضافه کند.</p>
+            <p>قابلیت چیدمان و تاکتیک: مربی تاکتیکی قادر است ترکیب تیم شما را بهینه کرده و تیم را در وضعیت مناسبی قرار دهد.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

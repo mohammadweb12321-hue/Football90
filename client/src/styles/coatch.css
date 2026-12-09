@@ -1,0 +1,1499 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+  background: url("../images/back1.jpg") no-repeat center center fixed;
+  background-size: cover;
+  direction: ltr;
+}
+
+.container {
+
+  display: flex;
+  height: 100vh;
+}
+
+.container1 {
+
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+ overflow-y: scroll;
+ overflow-x: scroll;
+  background-color: #3d6b4d8e;
+ transform: translateX(-100);
+  transition: transform 0.3s ease-in-out;
+  background-size: cover; /* تنظیم اندازه تصویر */
+  color: #fff;
+  margin-top: 30px;
+  margin-right: 20px;
+  margin-bottom: 27px;
+  padding-top: 24px;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.sidebarr.open {
+  transform: translateX(0) !important;
+}
+
+
+.sidebarr {
+    transform: translateX(+100%);
+
+  transition: transform 0.3s ease-in-out;
+   overflow-y: scroll;
+   overflow-x: scroll;
+   direction: ltr;
+   width: 17%;
+   background-color: rgba(15, 60, 0, 0.56); 
+   color: #fff;
+   margin-top: 30px;
+   margin-right: 20px;
+   margin-bottom: 27px;
+   padding-top: 24px;
+   padding-right: 10px;
+   display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.sidebarr a {
+  direction: rtl;
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.01);
+}
+
+
+.main {
+  direction: rtl;
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.main1 {
+  width: 80%;
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin: 0;
+}
+
+.card23 {
+  display: flex;
+  flex-direction: row-reverse;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  gap: 0px;
+  width: 100%;
+  height: 88%;
+  overflow-y: auto;
+  overflow-x: auto;
+ 
+}
+
+.slam{
+  direction: rtl;
+  background-color: #fff;
+  border-radius: 10px;
+  height: 10%;
+  display: flex;
+  justify-content: space-between;
+  gap: 100px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 1px;
+}
+
+.slam .left{
+  display: flex;
+  flex-direction: row-reverse;
+  margin-left: 15px;
+  font-weight: bold;
+  gap: 50px;
+  padding-right: 30px;
+}
+
+.slam .right{
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  padding-left: 30px;
+}
+
+.slam .left span{
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.topbar .left span {
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.topbar .right {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}
+
+.topbar .left {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.coach-photo img {
+  background-color: #e67e22;
+  width: 50%;
+  border-radius: 12px;
+  justify-content: end;
+}
+
+
+
+.coach-details h1 {
+  color: #e67e22;
+  margin-bottom: 15px;
+}
+
+.features-list {
+  list-style: none;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.features-list li {
+  margin-bottom: 10px;
+}
+
+.contract-box {
+  background-color: #e0f7dc;
+  color: #2e7d32;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.equipment-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.note1 {
+  font-size: 17px;
+  color: #444;
+  line-height: 2;
+  margin-top: 20px;
+  width: 100%;
+
+}
+
+
+.note1 p{
+  direction: rtl;
+  font-size: 14px;
+  color: #444;
+  line-height: 2;
+  margin-top: 20px;
+  width: 100%;
+
+}
+
+.con {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 94%;
+  background-color: rgba(223, 229, 225, 0.89);
+  position: relative;
+  z-index: 1;
+}
+
+.con1 {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 94%;
+  background-color: rgba(223, 229, 225, 0.89);
+  position: relative;
+  z-index: 1;
+}
+
+
+.underbox {
+  display: flex;
+  flex-direction: row;
+}
+
+.center-section {
+  display: flex;
+  flex-direction: row;
+}
+
+.Ba{
+  padding-top: 30px;
+  gap: 270px;
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 50%;
+}
+
+.Ba .bara{
+  
+ display: flex;
+ flex-direction: column;
+ gap: 26%;
+}
+
+.Ba .bacha{
+  display: flex;
+  flex-direction: column;
+  gap: 26%;
+ }
+
+ .Ba h3{
+  font-size: 16px;
+  color: #f2ebeb;
+ direction: rtl;
+}
+
+.pa{
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 50px;
+  padding-top: 22%;
+}
+
+.pva h5{
+  color: #e0f7dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f431f;
+  border:  1.2px solid #78b12e;
+  width: 230px;
+  border-radius: 30px;
+}
+
+.left .col{
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
+
+
+.paeench{
+  display: flex;
+  flex-direction: row-reverse;
+
+  padding-right: 5%;
+}
+
+
+
+
+
+.oodd{
+  
+}
+
+.oodd h1{
+  color: #e67e22;
+  padding-left: 60px;
+  direction: rtl;
+  
+};
+
+.oodd p{
+  direction: rtl;
+};
+
+
+.bala {
+ display: flex;
+ flex-direction: row;
+ justify-content: flex-end;
+} 
+
+
+.rast5{
+  width: 250px;
+}
+
+.rast5 h3{
+ background-color: #106e2c;
+ padding: 0.3rem;
+ display: flex;
+ font-size: 1.5rem;
+ justify-content: center;
+ align-items: center;
+ color: #fff;
+ border-radius: 30px;
+}
+
+
+.rast5 h4{
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  
+ }
+
+ .chap5{
+    display: flex;
+    flex-direction: row;
+    
+    
+ }
+
+
+
+ .dcsdcd{
+
+ }
+
+
+  .dccdcdas{
+ 
+  }
+
+
+
+.kwnwedwj{
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+}
+
+.ldlsd{
+  
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 10px;
+
+}
+
+
+
+
+.paeen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;      /* برای راست‌چین شدن متن */
+  justify-content: flex-end;  /* برای قرارگیری در پایین */
+  /* یا هر ارتفاع دلخواه که فضای کافی بدهد */
+  height: 30%;
+  
+}
+
+
+.wla{
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.togle-btn, .toggle-btn{
+  background-color: #106e2c;
+  position: fixed;
+  top: 20px;
+  right:  20px;
+  background-color: #1e1e2f;
+  color: white;
+  border: none;
+  font-size: 10px;
+  cursor: pointer;
+  z-index: 200;
+  width: 20px;
+  height: 20px;
+}
+
+@media screen and (min-height:768px){
+  .togle-btn{
+    display: none;
+  }
+
+  .sidebarr{
+    transform: translateX(o);
+  }
+ 
+    .oodd h1{
+  color: #307d59;
+  padding-left: 60px;
+  direction: rtl;
+}
+
+
+
+}
+
+@media (max-width: 768px) {
+  .background-main {
+    background-image: url('../images/عکس-صفحه-اصلی-با-موبایل\ 2.jpg'); /* موبایل */
+  }
+
+  .footer{
+    gap: 2rem;
+    background-color: #2a2a72;
+    display: flex;
+    flex-direction: column;
+   
+}
+.sdf{
+  background-color: #2a2a72;
+  display: flex;
+  flex-direction: column;
+}
+  .oodd h1{
+  color: #307d59;
+  padding-left: 60px;
+  direction: rtl;
+}
+
+
+
+}
+
+/*استایل هایی که فقط مربوط به دکستاپ هستند */
+
+@media (min-width: 768px) {
+  .background-main {
+    background-image: url('../images/عکس-صفحه-اصلی-با-موبایل\ 2.jpg'); /* موبایل */
+  }
+
+
+  .footer{
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 200px;
+  justify-content: center;
+  align-items: center;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  background-color: #25902a;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+  .oodd h1{
+  color: #307d59;
+  padding-left: 60px;
+  direction: rtl;
+}
+
+.righttt{
+ 
+  width: 55%;
+  gap: 20%;
+  display: flex;
+  flex-direction: column;
+ 
+ 
+}
+
+.leftt{
+  
+  display: flex;
+  flex-direction: column;
+  width: 45%;
+  
+} 
+
+.leftt img{
+  width: 100%;
+  height: 85%;
+  
+}
+
+.vasat{
+ 
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 10%;
+  align-items: center;
+  
+
+}
+
+.vasat img{
+   width: 2rem;
+ 
+}
+
+.card24 {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(90deg, #2196f3 0%, #536dfe 50%, #7b1fa2 100%);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  gap: 9%;
+  align-items: center;
+  width: 100%;
+  height: 88%;
+  overflow-y: auto;
+  overflow-x: auto;
+ 
+}
+
+.card24 img{
+     width: 10%;
+   
+  }
+
+  .card24 h1{
+    width: 30%;
+    height: 500px;
+    background-color: rgb(218, 162, 21);
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+ }
+
+ .jvmcm{
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+ }
+
+ .fdeasdw{
+    color: #fff;
+ }
+
+
+  .ssccx{
+    display: flex;
+    flex-direction: row;
+    margin-top: -250px;
+    margin-right: 290px;
+  }
+
+  .eded2 {
+    display: flex;
+    width: 50%;
+  
+  }
+
+  .eded2 img{
+    width: 190px;
+    
+  }
+
+
+  .equipment-img{
+    width: 20rem;
+  }
+
+  .equipment-img{
+    width: 20rem;
+  }
+
+   .ssk h3{
+  
+  }
+
+  .ssk h4{
+
+  }
+
+    .eiked{
+   
+  }
+
+   .sasdfdfewqq{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+   
+   
+  }
+
+  .sasdfdfewqq p{
+    font-size: 1.5rem;
+  }
+
+  .tamba{
+
+}
+
+.pss{
+ 
+  padding-top: 15px;
+  padding-right: 15px;
+}
+
+.pasdpa{
+  direction: ltr;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+}
+
+.pasdpa h4{
+ background-color: rgb(0, 110, 255);
+ padding: 20px;
+ border-radius: 10px;
+}
+
+.pasdpa h6{
+color: #fff;
+  font-weight: bolder;
+ }
+
+.cljlcs{
+  align-items: center;
+  justify-self: end;
+  direction: rtl;
+  width: 15%;
+  background-color: #e67e22;
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: bold;
+}
+
+.lkdsa {
+    padding: 0.5rem 1rem;
+    background-color: #6c757d;  /* خاکستری */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* حالت group */
+.lkdsa.group {
+    background-color: #007bff;  /* آبی */
+}
+
+/* حالت hover برای هر دو */
+.lkdsa:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.cwcoclcmej{
+  border-radius: 5px;
+  padding: 30px;
+  width: 80%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(90deg, #2196f3 0%, #536dfe 50%, #2f33a9 100%);
+  justify-content: space-between;
+}
+
+.cwcoclcmej label{
+ font-weight: bolder;
+}
+
+.cwcoclcmej meter{
+  width: 100%;
+  height: 20px;
+ }
+
+.sdscha{
+  padding: 4%;
+  margin-right: 20rem;
+  display: flex;
+  flex-direction: row-reverse;
+  width: 50%;
+
+}
+
+.jkwdxqwd{
+  display: flex;
+  flex-direction: row;
+  gap: 5%;
+}
+
+.tampa {
+  
+  width: 100%;
+  height: 50%;
+  background-color: rgba(36, 36, 36, 0.7); /* نوک مدادی با شفافیت 70% */
+}
+
+
+.tampa h5{
+display: flex;
+ justify-content: end;
+ color: #fff;
+ margin-right: 2%;
+}
+
+.asas{
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+
+
+
+.sa{
+   
+  padding-top: 30px;
+  gap: 0px;
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 60%;
+}
+
+
+
+
+.sa .baraa, .sa .bachaa {
+  padding-bottom: 50px;
+  padding-right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 26%;
+  width: 50%;
+}
+
+.sa .baraa h3,
+.sa .bachaa h3 {
+  font-weight: bolder;
+  font-size: 22px;
+  color: #ece2e2;
+  padding-left: 100px;
+}
+
+.wecdqq {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end; /* متن و تصویر به سمت راست */
+}
+
+.wecdqq h3 {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap; /* متن در یک خط */
+  flex-shrink: 0;
+}
+
+.wecdqq img {
+  max-height: 40px;  /* اندازه تصاویر مناسب */
+  width: auto;
+}
+
+
+.pa2{
+  overflow-x: auto;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row-reverse;
+  height: auto;
+  min-height: 220px;
+  max-height: 100%;
+  width: 100%;
+  gap: 20px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.pva{
+
+
+}
+
+.pva h5{
+  color: #e0f7dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f431f;
+  border:  1.2px solid #78b12e;
+  width: 230px;
+  border-radius: 30px;
+}
+
+.pva img{
+  width: 10rem;
+  }
+
+  .qapl{
+     width: 100rem;
+  }
+
+  .dsfa{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 30%;
+}
+
+.dsfa h2{
+  color: #000000;
+  display: flex;
+  font-weight: bold;
+  justify-content: center;
+ 
+}
+
+.sada{
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+}
+
+.sada h1{
+  color: #dc7b27;
+  font-weight: bolder;
+}
+
+
+
+.sada img{
+  width: auto;
+  height: 200px; /* یا هر مقدار دلخواه */
+  display: block;
+  margin: 0 auto;
+}
+
+.lkjk{
+   display: flex;
+   justify-content: space-between;
+   gap: 10px;
+  
+   align-items: center;
+   height: 50%;
+}
+
+.rewards{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+ gap: 20px;
+ color: #000000;
+}
+
+
+.rewards img{
+  width: 30px;
+  height: 30px;
+}
+
+.reward-item{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px; 
+  font-size: large;
+}
+
+.dsfa img{
+  transform: rotate(90deg);
+  width: auto;
+  height: 200px; /* یا هر مقدار دلخواه */
+  display: block;
+  margin: 0 auto;
+}
+
+
+.adfsd{
+  
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid green; /* بوردر سبز */ 
+  border-radius: 60px;
+}
+
+.table th {
+  background-color: #e6f4e6; /* سبز خیلی روشن (سفید مایل به سبز) */
+  color: rgb(136, 195, 128);
+  padding: 8px;
+  border-bottom: 2px solid green; /* خط فقط بین تی هد و تی بادی */
+  text-align: center;
+}
+
+.table td {
+  padding: 8px;
+  text-align: center;
+  border-bottom: none; /* حذف بوردرد داخلی تی بادی */
+}
+
+/* رنگ پس‌زمینه ردیف‌های tbody یکی در میان */
+.table tbody tr:nth-child(odd) {
+  background-color: rgb(136, 195, 128);
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #e6f4e6; /* سبز خیلی روشن (سفید مایل به سبز) */
+}
+
+
+.ssdez{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.pa2{
+  overflow-x: auto;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.pva{
+  height: auto;
+  width: 220px;
+  min-width: 180px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.pra{
+  height: auto;
+  width: 180px;
+  min-width: 160px;
+  max-width: 220px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+
+/* ===== اصلاح: سایز تصاویر داخل pva ===== */
+.pva img {
+  width: 230px !important;
+  height: 250px !important;
+  max-width: 230px !important;
+  max-height: 250px !important;
+  object-fit: cover !important;
+  display: block !important;
+  margin: 0 auto !important;
+  border-radius: 10px !important;
+}
+
+.pra img {
+  width: 140px !important;
+  height: 160px !important;
+  max-width: 140px !important;
+  max-height: 160px !important;
+  object-fit: cover !important;
+  display: block !important;
+  margin: 0 auto !important;
+  border-radius: 10px !important;
+}
+
+.pra h5{
+  display: flex;
+  color: #e0f7dc;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f431f;
+  border:  1.2px solid #78b12e;
+  width: 100%;
+  max-width: 180px;
+  border-radius: 30px;
+  text-align: center;
+  padding: 4px 8px;
+  box-sizing: border-box;
+}
+
+.pva h5{
+  display: flex;
+  color: #e0f7dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f431f;
+  border:  1.2px solid #78b12e;
+  width: 230px;
+  border-radius: 30px;
+}
+
+.left .col{
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
+.sds{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1%;
+}
+
+.sscdee {
+  padding-left: 13%;
+  padding-right: 13%;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: #fff;
+  background-color: #0f431f;
+  width: 50%;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 5px;
+  transition: all 0.3s;
+  opacity: 0.6;
+  border: none;
+}
+
+/* حالت انتخاب شده (cash) */
+.sscdee.cash {
+  opacity: 1;
+  border: 3px solid red;
+}
+
+.sscdee1{
+  padding-left: 13%;
+  padding-right: 13%;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  background-color: #78b12e;
+  width: 50%;
+   cursor: pointer;
+  border-radius: 8px;
+  padding: 5px;
+  transition: all 0.3s;
+  opacity: 0.6;
+  border: none;
+}
+
+.sscdee1.coin {
+  opacity: 1;
+  border: 3px solid gold;
+}
+
+
+.sscdee img{
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+}
+
+.sscdee1 img{
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+}
+
+.iwew{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+
+.iwew h6{
+  color: rgb(239, 62, 62);
+}
+
+
+.sdjdja{
+  background-color: #aeacac;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  gap: 6%;
+  margin-left: 250px;
+  width: 65%;
+  
+}
+.wes{
+  background-color: #eee;
+}
+
+.sas{
+  height: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10%;
+  
+}
+
+.jsjsqz{
+
+}
+
+}
+
+
+
+/* ===== ریسپانسیو صفحه مربی - موبایل ===== */
+
+/* تبلت (1024px) */
+@media (max-width: 1024px) {
+  .slam .left {
+    gap: 20px;
+  }
+
+  .slam .left img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .slam .col1 img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .slam .left span {
+    font-size: 0.8rem;
+  }
+
+  .pa {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 15%;
+  }
+
+  .pva h5 {
+    width: 200px;
+    font-size: 0.8rem;
+  }
+
+  .pva img {
+    width: 7rem;
+  }
+
+  .Ba {
+    gap: 50px;
+  }
+
+  .Ba h3 {
+    font-size: 14px;
+  }
+}
+
+/* موبایل عمودی (768px) */
+@media (max-width: 768px) {
+  /* هدر - دو ردیفه */
+  .slam {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    height: auto;
+  }
+
+  .slam .left {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding-right: 0;
+    width: 100%;
+  }
+
+  .slam .left > div {
+    font-size: 0.75rem;
+  }
+
+  .slam .left img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .slam .col1 img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .slam .left span {
+    font-size: 0.7rem;
+    white-space: normal;
+  }
+
+  .slam .right {
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .slam .right .va {
+    text-align: center;
+  }
+
+  .slam .right .va div {
+    font-size: 1.3rem;
+  }
+
+  .slam .right .va h5 {
+    font-size: 0.65rem !important;
+  }
+
+  /* کارت اصلی */
+  .main1 {
+    padding: 15px;
+  }
+
+  .carddd {
+    width: 100%;
+  }
+
+  /* اطلاعات بالا */
+  .Ba {
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 15px;
+  }
+
+  .Ba .bara,
+  .Ba .bacha {
+    width: 100%;
+    gap: 15px;
+  }
+
+  .Ba h3 {
+    font-size: 12px;
+    padding-left: 0;
+  }
+
+  /* فاسیلیتی‌ها */
+  .pa {
+    flex-direction: column;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .pva {
+    width: 45%;
+    min-width: 140px;
+  }
+
+  .pva h5 {
+    width: 100%;
+    font-size: 0.75rem;
+    padding: 8px;
+  }
+
+  .pva img {
+    width: 5rem;
+    height: auto;
+  }
+
+  /* ===== عکس مربی - تمام عرض ===== */
+  .pra {
+    width: 100% !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .pra img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+  }
+
+  .pra h5 {
+    width: 90% !important;
+    margin-top: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* موبایل کوچک (480px) */
+@media (max-width: 480px) {
+  .slam .left {
+    gap: 8px;
+  }
+
+  .slam .left > div {
+    font-size: 0.65rem;
+  }
+
+  .slam .left img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .slam .col1 img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .slam .left span {
+    font-size: 0.65rem;
+  }
+
+  .slam .right {
+    gap: 15px;
+  }
+
+  .slam .right .va div {
+    font-size: 1.1rem;
+  }
+
+  .slam .right .va h5 {
+    font-size: 0.6rem !important;
+  }
+
+  .main1 {
+    padding: 10px;
+  }
+
+  .Ba h3 {
+    font-size: 11px;
+  }
+
+  .pva {
+    width: 48%;
+    min-width: 120px;
+  }
+
+  .pva h5 {
+    font-size: 0.65rem;
+    padding: 6px;
+  }
+
+  .pva img {
+    width: 4rem;
+  }
+
+  .pra img {
+    max-height: 250px;
+  }
+}
+
+/* موبایل افقی (landscape) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .slam {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    padding: 5px 15px;
+    min-height: 50px;
+  }
+
+  .slam .left {
+    gap: 10px;
+  }
+
+  .slam .left img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .slam .col1 img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .slam .left span {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .slam .right .va h5 {
+    display: none;
+  }
+
+  .Ba h3 {
+    font-size: 11px;
+  }
+
+  .pa {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    padding-top: 5%;
+    gap: 10px;
+  }
+
+  .pva {
+    width: auto;
+  }
+
+  .pva h5 {
+    font-size: 0.65rem;
+  }
+
+  .pva img {
+    width: 3.5rem;
+  }
+
+  .pra img {
+    max-height: 150px;
+  }
+}

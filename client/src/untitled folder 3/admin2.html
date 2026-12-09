@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه اصلی</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: right;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 10px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            width: 220px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            color: #333;
+        }
+        .card p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .card .amount {
+            font-weight: bold;
+            color: #28a745;
+            display: flex;
+            align-items: center;
+        }
+        .card .amount img {
+            margin-left: 5px;
+            width: 20px;
+            height: 20px;
+        }
+        .card .date {
+            color: #999;
+            font-size: 12px;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .input-group input {
+            padding: 5px;
+            margin-left: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            width: 60px;
+        }
+        .icon-add {
+            width: 20px;
+            height: 20px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h3>واریز به حساب جاری</h3>
+            <p>جزئیات واریز: 1689274</p>
+            <p>ایمیل: sarlak265@gmail.com</p>
+            <p>کد رهگیری: sarlak2517</p>
+            <p>شماره #NB47899152</p>
+            <p>توضیحات: واریز وجه</p>
+            <p class="date">تاریخ واریز: 14/04/17</p>
+        </div>
+        <div class="card">
+            <h3>برداشت از حساب جاری</h3>
+            <p>جزئیات واریز: 1689274</p>
+            <p>ایمیل: sarlak265@gmail.com</p>
+            <p>کد رهگیری: sarlak2517</p>
+            <p>مبلغ: 100000</p>
+            <p class="date">تاریخ: 14/04/09</p>
+            <p>مبلغ: 50000</p>
+            <p class="date">تاریخ: 14/04/17</p>
+            <p>مبلغ: 350000</p>
+            <p class="date">تاریخ: 14/04/09</p>
+            <p>مبلغ: 100000</p>
+            <p class="date">تاریخ: 14/08/04</p>
+            <p>مبلغ: 200000</p>
+            <p class="date">تاریخ: 14/07/01</p>
+            <p class="date">زمان: 17:35 روز 14/04/17</p>
+            <p>مبلغ کل: 50000</p>
+        </div>
+        <div class="card">
+            <h3>واریز به حساب جاری</h3>
+            <p>جزئیات واریز: 1689274</p>
+            <p>مبلغ: 3</p>
+            <p>توضیحات: واریز وجه</p>
+            <p class="amount">1260 <img src="https://via.placeholder.com/20x20?text=+" alt="Add" class="icon-add"></p>
+            <button class="button">واریز</button>
+        </div>
+        <div class="card">
+            <h3>افزایش موجودی حساب</h3>
+            <p>جزئیات واریز: 149358</p>
+            <p>مبلغ: 3</p>
+            <p>توضیحات: افزایش موجودی</p>
+            <p class="amount">450 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+            <p class="amount">150 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+            <p class="amount">500000 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+            <p class="amount">150000 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+            <div class="input-group">
+                <input type="text" value="450">
+                <button class="button">افزایش</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>افزایش موجودی حساب</h3>
+            <p>جزئیات واریز: 149358</p>
+            <p>مبلغ: 7</p>
+            <p>توضیحات: افزایش موجودی</p>
+            <p class="amount">1 2 3 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+            <div class="input-group">
+                <input type="text" value="150">
+                <button class="button">افزایش</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

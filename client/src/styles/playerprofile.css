@@ -1,0 +1,666 @@
+/* ============================================
+   playerprofile.css - مرتب شده
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+  background: url("../images/back1.jpg") no-repeat center center fixed;
+  background-size: cover;
+  direction: ltr;
+}
+
+/* ===== Layout ===== */
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+.container1 {
+  display: flex;
+  height: 100vh;
+}
+
+.con1 {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 94%;
+  background-color: rgba(223, 229, 225, 0.89);
+  position: relative;
+  z-index: 1;
+}
+
+.main {
+  direction: rtl;
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.main1 {
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* ===== Sidebar ===== */
+.sidebar,
+.sidebar1 {
+  direction: ltr;
+  width: 250px;
+  background-color: rgba(61, 107, 77, 0.558);
+  background-size: cover;
+  color: #fff;
+  margin-top: 30px;
+  margin-right: 20px;
+  margin-bottom: 27px;
+  padding-top: 24px;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.sidebar a {
+  direction: rtl;
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.01);
+}
+
+/* ===== Cards ===== */
+.card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 0;
+}
+
+.carddd {
+  display: flex;
+  flex-direction: row;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  gap: 400px;
+  height: 88%;
+  background: url("../images/Background.jpg") no-repeat center center;
+}
+
+.cardd27 {
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  width: 100%;
+  height: 88%;
+  overflow-y: auto;
+  overflow-x: auto;
+  background-image: linear-gradient(rgba(58, 86, 56, 0.5), rgba(241, 239, 239, 0.5)),
+                    url('../images/Background.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+/* ===== Slam Header ===== */
+.slam {
+  direction: rtl;
+  background-color: #fff;
+  border-radius: 10px;
+  height: 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 1px;
+}
+
+.slam .left {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-left: 15px;
+  font-weight: bold;
+  gap: 50px;
+  padding-right: 30px;
+}
+
+.slam .right {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  padding-left: 30px;
+}
+
+.slam .left span {
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.topbar .left {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+}
+
+.topbar .right {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}
+
+.topbar .left span {
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+/* ===== Profile Grid ===== */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+/* ===== Coach Section ===== */
+.coach-photo img {
+  background-color: #e67e22;
+  width: 50%;
+  border-radius: 12px;
+  justify-content: end;
+}
+
+.coach-details h1 {
+  color: #e67e22;
+  margin-bottom: 15px;
+}
+
+.features-list {
+  list-style: none;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.features-list li {
+  margin-bottom: 10px;
+}
+
+.contract-box {
+  background-color: #e0f7dc;
+  color: #2e7d32;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.equipment-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.note {
+  font-size: 17px;
+  color: #444;
+  line-height: 2;
+  margin-top: 20px;
+  width: 100%;
+  background-color: #e67e22;
+}
+
+/* ===== Con & Underbox ===== */
+.con {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: 94%;
+  background-color: rgba(223, 229, 225, 0.89);
+  position: relative;
+  z-index: 1;
+}
+
+.underbox {
+  display: flex;
+  flex-direction: row;
+}
+
+.center-section {
+  display: flex;
+  flex-direction: row;
+}
+
+/* ===== basa Section ===== */
+.basa {
+  padding: 10px;
+  border-radius: 20px;
+  background-color: rgba(252, 251, 251, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  width: 100%;
+  height: 53%;
+  overflow-y: scroll;
+}
+
+/* ===== jrwsf Section ===== */
+.jrwsf {
+  width: 50%;
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.jrwsf img {
+  width: 3rem;
+}
+
+/* ===== wdkwdk Section ===== */
+.wdkwdk {
+  width: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wdkwdk img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 95%;
+  height: 100%;
+}
+
+/* ===== lkkjk Section ===== */
+.lkkjk {
+  width: 300px;
+  height: 300px;
+}
+
+.lkkjk img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== kjzds Section ===== */
+.kjzds {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 30px;
+}
+
+/* ===== bapa Section ===== */
+.bapa {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  height: 20%;
+  background-color: #444;
+  width: 90%;
+}
+
+.bapa img {
+  width: 2%;
+  height: 2.4rem;
+}
+
+/* ===== hsa Section ===== */
+.hsa {
+  display: flex;
+  background-color: #141313;
+  width: 435px;
+  height: 40px;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 10px;
+  border-radius: 4px;
+  margin-bottom: 30px;
+}
+
+.hsa .numbber,
+.hsa .numbber2 {
+  color: #eee;
+}
+
+/* ===== ekjwekj Section ===== */
+.ekjwekj {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 55px;
+  width: 50%;
+}
+
+/* ===== invar Section ===== */
+.invar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+}
+
+.invar img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 75%;
+}
+
+.invar h4 {
+  background-color: #000000;
+  color: #eee;
+  width: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+/* ===== qazf Section ===== */
+.qazf {
+  display: flex;
+  width: 100%;
+}
+
+.qazf img {
+  width: 3.5rem;
+}
+
+/* ===== invar4 Section ===== */
+.invar4 {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== pasa Section (Players) ===== */
+.pasa {
+  display: flex;
+  width: 100%;
+  height: 47%;
+  justify-content: center;
+  align-items: center;
+}
+
+.pasa .player {
+  height: 100%;
+}
+
+.pasa img {
+  width: 100%;
+  height: 90%;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+}
+
+/* ===== wsd ===== */
+.wsd {
+  width: 300px;
+}
+
+/* ===== ============================================
+   Responsive Design
+   ============================================ */
+
+/* ===== Tablet (max-width: 1024px) ===== */
+@media (max-width: 1024px) {
+  .main1 {
+    padding: 20px;
+  }
+
+  .jrwsf {
+    width: 80%;
+  }
+
+  .wdkwdk {
+    width: 40%;
+  }
+
+  .lkkjk {
+    width: 250px;
+    height: 250px;
+  }
+
+  .hsa {
+    width: 90%;
+  }
+
+  .ekjwekj {
+    width: 80%;
+    gap: 30px;
+  }
+
+  .invar {
+    width: 70%;
+  }
+
+  .invar4 h4 {
+    font-size: 0.9rem;
+  }
+
+  .pasa .player {
+    width: 100px;
+    height: 120px;
+  }
+}
+
+/* ===== Mobile Portrait (max-width: 768px) ===== */
+@media (max-width: 768px) {
+  .main1 {
+    padding: 15px;
+  }
+
+  .cardd27 {
+    height: auto;
+    min-height: 90vh;
+  }
+
+  .basa {
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+  }
+
+  .jrwsf {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .wdkwdk {
+    width: 150px;
+    height: 150px;
+  }
+
+  .lkkjk {
+    width: 180px;
+    height: 180px;
+  }
+
+  .hsa {
+    width: 95%;
+    height: auto;
+    flex-wrap: wrap;
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .hsa .numbber {
+    font-size: 0.7rem;
+    padding: 3px 5px;
+  }
+
+  .bapa {
+    width: 95%;
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .bapa img {
+    width: 5%;
+    height: 2rem;
+  }
+
+  .ekjwekj {
+    width: 100%;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .invar {
+    width: 90%;
+  }
+
+  .invar img {
+    max-width: 120px;
+    height: auto;
+  }
+
+  .invar h4 {
+    width: 90%;
+    font-size: 0.85rem;
+  }
+
+  .invar4 {
+    padding: 15px;
+  }
+
+  .invar4 h4 {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+
+  .pasa {
+    height: auto;
+    min-height: 200px;
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .pasa .player {
+    width: 90px;
+    height: 110px;
+  }
+}
+
+/* ===== Mobile Small (max-width: 480px) ===== */
+@media (max-width: 480px) {
+  .main1 {
+    padding: 10px;
+  }
+
+  .basa {
+    padding: 10px;
+  }
+
+  .jrwsf img {
+    width: 2rem;
+  }
+
+  .wdkwdk {
+    width: 100px;
+    height: 100px;
+  }
+
+  .lkkjk {
+    width: 120px;
+    height: 120px;
+  }
+
+  .hsa {
+    width: 100%;
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .hsa .numbber {
+    font-size: 0.6rem;
+  }
+
+  .bapa img {
+    height: 1.5rem;
+    width: 6%;
+  }
+
+  .invar img {
+    max-width: 80px;
+  }
+
+  .invar h4 {
+    width: 95%;
+    font-size: 0.75rem;
+    padding: 5px 8px;
+  }
+
+  .invar4 h4 {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+
+  .pasa .player {
+    width: 75px;
+    height: 95px;
+  }
+}
+
+/* ===== Mobile Landscape (max-height: 500px) ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .main1 {
+    padding: 10px;
+  }
+
+  .cardd27 {
+    height: auto;
+  }
+
+  .basa {
+    height: auto;
+  }
+
+  .wdkwdk,
+  .lkkjk {
+    width: 120px;
+    height: 120px;
+  }
+
+  .hsa {
+    height: 30px;
+  }
+
+  .bapa img {
+    height: 1.5rem;
+  }
+
+  .pasa .player {
+    width: 80px;
+    height: 100px;
+  }
+}

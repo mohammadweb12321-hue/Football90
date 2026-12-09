@@ -1,0 +1,1122 @@
+/* ============================================================
+   فایل CSS برای کامپوننت TeamSetupWizard
+   این فایل استایل‌های اختصاصی برای ۵ مرحله فرم راه‌اندازی تیم
+   را شامل می‌شود
+
+   نسخه ارتقا یافته:
+   - فونت وزیرمتن (Vazirmatn) در سراسر کامپوننت
+   - سیستم توکن طراحی (رنگ، تایپوگرافی، سایه، شعاع)
+   - پالت رنگی الهام‌گرفته از چمن و خط‌کشی زمین فوتبال
+   - سایه‌ها، گرادینت‌ها و حالت‌های hover/focus بازطراحی‌شده
+   - دسترس‌پذیری بهتر (focus-visible, prefers-reduced-motion)
+   ============================================================ */
+
+/* ============================================================
+   بخش ۰: فونت وزیرمتن
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap');
+
+/* ============================================================
+   بخش ۰٫۱: توکن‌های طراحی (Design Tokens)
+   ============================================================ */
+.team-setup-wizard {
+  /* پالت اصلی — سبز چمن با عمق بیشتر */
+  --pitch-950: #0d2b1f;
+  --pitch-900: #123b2a;
+  --pitch-800: #1b5e20;
+  --pitch-700: #205c3b;
+  --pitch-600: #2e7d32;
+  --pitch-500: #388e3c;
+  --pitch-400: #4caf50;
+  --pitch-100: #e8f5e9;
+
+  /* رنگ طلایی لهجه‌ای — به جای زرد تخت */
+  --gold-500: #d4af37;
+  --gold-400: #e8c766;
+  --gold-100: #fdf6e3;
+
+  /* خنثی‌ها */
+  --ink-900: #1a1f1c;
+  --ink-700: #333333;
+  --ink-500: #5f6b64;
+  --ink-300: #8a938d;
+  --surface-0: #ffffff;
+  --surface-50: #fbfcfa;
+  --surface-100: #f3f6f3;
+  --line: #e2e8e4;
+  --danger: #c0392b;
+
+  /* تایپوگرافی */
+  --font-body: 'Vazirmatn', 'Tahoma', sans-serif;
+  --font-numeral: 'Vazirmatn', 'Tahoma', sans-serif;
+
+  /* شعاع و سایه */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 3px rgba(13, 43, 31, 0.08);
+  --shadow-md: 0 6px 20px rgba(13, 43, 31, 0.12);
+  --shadow-lg: 0 18px 48px rgba(13, 43, 31, 0.22);
+  --shadow-gold: 0 6px 18px rgba(212, 175, 55, 0.35);
+
+  /* انتقال */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   بخش ۱: کانتینر اصلی وایزارد
+   ============================================================ */
+.team-setup-wizard {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink-900);
+  direction: rtl;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 2px,
+      transparent 2px,
+      transparent 64px
+    ),
+    radial-gradient(1200px 600px at 15% -10%, rgba(212, 175, 55, 0.12), transparent 60%),
+    linear-gradient(160deg, var(--pitch-950) 0%, var(--pitch-800) 45%, var(--pitch-600) 100%);
+  padding: 40px 20px;
+}
+
+.team-setup-wizard * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.team-setup-wizard :focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   بخش ۲: هدر وایزارد - شامل آیکون، عنوان و توضیحات
+   مربوط به بخش بالایی صفحه قبل از شروع مراحل
+   ============================================================ */
+.wizard-header {
+  text-align: center;
+  margin-bottom: 36px;
+  padding: 34px 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  background-image: url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.wizard-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px 120px at 50% 0%, rgba(212, 175, 55, 0.25), transparent 70%);
+  pointer-events: none;
+}
+
+.wizard-header .wizard-icon {
+  font-size: 56px;
+  margin-bottom: 14px;
+  color: var(--gold-500);
+  filter: drop-shadow(0 4px 14px rgba(212, 175, 55, 0.45));
+  animation: pulse-glow 2.6s var(--ease) infinite;
+}
+
+.wizard-header .wizard-title {
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff, var(--gold-100) 60%, var(--gold-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.wizard-header .wizard-subtitle {
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* انیمیشن درخشش ملایم آیکون به‌جای پرش ساده */
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 4px 14px rgba(212, 175, 55, 0.45));
+  }
+  50% {
+    transform: translateY(-6px) scale(1.04);
+    filter: drop-shadow(0 8px 22px rgba(212, 175, 55, 0.65));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wizard-header .wizard-icon {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   بخش ۳: استیپر - نمایش مراحل پیشرفت
+   شامل ۵ مرحله: اطلاعات حساب، مشخصات تیم، تاکتیک، بازیکنان، رنگ‌ها
+   ============================================================ */
+.wizard-stepper {
+  margin-bottom: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  backdrop-filter: blur(10px);
+}
+
+.wizard-stepper .step-label {
+  font-size: clamp(12px, 1.2vw, 14px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 0.25s var(--ease);
+}
+
+.wizard-stepper .step-label-active {
+  color: var(--gold-500);
+  font-weight: 700;
+}
+
+.wizard-stepper .step-completed {
+  color: var(--pitch-400);
+  font-weight: 600;
+}
+
+.wizard-stepper .step-icon-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s var(--ease);
+}
+
+.wizard-stepper .step-icon-circle.active {
+  border-color: var(--gold-500);
+  color: var(--gold-500);
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.16);
+}
+
+.wizard-stepper .step-icon-circle.completed {
+  border-color: var(--pitch-400);
+  background: var(--pitch-400);
+  color: white;
+}
+
+/* ============================================================
+   بخش ۴: کارت اصلی محتوا
+   شامل تمام فرم‌ها و المان‌های هر مرحله
+   ============================================================ */
+.wizard-card {
+  background: var(--surface-0);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================================
+   بخش ۵: عنوان هر مرحله
+   در بالای هر مرحله نمایش داده می‌شود
+   ============================================================ */
+.step-title {
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 700;
+  color: var(--pitch-800);
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--line);
+}
+
+.step-title .step-icon {
+  font-size: 26px;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--pitch-100), #d9ecda);
+  color: var(--pitch-700);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   بخش ۶: فرم اطلاعات کاربری - مرحله اول
+   شامل فیلدهای نام کاربری، ایمیل، رمز عبور، تکرار رمز
+   ============================================================ */
+.user-info-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.user-info-form .form-field {
+  position: relative;
+}
+
+.user-info-form .form-field label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-700);
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.user-info-form .form-field input {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--line);
+  padding: 13px 16px;
+  font-size: 16px;
+  font-family: var(--font-body);
+  color: var(--ink-900);
+  background: var(--surface-50);
+  transition: all 0.25s var(--ease);
+}
+
+.user-info-form .form-field input::placeholder {
+  color: var(--ink-300);
+}
+
+.user-info-form .form-field input:hover {
+  border-color: #c7d3c9;
+}
+
+.user-info-form .form-field input:focus {
+  outline: none;
+  border-color: var(--pitch-600);
+  background: var(--surface-0);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.14);
+}
+
+.user-info-form .form-field input.input-error {
+  border-color: var(--danger);
+}
+
+.user-info-form .form-field .error-text {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--danger);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ============================================================
+   بخش ۷: فرم اطلاعات تیم - مرحله دوم
+   شامل نام تیم و انتخاب کشور
+   ============================================================ */
+.team-info-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.team-info-form .form-field select {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--line);
+  padding: 13px 16px;
+  font-size: 16px;
+  font-family: var(--font-body);
+  background: var(--surface-50);
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+
+.team-info-form .form-field select:hover {
+  border-color: #c7d3c9;
+}
+
+.team-info-form .form-field select:focus {
+  outline: none;
+  border-color: var(--pitch-600);
+  background: var(--surface-0);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.14);
+}
+
+/* ============================================================
+   بخش ۸: بخش تاکتیک - مرحله سوم
+   شامل انتخاب فرماسیون و سبک بازی
+   ============================================================ */
+.tactics-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.tactics-section .formation-selector,
+.tactics-section .style-selector {
+  background: var(--surface-100);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.tactics-section .formation-preview {
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    linear-gradient(135deg, var(--pitch-600) 0%, var(--pitch-700) 100%);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  text-align: center;
+  margin-top: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.tactics-section .formation-display {
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 800;
+  color: var(--gold-500);
+  letter-spacing: 0.03em;
+  margin-top: 10px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================================================
+   بخش ۹: فیلتر بازیکنان بر اساس پست
+   در مرحله انتخاب بازیکنان
+   ============================================================ */
+.players-filter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.players-filter .filter-chip {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--surface-0);
+  border: 1.5px solid var(--line);
+  color: var(--ink-700);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  transition: all 0.25s var(--ease);
+}
+
+.players-filter .filter-chip:hover {
+  background: var(--pitch-100);
+  border-color: var(--pitch-500);
+  transform: translateY(-1px);
+}
+
+.players-filter .filter-chip-active {
+  background: linear-gradient(135deg, var(--pitch-600), var(--pitch-700));
+  color: white;
+  border-color: var(--pitch-700);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   بخش ۱۰: گرید لیست بازیکنان
+   بازیکنان در قالب کارت‌های شبکه‌ای نمایش داده می‌شوند
+   ============================================================ */
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* ============================================================
+   بخش ۱۱: کارت هر بازیکن
+   اطلاعات هر بازیکن شامل نام، پست، قدرت و قیمت
+   ============================================================ */
+.player-card {
+  background: var(--surface-0);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.28s var(--ease);
+  border: 2px solid transparent;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.player-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line);
+}
+
+.player-card.selected {
+  border-color: var(--pitch-600);
+  background: linear-gradient(180deg, var(--pitch-100), var(--surface-0) 60%);
+  box-shadow: var(--shadow-md);
+}
+
+.player-card .selection-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pitch-600);
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.player-card .player-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.player-card .player-position-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.player-card .position-gk { background: linear-gradient(135deg, #43a047, #2e7d32); }
+.player-card .position-df { background: linear-gradient(135deg, #42a5f5, #1e88e5); }
+.player-card .position-mf { background: linear-gradient(135deg, #ffb74d, #fb8c00); }
+.player-card .position-fw { background: linear-gradient(135deg, #ef5350, #e53935); }
+
+.player-card .player-name {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink-900);
+}
+
+.player-card .player-info {
+  font-size: 13px;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+
+.player-card .player-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.player-card .power-badge {
+  background: var(--pitch-100);
+  color: var(--pitch-700);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.player-card .player-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gold-500);
+}
+
+/* ============================================================
+   بخش ۱۲: شمارنده انتخاب بازیکنان
+   در بالای مرحله انتخاب بازیکن
+   ============================================================ */
+.players-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.players-counter .counter-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.players-counter .counter-badge {
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.25s var(--ease);
+}
+
+.players-counter .counter-complete {
+  background: var(--pitch-100);
+  color: var(--pitch-700);
+}
+
+.players-counter .counter-incomplete {
+  background: var(--surface-100);
+  color: var(--ink-500);
+}
+
+/* ============================================================
+   بخش ۱۳: خلاصه انتخاب‌ها
+   بازیکنان انتخاب شده در پایین مرحله انتخاب بازیکن
+   ============================================================ */
+.players-summary {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px solid var(--line);
+}
+
+.players-summary .summary-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-700);
+  margin-bottom: 12px;
+}
+
+.players-summary .selected-players-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.players-summary .player-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--pitch-100);
+  color: var(--pitch-700);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.players-summary .player-chip .remove-player {
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.65;
+  transition: opacity 0.2s var(--ease);
+}
+
+.players-summary .player-chip .remove-player:hover {
+  opacity: 1;
+}
+
+/* ============================================================
+   بخش ۱۴: بخش رنگ‌بندی - مرحله پنجم
+   شامل انتخاب رنگ اصلی و فرعی با color picker
+   ============================================================ */
+.colors-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.colors-section .color-picker-group {
+  background: var(--surface-100);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.colors-section .color-picker-label {
+  font-weight: 600;
+  color: var(--ink-700);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.colors-section .color-picker-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.colors-section .color-input {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid var(--surface-0);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease);
+}
+
+.colors-section .color-input:hover {
+  transform: scale(1.06);
+}
+
+.colors-section .color-hex {
+  font-family: 'Vazirmatn', monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-700);
+}
+
+.colors-section .color-description {
+  font-size: 13px;
+  color: var(--ink-500);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   بخش ۱۵: پالت سایه‌های رنگ
+   رنگ‌های پیشنهادی نزدیک به رنگ انتخاب شده
+   ============================================================ */
+.color-shades-palette {
+  margin-top: 16px;
+}
+
+.color-shades-palette .palette-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-500);
+  margin-bottom: 8px;
+}
+
+.color-shades-palette .shades-grid {
+  display: flex;
+  gap: 8px;
+}
+
+.color-shades-palette .shade-swatch {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.color-shades-palette .shade-swatch:hover {
+  transform: scale(1.12) translateY(-2px);
+  border-color: var(--ink-900);
+}
+
+/* ============================================================
+   بخش ۱۶: پیش‌نمایش رنگ‌های تیم
+   نمایش گرادینت رنگ‌های انتخاب شده
+   ============================================================ */
+.color-preview {
+  margin-top: 24px;
+  padding: 34px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, var(--primary-color, #1e88e5) 0%, var(--secondary-color, #ff9800) 100%);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.color-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.08));
+  pointer-events: none;
+}
+
+.color-preview .preview-team-name {
+  font-size: clamp(20px, 2.5vw, 29px);
+  font-weight: 800;
+  margin-bottom: 8px;
+  position: relative;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.color-preview .preview-team-subtitle {
+  font-size: clamp(14px, 1.5vw, 16px);
+  opacity: 0.92;
+  position: relative;
+}
+
+/* ============================================================
+   بخش ۱۷: دکمه‌های ناوبری وایزارد
+   دکمه بازگشت و مرحله بعد/تکمیل در پایین فرم
+   ============================================================ */
+.wizard-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 2px solid var(--line);
+}
+
+.wizard-navigation .btn-back {
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  background: var(--surface-100);
+  color: var(--ink-500);
+  border: 2px solid var(--line);
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wizard-navigation .btn-back:hover:not(:disabled) {
+  background: var(--surface-0);
+  border-color: var(--ink-300);
+  color: var(--ink-700);
+}
+
+.wizard-navigation .btn-back:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wizard-navigation .btn-next,
+.wizard-navigation .btn-submit {
+  padding: 13px 34px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, var(--pitch-600) 0%, var(--pitch-500) 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+}
+
+.wizard-navigation .btn-next:hover,
+.wizard-navigation .btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(46, 125, 50, 0.45);
+}
+
+.wizard-navigation .btn-next:active,
+.wizard-navigation .btn-submit:active {
+  transform: translateY(0);
+}
+
+.wizard-navigation .btn-submit {
+  background: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-400) 100%);
+  color: var(--pitch-950);
+  box-shadow: var(--shadow-gold);
+}
+
+.wizard-navigation .btn-submit:hover {
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.5);
+}
+
+/* ============================================================
+   بخش ۱۸: هشدارها و اعلان‌ها
+   استایل مشترک برای Alert‌های داخل فرم
+   ============================================================ */
+.wizard-alert-info {
+  background: #e3f2fd;
+  border-inline-start: 4px solid #1e88e5;
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #0d47a1;
+}
+
+.wizard-alert-error {
+  background: #fdecea;
+  border-inline-start: 4px solid var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #7f1d10;
+}
+
+/* ============================================================
+   بخش ۱۹: جداکننده‌ها
+   برای تفکیک بصری بخش‌های مختلف
+   ============================================================ */
+.wizard-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 85%, transparent);
+  margin: 24px 0;
+  border: none;
+  border-radius: 1px;
+}
+
+/* ============================================================
+   بخش ۲۰: ریسپانسیو - موبایل
+   تنظیمات خاص برای صفحات کوچک (کمتر از 576px)
+   ============================================================ */
+@media (max-width: 576px) {
+  .team-setup-wizard {
+    padding: 16px 8px;
+  }
+
+  .wizard-card {
+    padding: 22px 16px;
+  }
+
+  .wizard-header {
+    padding: 22px 16px;
+  }
+
+  .wizard-header .wizard-icon {
+    font-size: 46px;
+  }
+
+  .user-info-form {
+    grid-template-columns: 1fr;
+  }
+
+  .tactics-section {
+    grid-template-columns: 1fr;
+  }
+
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .colors-section {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-navigation {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .wizard-navigation .btn-back,
+  .wizard-navigation .btn-next,
+  .wizard-navigation .btn-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .players-filter {
+    justify-content: center;
+  }
+
+  .players-summary .selected-players-list {
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   بخش ۲۱: ریسپانسیو - تبلت
+   تنظیمات خاص برای تبلت (بین 576px تا 1024px)
+   ============================================================ */
+@media (min-width: 577px) and (max-width: 1024px) {
+  .team-setup-wizard {
+    padding: 24px 16px;
+  }
+
+  .wizard-card {
+    padding: 32px 24px;
+  }
+
+  .players-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tactics-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   بخش ۲۲: ریسپانسیو - دسکتاپ بزرگ
+   تنظیمات خاص برای صفحات بزرگ (بیشتر از 1440px)
+   ============================================================ */
+@media (min-width: 1440px) {
+  .team-setup-wizard {
+    padding: 60px 40px;
+  }
+
+  .wizard-card {
+    padding: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .players-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tactics-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   بخش ۲۳: انیمیشن‌های عمومی
+   برای بهبود تجربه کاربری
+   ============================================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wizard-card > * {
+  animation: fadeIn 0.35s var(--ease) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wizard-card > * {
+    animation: none;
+  }
+
+  .team-setup-wizard * {
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   بخش ۲۴: حالت پرینت
+   تنظیمات خاص برای چاپ
+   ============================================================ */
+@media print {
+  .team-setup-wizard {
+    background: white;
+  }
+
+  .wizard-navigation {
+    display: none;
+  }
+
+  .wizard-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
+
+/* ============================================================
+   اصلاح نمایش متن دکمه‌ها بدون تغییر طراحی
+   ============================================================ */
+/* ==========================================
+   FIX FONT: Vazirmatn
+========================================== */
+
+.team-setup-wizard,
+.team-setup-wizard *,
+.team-setup-wizard .MuiTypography-root,
+.team-setup-wizard .MuiButton-root,
+.team-setup-wizard .MuiInputBase-root,
+.team-setup-wizard .MuiInputLabel-root,
+.team-setup-wizard .MuiMenuItem-root,
+.team-setup-wizard .MuiChip-root,
+.team-setup-wizard .MuiAlert-root,
+.team-setup-wizard .MuiStepLabel-label {
+  font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+}
+
+/* ==========================================
+   FIX BUTTONS: Prevent Text Overflow
+========================================== */
+
+.team-setup-wizard .wizard-navigation {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  width: 100%;
+  min-width: 0;
+}
+
+.team-setup-wizard .wizard-navigation > .MuiButton-root {
+  box-sizing: border-box !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  line-height: 1.8 !important;
+  text-align: center !important;
+  justify-content: center !important;
+  padding: 12px 16px !important;
+}
+
+/* متن داخل دکمه */
+.team-setup-wizard .wizard-button-label {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-align: center !important;
+  line-height: 1.8 !important;
+}
+
+/* جلوگیری از کوچک شدن آیکون */
+.team-setup-wizard .MuiButton-startIcon,
+.team-setup-wizard .MuiButton-endIcon {
+  flex-shrink: 0 !important;
+}
+
+/* موبایل */
+@media (max-width: 576px) {
+  .team-setup-wizard .wizard-navigation {
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+  }
+
+  .team-setup-wizard .wizard-navigation > .MuiButton-root {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

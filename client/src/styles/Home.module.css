@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+
+* {
+direction: ltr;
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Vazirmatn', sans-serif;
+}
+
+
+.container {
+display: flex;
+flex-direction: column;
+height: 100vh;
+}
+
+
+.nav {
+direction: rtl;
+display: flex;
+flex-direction: row;
+align-items: center;
+justify-content: center;
+background-color: rgb(19, 19, 61);
+width: 100%;
+height: 90px;
+gap: 11rem;
+position: relative;
+}
+
+
+.sal {
+display: flex;
+flex-direction: row;
+gap: 20px;
+}
+
+
+button {
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+font-size: 16px;
+width: 4.3rem;
+height: 2.3rem;
+border-radius: 5px;
+}
+
+
+.log {
+background-color: rgb(161, 29, 29);
+border: solid rgb(218, 50, 50) 3px;
+}
+
+
+.sign {
+background-color: rgb(29, 98, 29);
+border: solid rgb(42, 128, 42) 8px;
+}
+
+
+.uu {
+display: flex;
+flex-direction: row;
+gap: 30px;
+font-size: 16px;
+color: #fff;
+}
+
+
+.fd {
+background: no-repeat center center;
+width: 100%;
+height: 100%;
+}
+
+
+ul {
+list-style-type: none;
+}
+

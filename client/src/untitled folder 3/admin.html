@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>پروفایل مربی - فیروز کریمی</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      background: url("../images/back1.jpg") no-repeat center center fixed;
+      background-size: cover;
+      direction: rtl;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+
+      width: 250px;
+      background-color: rgba(61, 107, 77, 0.558);
+      color: #fff;
+      margin-top: 30px;
+      margin-right: 20px;
+      margin-bottom: 27px;
+      padding-top: 24px ;
+      padding-right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-radius: 20px;
+      font-size: 16px;
+      position: relative;
+      z-index: 2;
+      isolation: isolate;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.01);
+    }
+
+    .main {
+      flex-grow: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin:0;
+      
+    }
+
+
+    .cardd {
+      display: flex;
+      flex-direction: row;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      gap: 400px;
+      height: 88%;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 20px;
+    }
+
+   
+    .topbar .left span {
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .topbar .right {
+      display: flex;
+      flex-direction: row;
+      gap: 15px;
+
+    }
+
+    .topbar .left  {
+     display: flex;
+     flex-direction: row;
+     gap: 60px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+    }
+
+    .coach-photo img {
+      background-color: #e67e22;
+      width: 50%;
+      border-radius: 12px;
+      justify-content: end;
+    }
+
+    .coach-details h1 {
+      color: #e67e22;
+      margin-bottom: 15px;
+    }
+
+    .features-list {
+      list-style: none;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .features-list li {
+      margin-bottom: 10px;
+    }
+
+    .contract-box {
+      background-color: #e0f7dc;
+      color: #2e7d32;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      width: fit-content;
+      margin-bottom: 20px;
+    }
+
+    .equipment-img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .note {
+      font-size: 17px;
+      color: #444;
+      line-height: 2;
+      margin-top: 20px;
+      width: 100%;
+      background-color: #e67e22;
+    }
+
+    .con{
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        height: 94%;
+        background-color: rgba(223, 229, 225, 0.89); 
+        position: relative;
+        z-index: 1;
+    }
+
+    .underbox {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .center-section{
+      display: flex;
+      flex-direction: row;
+    }
+
+
+    .nas{
+        background: url("../images/Background.jpg") no-repeat center center ;
+        width: 100%;
+        height: 100%;
+    }
+    .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            width: 220px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            color: #333;
+        }
+        .card p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .card .amount {
+            font-weight: bold;
+            color: #28a745;
+            display: flex;
+            align-items: center;
+        }
+        .card .amount img {
+            margin-left: 5px;
+            width: 20px;
+            height: 20px;
+        }
+        .card .date {
+            color: #999;
+            font-size: 12px;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .input-group input {
+            padding: 5px;
+            margin-left: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            width: 60px;
+        }
+        .icon-add {
+            width: 20px;
+            height: 20px;
+            margin-left: 5px;
+        }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="con">
+    <!-- Sidebar -->
+  
+
+    <!-- Main Content -->
+    <div class="main">
+      <!-- Topbar -->
+      
+      <!-- Profile Info -->
+      <div class="cardd">
+        <div class="container">
+            <div class="card">
+                <h3>واریز به حساب جاری</h3>
+                <p>جزئیات واریز: 1689274</p>
+                <p>ایمیل: sarlak265@gmail.com</p>
+                <p>کد رهگیری: sarlak2517</p>
+                <p>شماره #NB47899152</p>
+                <p>توضیحات: واریز وجه</p>
+                <p class="date">تاریخ واریز: 14/04/17</p>
+            </div>
+            <div class="card">
+                <h3>برداشت از حساب جاری</h3>
+                <p>جزئیات واریز: 1689274</p>
+                <p>ایمیل: sarlak265@gmail.com</p>
+                <p>کد رهگیری: sarlak2517</p>
+                <p>مبلغ: 100000</p>
+                <p class="date">تاریخ: 14/04/09</p>
+                <p>مبلغ: 50000</p>
+                <p class="date">تاریخ: 14/04/17</p>
+                <p>مبلغ: 350000</p>
+                <p class="date">تاریخ: 14/04/09</p>
+                <p>مبلغ: 100000</p>
+                <p class="date">تاریخ: 14/08/04</p>
+                <p>مبلغ: 200000</p>
+                <p class="date">تاریخ: 14/07/01</p>
+                <p class="date">زمان: 17:35 روز 14/04/17</p>
+                <p>مبلغ کل: 50000</p>
+            </div>
+            <div class="card">
+                <h3>واریز به حساب جاری</h3>
+                <p>جزئیات واریز: 1689274</p>
+                <p>مبلغ: 3</p>
+                <p>توضیحات: واریز وجه</p>
+                <p class="amount">1260 <img src="https://via.placeholder.com/20x20?text=+" alt="Add" class="icon-add"></p>
+                <button class="button">واریز</button>
+            </div>
+            <div class="card">
+                <h3>افزایش موجودی حساب</h3>
+                <p>جزئیات واریز: 149358</p>
+                <p>مبلغ: 3</p>
+                <p>توضیحات: افزایش موجودی</p>
+                <p class="amount">450 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+                <p class="amount">150 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+                <p class="amount">500000 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+                <p class="amount">150000 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+                <div class="input-group">
+                    <input type="text" value="450">
+                    <button class="button">افزایش</button>
+                </div>
+            </div>
+            <div class="card">
+                <h3>افزایش موجودی حساب</h3>
+                <p>جزئیات واریز: 149358</p>
+                <p>مبلغ: 7</p>
+                <p>توضیحات: افزایش موجودی</p>
+                <p class="amount">1 2 3 <img src="https://via.placeholder.com/20x20?text=$" alt="Money"></p>
+                <div class="input-group">
+                    <input type="text" value="150">
+                    <button class="button">افزایش</button>
+                </div>
+            </div>
+        </div>
+      </div>
+
+    </div>
+    </div>
+  </div>
+
+</body>
+</html>

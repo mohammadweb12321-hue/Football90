@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      background: #1e2a44;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+    }
+    .container {
+      display: grid;
+      grid-template-areas:
+        "header header header"
+        "main main sidebar"
+        "footer footer footer";
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: 2fr 1fr 300px;
+      height: 100vh;
+      gap: 5px;
+    }
+    .header {
+      grid-area: header;
+      background: #2c3e50;
+      padding: 10px;
+      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e74c3c;
+    }
+    .header img {
+      width: 30px;
+      height: 30px;
+    }
+    .header .stats {
+      display: flex;
+      align-items: center;
+    }
+    .header .stats img {
+      margin-right: 10px;
+    }
+    .main {
+      grid-area: main;
+      background: #2c3e50;
+      padding: 10px;
+      overflow-y: auto;
+    }
+    .match-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      padding: 5px;
+      background: #34495e;
+      border-left: 5px solid #e74c3c;
+    }
+    .match-row .team {
+      display: flex;
+      align-items: center;
+    }
+    .match-row .team img {
+      width: 20px;
+      height: 20px;
+      margin-left: 5px;
+    }
+    .match-row .vs {
+      color: #e74c3c;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+    .match-row .score {
+      color: #e74c3c;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    .standings {
+      margin-top: 20px;
+    }
+    .standings table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #34495e;
+    }
+    .standings th, .standings td {
+      border: 1px solid #bdc3c7;
+      padding: 5px;
+      text-align: center;
+    }
+    .standings th {
+      background: #3498db;
+      color: #fff;
+    }
+    .standings tr:nth-child(even) {
+      background: #2c3e50;
+    }
+    .sidebar {
+      grid-area: sidebar;
+      background: #1e2a44;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar .club-logo {
+      width: 60px;
+      height: 60px;
+      align-self: center;
+      margin-bottom: 10px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px;
+      background: #34495e;
+      border-radius: 5px;
+    }
+    .option.selected {
+      background: #27ae60;
+    }
+    .option input[type="checkbox"] {
+      margin-left: 10px;
+    }
+    .footer {
+      grid-area: footer;
+      background: #16a085;
+      padding: 10px;
+      text-align: center;
+    }
+    .prize {
+      text-align: center;
+    }
+    .prize img {
+      width: 100px;
+      height: 100px;
+      margin-top: 10px;
+    }
+    .prize .rank {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="bell-icon.png" alt="Notification">
+      <div class="stats">
+        <h2>نتایج بازی‌های هفته دوم</h2>
+        <div>
+          <p>تعداد بازی‌ها: 47 | موجودی: 1,293,000 <img src="coin-icon.png" alt="Coin"></p>
+        </div>
+      </div>
+      <img src="chart-icon.png" alt="Chart">
+    </div>
+    <div class="main">
+      <div class="match-row">
+        <div class="team">سپاهان <img src="team-icon.png" alt="Team"></div>
+        <span class="vs">VS</span>
+        <div class="team">گسترش فولاد تبریز <img src="team-icon.png" alt="Team"></div>
+        <span class="score">0 - 1</span>
+      </div>
+      <div class="match-row">
+        <div class="team">گسترش فولاد تبریز <img src="team-icon.png" alt="Team"></div>
+        <span class="vs">VS</span>
+        <div class="team">استقلال خوزستان <img src="team-icon.png" alt="Team"></div>
+        <span class="score">2 - 1</span>
+      </div>
+      <div class="match-row">
+        <div class="team">استقلال خوزستان <img src="team-icon.png" alt="Team"></div>
+        <span class="vs">VS</span>
+        <div class="team">ذوب آهن <img src="team-icon.png" alt="Team"></div>
+        <span class="score">3 - 1</span>
+      </div>
+      <div class="match-row">
+        <div class="team">ذوب آهن <img src="team-icon.png" alt="Team"></div>
+        <span class="vs">VS</span>
+        <div class="team">سپاهان <img src="team-icon.png" alt="Team"></div>
+        <span class="score">2 - 1</span>
+      </div>
+      <div class="standings">
+        <table>
+          <tr>
+            <th>نام تیم</th>
+            <th>بازی</th>
+            <th>برد</th>
+            <th>مساوی</th>
+            <th>باخت</th>
+            <th>تفاضل گل</th>
+            <th>امتیاز</th>
+          </tr>
+          <tr>
+            <td>گسترش فولاد تبریز</td>
+            <td>5</td>
+            <td>+1</td>
+            <td>7</td>
+            <td>8</td>
+            <td>2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>استقلال خوزستان</td>
+            <td>4</td>
+            <td>-3</td>
+            <td>7</td>
+            <td>4</td>
+            <td>1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>ذوب آهن</td>
+            <td>3</td>
+            <td>-6</td>
+            <td>11</td>
+            <td>5</td>
+            <td>0</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>سپاهان</td>
+            <td>0</td>
+            <td>-11</td>
+            <td>15</td>
+            <td>4</td>
+            <td>0</td>
+            <td>3</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="sidebar">
+      <img src="psg-logo.png" alt="Club Logo" class="club-logo">
+      <div class="options">
+        <div class="option selected">
+          <span>نمایش جدول</span>
+          <input type="checkbox" checked>
+        </div>
+        <div class="option selected">
+          <span>نمایش نتایج</span>
+          <input type="checkbox" checked>
+        </div>
+        <div class="option">
+          <span>آمار بازی</span>
+          <input type="checkbox">
+        </div>
+        <div class="option">
+          <span>بررسی وضعیت</span>
+          <input type="checkbox">
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="prize">
+        <h3>جوایز 3 تیم برتر</h3>
+        <p class="rank">رتبه 1: 40 میلیون + 3,000,000 <img src="coin-icon.png" alt="Coin"></p>
+        <p class="rank">رتبه 2: 20 میلیون + 2,000,000 <img src="coin-icon.png" alt="Coin"></p>
+        <p class="rank">رتبه 3: 10 میلیون + 1,000,000 <img src="coin-icon.png" alt="Coin"></p>
+        <p class="rank">رتبه 4: 5 میلیون + 500,000 <img src="coin-icon.png" alt="Coin"></p>
+        <img src="trophy.png" alt="Trophy">
+        <p>جایزه ویژه: 10,000,000</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
