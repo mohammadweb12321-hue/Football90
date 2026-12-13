@@ -66,7 +66,7 @@ const Login = () => {
       setMessageType('success');
 
       setTimeout(() => {
-        navigate(user.role === 'admin' ? '/admin' : '/CoachProfile2');
+        navigate(user.role === 'admin' ? '/Addmin' : '/CoachProfile2');
       }, 1200);
 
     } catch (err) {
