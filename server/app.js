@@ -48,7 +48,7 @@ fs.mkdirSync(path.join(uploadsRoot, 'coaches'), { recursive: true });
 // تنظیم Socket.IO با CORS گسترده‌تر برای جلوگیری از قطع شدن
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173"], // همه پورت‌های ممکن
+    origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173", "https://mohammadweb599-lang.github.io"], // همه پورت‌های ممکن
     methods: ["GET", "POST"],
     credentials: true
   },
@@ -64,7 +64,7 @@ app.use(helmet({
 }));
 app.use(compression());
 app.use(cors({
-  origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173"],
+  origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173", "https://mohammadweb599-lang.github.io"],
   credentials: true
 }));
 app.use(express.json());
