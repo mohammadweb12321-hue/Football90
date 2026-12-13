@@ -25,7 +25,7 @@ echo ""
 echo "=== 2) پروفایل با توکن ==="
 PROF=$(curl -s -X GET "$BASE/api/auth/profile" -H "Authorization: Bearer $TOKEN")
 echo "$PROF"
-echo "$PROF" | grep -q '"user"' && echo "پروفایل: OK" || echo "پروفایل: خطا"
+echo "$PROF" | grep -q '"success":true' && echo "$PROF" | grep -q '"_id"' && echo "پروفایل: OK" || echo "پروفایل: خطا"
 echo ""
 
 echo "=== 3) ورود ==="
