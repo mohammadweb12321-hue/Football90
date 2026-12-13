@@ -65,30 +65,6 @@ function Profile() {
     setProfile(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleAvatarUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    try {
-      setSaving(true);
-      const response = await userService.uploadAvatar(file);
-      if (response.avatar) {
-        setProfile(prev => ({
-          ...prev,
-          profile: {
-            ...prev.profile,
-            avatar: response.avatar
-          }
-        }));
-        setMessage('✅ آواتار با موفقیت آپلود شد');
-      }
-    } catch (error) {
-      setMessage('خطا در آپلود آواتار');
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const handleSave = async () => {
     try {
       setSaving(true);
