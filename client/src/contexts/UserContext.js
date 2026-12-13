@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { socket } from '../socket'; // فایل socket.js که قبلاً ساختیم
+import { socket } from '../socket';
+import api from '../services/api';
 
 const UserContext = createContext(undefined);
 
@@ -8,37 +9,65 @@ export function UserProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // چک کردن کاربر ذخیره‌شده در localStorage بعد از رفرش صفحه
-    const storedToken = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
+    let active = true;
 
-    if (storedToken && storedUser) {
-      try {
-        const parsedUser = JSON.parse(storedUser);
-        setUser(parsedUser);
-
-        // دوباره اتصال socket با توکن
-        socket.auth = { token: storedToken };
-        socket.connect();
-      } catch (err) {
-        console.error('خطا در لود کاربر از localStorage:', err);
-        localStorage.removeItem('token');
+    const restoreSession = async () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
         localStorage.removeItem('user');
+        if (active) {
+          setUser(null);
+          setLoading(false);
+        }
+        return;
       }
-    }
 
-    setLoading(false);
+      try {
+        const response = await api.get('/auth/profile');
+        const freshUser = response.data?.user || response.data;
+        if (!freshUser?._id) {
+          throw new Error('پاسخ پروفایل از سرور معتبر نیست');
+        }
+
+        if (active) {
+          setUser(freshUser);
+          socket.auth = { token };
+          if (!socket.connected) socket.connect();
+        }
+      } catch (error) {
+        console.error('خطا در بازیابی نشست کاربر:', error);
+        if (error.response?.status === 401 || error.response?.status === 404) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          if (active) setUser(null);
+        } else {
+          // در قطعی موقت شبکه، اطلاعات قبلی فقط برای نمایش موقت حفظ می‌شود.
+          try {
+            const cachedUser = JSON.parse(localStorage.getItem('user') || 'null');
+            if (active) setUser(cachedUser);
+          } catch {
+            localStorage.removeItem('user');
+            if (active) setUser(null);
+          }
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    restoreSession();
+    return () => { active = false; };
   }, []);
 
-  // وقتی کاربر تغییر کرد (مثلاً بعد از لاگین یا آپدیت)، ذخیره کن
   useEffect(() => {
     if (user) {
       localStorage.setItem('user', JSON.stringify(user));
+    } else if (!localStorage.getItem('token')) {
+      localStorage.removeItem('user');
     }
   }, [user]);
 
   const value = { user, setUser, loading };
-
   return (
     <UserContext.Provider value={value}>
       {children}
