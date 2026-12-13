@@ -79,15 +79,22 @@ router.post('/register', async (req, res) => {
     });
   } catch (err) {
     console.error('خطا در ثبت‌نام:', err);
+    if (err.code === 11000) {
+      return res.status(409).json({ success: false, message: 'ایمیل یا نام کاربری قبلاً استفاده شده است' });
+    }
     res.status(500).json({ success: false, message: 'خطای سرور' });
   }
 });
 
 // ورود
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
+  const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const password = typeof req.body.password === 'string' ? req.body.password : '';
 
   try {
+    if (!email || !password) {
+      return res.status(400).json({ success: false, message: 'ایمیل و رمز عبور الزامی است' });
+    }
     const user = await User.findOne({ email });
     if (!user) {
       return res.status(400).json({ success: false, message: 'کاربر یافت نشد' });
