@@ -9,6 +9,7 @@ import Image200 from '../images/pngimg.com - coin_PNG36871.png';
 import Image300 from '../images/pie-chart.png';
 import Image400 from '../images/private-account.png';
 import { userService } from '../services/userService';
+import { useUser } from '../contexts/UserContext';
 import { facilityService } from '../services/facilityService';
 
 function Profile() {
@@ -21,15 +22,15 @@ function Profile() {
   const [profile, setProfile] = useState({
     username: '',
     email: '',
-    profile: {
-      firstName: '',
-      lastName: '',
-      bio: '',
-      avatar: ''
-    },
+    teamName: '',
+    manager: '',
+    description: '',
     coins: 0,
+    banknotes: 0,
+    teamPower: 0,
     role: 'user'
   });
+  const { setUser } = useUser();
   const [facilities, setFacilities] = useState(null);
 
   useEffect(() => {
@@ -61,21 +62,7 @@ function Profile() {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    if (name.startsWith('profile.')) {
-      const field = name.split('.')[1];
-      setProfile(prev => ({
-        ...prev,
-        profile: {
-          ...prev.profile,
-          [field]: value
-        }
-      }));
-    } else {
-      setProfile(prev => ({
-        ...prev,
-        [name]: value
-      }));
-    }
+    setProfile(prev => ({ ...prev, [name]: value }));
   };
 
   const handleAvatarUpload = async (e) => {
@@ -106,11 +93,14 @@ function Profile() {
     try {
       setSaving(true);
       setMessage('');
-      await userService.updateProfile({
-        firstName: profile.profile.firstName,
-        lastName: profile.profile.lastName,
-        bio: profile.profile.bio
+      const response = await userService.updateProfile({
+        teamName: profile.teamName,
+        manager: profile.manager,
+        description: profile.description
       });
+      const updatedUser = response.user || profile;
+      setProfile(prev => ({ ...prev, ...updatedUser }));
+      setUser(prev => prev ? { ...prev, ...updatedUser } : prev);
       setMessage('✅ پروفایل با موفقیت به‌روزرسانی شد');
       setEditing(false);
     } catch (error) {
@@ -154,7 +144,7 @@ function Profile() {
         <div className="main1">
           <div className="slam">
             <div className="left">
-              <div className='col1'> <span>نام تیم: {profile.username}</span></div>
+              <div className='col1'> <span>نام تیم: {profile.teamName || '---'}</span></div>
               <div className='col2'> <img src={Image200} alt="سکه"/> <span> {profile.coins?.toLocaleString() || 0}</span></div>
               <div className='col3'> <img src={cashImage} alt="پول" /> <span> 47 اسکناس</span> </div>
               <div className='col4'> <img src={Image300} alt="آمار"/> <span> آمار</span></div>
@@ -243,38 +233,22 @@ function Profile() {
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
-                {/* آواتار */}
+                {/* تصویر حساب؛ آپلود آواتار تا زمان اتصال endpoint مربوطه غیرفعال است */}
                 <div>
                   <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
-                    {profile.profile?.avatar ? (
-                      <img 
-                        src={`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}${profile.profile.avatar}`}
-                        alt="آواتار"
-                        style={{ width: '150px', height: '150px', borderRadius: '50%', objectFit: 'cover' }}
-                      />
-                    ) : (
-                      <div style={{ 
-                        width: '150px', 
-                        height: '150px', 
-                        borderRadius: '50%', 
-                        backgroundColor: '#ddd',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        margin: '0 auto'
-                      }}>
-                        <FaUser size={60} />
-                      </div>
-                    )}
+                    <div style={{
+                      width: '150px',
+                      height: '150px',
+                      borderRadius: '50%',
+                      backgroundColor: '#ddd',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      margin: '0 auto'
+                    }}>
+                      <FaUser size={60} />
+                    </div>
                   </div>
-                  {editing && (
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleAvatarUpload}
-                      style={{ width: '100%' }}
-                    />
-                  )}
                 </div>
 
                 {/* اطلاعات */}
@@ -315,12 +289,12 @@ function Profile() {
 
                   <div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                      نام
+                      نام تیم
                     </label>
                     <input
                       type="text"
-                      name="profile.firstName"
-                      value={profile.profile?.firstName || ''}
+                      name="teamName"
+                      value={profile.teamName || ''}
                       onChange={handleInputChange}
                       disabled={!editing}
                       style={{
@@ -335,12 +309,12 @@ function Profile() {
 
                   <div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                      نام خانوادگی
+                      نام مدیر
                     </label>
                     <input
                       type="text"
-                      name="profile.lastName"
-                      value={profile.profile?.lastName || ''}
+                      name="manager"
+                      value={profile.manager || ''}
                       onChange={handleInputChange}
                       disabled={!editing}
                       style={{
@@ -355,11 +329,11 @@ function Profile() {
 
                   <div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                      بیوگرافی
+                      توضیحات
                     </label>
                     <textarea
-                      name="profile.bio"
-                      value={profile.profile?.bio || ''}
+                      name="description"
+                      value={profile.description || ''}
                       onChange={handleInputChange}
                       disabled={!editing}
                       rows="4"
