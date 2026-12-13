@@ -1,7 +1,7 @@
 // src/socket.js
 import { io } from 'socket.io-client';
 
-const SOCKET_URL = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+const SOCKET_URL = 'https://api.nourraai.ir';
 // دریافت توکن از localStorage
 const getToken = () => localStorage.getItem('token');
 
