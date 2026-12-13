@@ -7,10 +7,21 @@ const authMiddleware = require('../Middleware/auth');
 
 // ثبت‌نام
 router.post('/register', async (req, res) => {
-  const { username, email, password, role } = req.body;
+  const username = typeof req.body.username === 'string' ? req.body.username.trim() : '';
+  const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const password = typeof req.body.password === 'string' ? req.body.password : '';
 
   try {
+    if (!username || username.length < 3 || username.length > 20 || !email || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
+      return res.status(400).json({ success: false, message: 'نام کاربری، ایمیل معتبر و رمز عبور حداقل ۸ کاراکتری الزامی است' });
+    }
+
     console.log('📝 درخواست ثبت‌نام:', { username, email });
+
+    const existingUsername = await User.findOne({ username });
+    if (existingUsername) {
+      return res.status(409).json({ success: false, message: 'این نام کاربری قبلاً استفاده شده است' });
+    }
 
     let user = await User.findOne({ email });
     if (user) {
@@ -23,7 +34,7 @@ router.post('/register', async (req, res) => {
       username,
       email,
       password: hashedPassword,
-      role: role && ['user', 'admin'].includes(role) ? role : 'user',
+      role: 'user',
       coins: 10000,
       banknotes: 10,
       teamName: `${username} تیم`,
