@@ -186,9 +186,9 @@ router.put('/profile', authMiddleware(), async (req, res) => {
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
 
-    if (teamName) user.teamName = teamName;
-    if (manager) user.manager = manager;
-    if (description) user.description = description;
+    if (typeof teamName === 'string') user.teamName = teamName.trim();
+    if (typeof manager === 'string') user.manager = manager.trim();
+    if (typeof description === 'string') user.description = description.trim();
 
     await user.save();
 
