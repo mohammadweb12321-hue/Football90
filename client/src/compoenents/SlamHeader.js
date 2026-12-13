@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useUser } from '../contexts/UserContext';
 import { socket } from '../socket';
+import api from '../services/api';
 
 // تصاویر
 import imagePcg from '../images/4photoshop-psg-vector-logo-لوگو-پاری-سن-ژرمن.jpg';
@@ -55,22 +56,8 @@ const SlamHeader = () => {
     // fallback: اگر سوکت هنوز داده‌ای نداده، از API بگیر
     const fetchInitial = async () => {
       try {
-        const token = localStorage.getItem('token');
-        if (!token) throw new Error('توکن وجود ندارد');
-
-        const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
-        const res = await fetch(`${apiUrl}/api/auth/profile`, {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          }
-        });
-
-        if (!res.ok) {
-          throw new Error('خطا در گرفتن پروفایل');
-        }
-
-        const data = await res.json();
+        const res = await api.get('/auth/profile');
+        const data = res.data;
         console.log('داده اولیه از API:', data);
         setUser(data.user || data); // بسته به ساختار پاسخ سرور
       } catch (err) {
