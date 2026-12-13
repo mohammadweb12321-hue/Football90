@@ -73,7 +73,7 @@ const SlamHeader = () => {
     return () => {
       socket.off('user:update', handleUserUpdate);
     };
-  }, [userFromContext, setUser]);
+  }, [userFromContext?._id, setUser]);
 
   if (isLoading) {
     return <div className="slam">در حال بارگذاری...</div>;
