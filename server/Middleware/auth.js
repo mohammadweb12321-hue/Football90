@@ -15,8 +15,13 @@ const authMiddleware = (roles = []) => {
             });
         }
 
+        const jwtSecret = process.env.JWT_SECRET;
+        if (!jwtSecret) {
+            return res.status(500).json({ success: false, msg: 'تنظیمات احراز هویت سرور کامل نیست' });
+        }
+
         try {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'default-secret-key');
+            const decoded = jwt.verify(token, jwtSecret);
             req.user = decoded;
 
             // چک کردن نقش کاربر
