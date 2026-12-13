@@ -67,6 +67,9 @@ const userSchema = new mongoose.Schema({
     maxlength: 20,
     trim: true
   },
+  manager: { type: String, default: '', trim: true, maxlength: 60 },
+  description: { type: String, default: '', maxlength: 500 },
+  teamLogo: { type: String, default: null },
   teamCity: { type: String, default: 'تهران' },
   coins: { type: Number, default: 10000, min: 0 },
   banknotes: { type: Number, default: 10, min: 0 },
