@@ -26,7 +26,7 @@ import SlamHeader from '../compoenents/SlamHeader';
 import "../styles/shop.css"
 
 // ========== آدرس سرور تصاویر ==========
-const IMAGE_BASE_URL = (process.env.REACT_APP_API_URL || 'http://localhost:5003').replace(/\/$/, '');
+const IMAGE_BASE_URL = (process.env.REACT_APP_API_URL || 'https://api.nourraai.ir').replace(/\/$/, '');
 
 const DEFAULT_PLAYER_IMAGE = image2;
 
