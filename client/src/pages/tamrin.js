@@ -17,7 +17,7 @@ import SlamHeader from '../compoenents/SlamHeader';
 import "../styles/risponsive.css"
 
 // ========== آدرس سرور تصاویر ==========
-const IMAGE_BASE_URL = 'http://localhost:5003';
+const IMAGE_BASE_URL = 'https://api.nourraai.ir';
 
 // ========== تصویر پیش‌فرض بازیکن ==========
 const DEFAULT_PLAYER_IMAGE = 'https://via.placeholder.com/150?text=Player';
