@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/football90/static/css/main.198fe49b.css",
-    "main.js": "/football90/static/js/main.1701b7fc.js",
+    "main.js": "/football90/static/js/main.a8d47ccd.js",
     "static/media/back1.jpg": "/football90/static/media/back1.0349203c562943784017.jpg",
     "static/media/fr13632221_Soccer_Ball_Png_www.gfiles.ir.png": "/football90/static/media/fr13632221_Soccer_Ball_Png_www.gfiles.ir.c3e4ea82e570cb03adab.png",
     "static/media/کاپ 7.png": "/football90/static/media/کاپ 7.e8100f325f251b0c3052.png",
@@ -70,10 +70,10 @@
     "static/media/تیک-سبز.png": "/football90/static/media/تیک-سبز.a5ccd823eec5f737eae3.png",
     "index.html": "/football90/index.html",
     "main.198fe49b.css.map": "/football90/static/css/main.198fe49b.css.map",
-    "main.1701b7fc.js.map": "/football90/static/js/main.1701b7fc.js.map"
+    "main.a8d47ccd.js.map": "/football90/static/js/main.a8d47ccd.js.map"
   },
   "entrypoints": [
     "static/css/main.198fe49b.css",
-    "static/js/main.1701b7fc.js"
+    "static/js/main.a8d47ccd.js"
   ]
 }
