@@ -97,7 +97,7 @@ const SimpleTeamForm = () => {
     setSuccess('');
 
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+      const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
       const defaults = {
         stadiumLevel: 3,
         sponsorLevel: 3,
