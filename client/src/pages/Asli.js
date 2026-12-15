@@ -265,7 +265,7 @@ function Home2() {
             <p className="text-center" style={{ color: '#666' }}>در حال بارگذاری...</p>
           ) : offers.length === 0 ? (
             <p className="text-center" style={{ color: '#666' }}>
-              فعلا آفر فعالی نداریم؛ دوباره سر بزنید! 🏷️
+             فعلا آفر فعالی نداریم ؛ دوباره بزنید! 🏷️
             </p>
           ) : (
             <div className="row g-4 justify-content-center">
