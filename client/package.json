@@ -1,8 +1,8 @@
 {
   "name": "client",
   "version": "0.1.0",
-    "private": true,
-  "proxy": "http://localhost:5003",
+  "private": true,
+  "proxy": "https://api.nourraai.ir",
   "homepage": "https://mohammadweb599-lang.github.io/football90",
   "dependencies": {
     "@emotion/react": "^11.14.0",
