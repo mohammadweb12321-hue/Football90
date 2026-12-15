@@ -36,6 +36,7 @@ import {
   CloudUpload
 } from '@mui/icons-material';
 import '../styles/TeamSetupWizard.css';
+import api from '../services/api';
 
 const TeamSetupWizard = ({ onSubmit }) => {
   const [activeStep, setActiveStep] = useState(0);
@@ -133,17 +134,11 @@ const TeamSetupWizard = ({ onSubmit }) => {
         return;
       }
       
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
-      const res = await fetch(`${apiUrl}/api/admin/players`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      
-      if (res.ok) {
-        const data = await res.json();
-        if (data.players && data.players.length > 0) {
-          setAdminPlayers(data.players);
-          setHasAdminPlayers(true);
-        }
+      const response = await api.get('/admin/players');
+      const data = response.data;
+      if (data.players && data.players.length > 0) {
+        setAdminPlayers(data.players);
+        setHasAdminPlayers(true);
       }
     } catch (error) {
       console.error('خطا در بارگذاری بازیکنان ادمین:', error);
@@ -236,21 +231,10 @@ const TeamSetupWizard = ({ onSubmit }) => {
       const uploadData = new FormData();
       uploadData.append('logo', file);
       
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
-      const token = localStorage.getItem('token');
-      const res = await fetch(`${apiUrl}/api/upload/logo`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` },
-        body: uploadData
-      });
-      
-      if (res.ok) {
-        const data = await res.json();
-        handleChange('uploadedLogo', data.url);
-        handleChange('teamLogo', data.url);
-      } else {
-        alert('خطا در آپلود لوگو');
-      }
+      const response = await api.post('/upload/logo', uploadData);
+      const data = response.data;
+      handleChange('uploadedLogo', data.url);
+      handleChange('teamLogo', data.url);
     } catch (error) {
       console.error('خطا در آپلود لوگو:', error);
       alert('خطا در آپلود لوگو');
