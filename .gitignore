@@ -1,0 +1,47 @@
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+build/
+dist/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Private keys and certificates
+*.pem
+*.key
+
+# Backups and archives
+*.zip
+*.bak
+
+# Ignore nested Git repositories
+client/.git/
+server/.git/
+check-players-db.js
+
+# Preserve local Git history backups
+client/.git-local-backup/
+server/.git-local-backup/
+server/server900-mirror/
+
+# Local test scripts containing hardcoded credentials
+server/check-users.js
+server/gen-token.js
+server/test-server.js
