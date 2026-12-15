@@ -43,7 +43,7 @@ import SlamHeader from '../compoenents/SlamHeader';
 import "../styles/risponsive.css"
 import { squadService, normalizePlayers } from '../services/squadService';
 
-const IMAGE_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+const IMAGE_BASE_URL = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
 
 function getPlayerImage(player) {
   if (!player?.image) return null;
