@@ -50,7 +50,7 @@ const PackagePurchase = () => {
     if (!selectedPackage) return;
     setLoading(true); setMessage('');
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+      const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
       const res = await axios.post(`${apiUrl}/api/purchase/request`, {
         packageType: selectedType, packageName: selectedPackage.name,
         amount: selectedPackage.amount, price: selectedPackage.price,
