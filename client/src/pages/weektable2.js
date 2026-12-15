@@ -104,7 +104,7 @@ function WeekTable() {
 
   const fetchLeagueTable = async (leagueName, userTeamName) => {
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+      const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
       const token = localStorage.getItem('token');
       const res = await fetch(`${apiUrl}/api/league/standings?league=${encodeURIComponent(leagueName || 'لیگ محلات دسته 3')}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {}
@@ -125,7 +125,7 @@ function WeekTable() {
 
   const fetchWeekMatches = useCallback(async (userProfileData) => {
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+      const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
       const token = localStorage.getItem('token');
       const res = await fetch(`${apiUrl}/api/league/week-matches`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {}
@@ -161,7 +161,7 @@ function WeekTable() {
   const loadMatchDetails = async (match) => {
     if (!match?._id) return;
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+      const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
       const token = localStorage.getItem('token');
       const res = await fetch(`${apiUrl}/api/match/${match._id}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {}
@@ -262,7 +262,7 @@ function WeekTable() {
 
   const handleScheduleLeague = async () => {
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+      const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
       const token = localStorage.getItem('token');
       await fetch(`${apiUrl}/api/league/generate-week`, {
         method: 'POST',
@@ -297,7 +297,7 @@ function WeekTable() {
     if (!activeCup) return;
     setCupMessage('');
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+      const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
       const token = localStorage.getItem('token');
       const res = await fetch(`${apiUrl}/api/cup/${activeCup._id}/register`, {
         method: 'POST',
@@ -448,7 +448,7 @@ function WeekTable() {
           setPaymentPackages(Array.isArray(p) ? p : []);
         });
 
-        const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+        const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
         const token = localStorage.getItem('token');
         const cupRes = await fetch(`${apiUrl}/api/cup/active`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {}
@@ -469,7 +469,7 @@ function WeekTable() {
 
     const cupInterval = setInterval(async () => {
       try {
-        const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5003';
+        const apiUrl = process.env.REACT_APP_API_URL || 'https://api.nourraai.ir';
         const token = localStorage.getItem('token');
         const cupRes = await fetch(`${apiUrl}/api/cup/active`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {}
