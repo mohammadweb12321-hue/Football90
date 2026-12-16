@@ -35,8 +35,8 @@ function Sidebar() {
         <FaChartBar /> لیگ‌های من
       </Link>
 
-       <Link to="/DailyPrizes">
-        <FaChartBar /> جوایز روزانه
+       <Link to="/Rewards">
+        <FaCoins /> جوایز و پیشنهادها
       </Link>
       
       <Link to="/tarkib">
