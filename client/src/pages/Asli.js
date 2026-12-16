@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
-import { useUser } from '../contexts/UserContext';
 
 import { FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
@@ -15,9 +14,6 @@ import styles from '../styles/Home2.module.css';
 
 
 function Home2() {
-  const { user, setUser } = useUser();
-  const navigate = useNavigate();
-
   const [backgroundImage, setBackgroundImage] = useState(`${process.env.PUBLIC_URL}/images/2398.jpg`);
   // تشخیص اینکه آیا کاربر تیمش را تنظیم کرده است
   const needsTeamSetup = user && (!user.teamName || user.teamName === 'سی تی' || user.teamName === '');
@@ -271,6 +267,7 @@ function Home2() {
 
 
 
+    </div>
   );
 }
 
