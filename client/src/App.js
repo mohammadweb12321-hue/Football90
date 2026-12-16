@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { LandscapeNotice } from './components/LandscapeNotice';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
@@ -43,7 +43,7 @@ import PackagePurchase from './compoenents/PackagePurchase';
 import TeamSetupWizard from './compoenents/TeamSetupWizard';
 import loader from './compoenents/loader';
 import TeamSetupWizardPage from './pages/TeamSetupWizardPage';
-import DailyPrizes from './pages/DailyPrizes';
+import RewardsCenter from './pages/RewardsCenter';
 
 
 function App() {
@@ -72,7 +72,8 @@ function App() {
       <Route path="/Addmin" element={<Addmin />} />
       <Route path="/Amar" element={<Amar />} />
       <Route path="/Sponser" element={<Sponser />} />
-      <Route path="/DailyPrizes" element={<DailyPrizes />} />
+      <Route path="/Rewards" element={<RewardsCenter />} />
+      <Route path="/DailyPrizes" element={<Navigate to="/Rewards?tab=daily" replace />} />
       <Route path="/Tarkib" element={<Tarkib />} />
       <Route path="/shop2" element={<Shop2 />} />
       <Route path="/Home2" element={<Home2 />} />
