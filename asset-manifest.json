@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/Football90/static/css/main.84101031.css",
-    "main.js": "/Football90/static/js/main.43cfdbea.js",
+    "main.css": "/Football90/static/css/main.a5fe2b99.css",
+    "main.js": "/Football90/static/js/main.17be7ff5.js",
     "static/media/back1.jpg": "/Football90/static/media/back1.0349203c562943784017.jpg",
     "static/media/fr13632221_Soccer_Ball_Png_www.gfiles.ir.png": "/Football90/static/media/fr13632221_Soccer_Ball_Png_www.gfiles.ir.c3e4ea82e570cb03adab.png",
     "static/media/کاپ 7.png": "/Football90/static/media/کاپ 7.e8100f325f251b0c3052.png",
@@ -56,10 +56,12 @@
     "static/media/کمپ.jpg": "/Football90/static/media/کمپ.be4f5929bb679f36065f.jpg",
     "static/media/4photoshop-psg-vector-logo-لوگو-پاری-سن-ژرمن.jpg": "/Football90/static/media/4photoshop-psg-vector-logo-لوگو-پاری-سن-ژرمن.c95dc7f1fac4e2cf3f6f.jpg",
     "static/media/98.png": "/Football90/static/media/98.8e7308c2f76595c0a4b3.png",
+    "static/media/namad.png": "/Football90/static/media/namad.79cf970b33c030feb395.png",
     "static/media/perspolis-min.jpg": "/Football90/static/media/perspolis-min.daf7e2efd7dc98757c66.jpg",
     "static/media/esteghlal-min.jpg": "/Football90/static/media/esteghlal-min.df3f94e2f63559e26ae5.jpg",
     "static/media/private-account.png": "/Football90/static/media/private-account.19584ff44d9a5a245688.png",
     "static/media/کاپ-10.png": "/Football90/static/media/کاپ-10.bd4573972d6eba62abfa.png",
+    "static/media/ezgif-5aa45279c68915.png": "/Football90/static/media/ezgif-5aa45279c68915.a0054fadc3518c432ad4.png",
     "static/media/getcoin.png": "/Football90/static/media/getcoin.afd6534349d7c0ea8a5a.png",
     "static/media/pngimg.com - coin_PNG36871.png": "/Football90/static/media/pngimg.com - coin_PNG36871.39939050f111488c959c.png",
     "static/media/FCB.svg.png": "/Football90/static/media/FCB.svg.627e80f95acc0173ad76.png",
@@ -67,11 +69,11 @@
     "static/media/تیک-قرمز.png": "/Football90/static/media/تیک-قرمز.f25c142494363bf78cae.png",
     "static/media/تیک-سبز.png": "/Football90/static/media/تیک-سبز.a5ccd823eec5f737eae3.png",
     "index.html": "/Football90/index.html",
-    "main.84101031.css.map": "/Football90/static/css/main.84101031.css.map",
-    "main.43cfdbea.js.map": "/Football90/static/js/main.43cfdbea.js.map"
+    "main.a5fe2b99.css.map": "/Football90/static/css/main.a5fe2b99.css.map",
+    "main.17be7ff5.js.map": "/Football90/static/js/main.17be7ff5.js.map"
   },
   "entrypoints": [
-    "static/css/main.84101031.css",
-    "static/js/main.43cfdbea.js"
+    "static/css/main.a5fe2b99.css",
+    "static/js/main.17be7ff5.js"
   ]
 }
