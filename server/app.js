@@ -34,9 +34,12 @@ require('./jobs/LeagueJob');
 // مدل‌ها
 const User = require('./models/user');
 const Match = require('./models/Match');
+const VisitorEvent = require('./models/VisitorEvent');
+const crypto = require('crypto');
 const authRoutes = require('./routes/auth');
 
 const app = express();
+app.set('trust proxy', 1);
 const server = http.createServer(app);
 
 // ensure uploads folders exist (مسیر مطلق نسبت به پوشه server)
@@ -48,7 +51,7 @@ fs.mkdirSync(path.join(uploadsRoot, 'coaches'), { recursive: true });
 // تنظیم Socket.IO با CORS گسترده‌تر برای جلوگیری از قطع شدن
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173", "https://mohammadweb599-lang.github.io"], // همه پورت‌های ممکن
+    origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173", "https://mohammadweb599-lang.github.io", "https://mohammadweb12321-hue.github.io"], // همه پورت‌های ممکن
     methods: ["GET", "POST"],
     credentials: true
   },
@@ -64,7 +67,7 @@ app.use(helmet({
 }));
 app.use(compression());
 app.use(cors({
-  origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173", "https://mohammadweb599-lang.github.io"],
+  origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173", "https://mohammadweb599-lang.github.io", "https://mohammadweb12321-hue.github.io"],
   credentials: true
 }));
 app.use(express.json());
@@ -116,6 +119,40 @@ global.io = io;
 module.exports.io = io;
 
 // ==================== ROUTES ====================
+
+// آمار بازدیدکنندگان یکتای صفحه اصلی (یک ثبت برای هر بازدیدکننده در هر روز)
+app.post('/api/analytics/visit', async (req, res) => {
+  try {
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const ip = String(req.ip || req.socket?.remoteAddress || 'unknown').replace(/^::ffff:/, '');
+    const userAgent = String(req.get('user-agent') || 'unknown').slice(0, 300);
+    const secret = process.env.ANALYTICS_SALT || process.env.JWT_SECRET || 'football90-public-analytics';
+    const fingerprint = crypto.createHmac('sha256', secret).update(ip + '|' + userAgent).digest('hex');
+    await VisitorEvent.updateOne({ fingerprint, day }, { $setOnInsert: { fingerprint, day } }, { upsert: true });
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Analytics visit error:', error.message);
+    res.status(500).json({ success: false, message: 'ثبت بازدید انجام نشد' });
+  }
+});
+
+app.get('/api/analytics/public-stats', async (req, res) => {
+  try {
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const [allVisitorFingerprints, todayVisits, registeredUsers, totalVisitorDays] = await Promise.all([
+      VisitorEvent.distinct('fingerprint'),
+      VisitorEvent.countDocuments({ day: today }),
+      User.countDocuments({}),
+      VisitorEvent.countDocuments({})
+    ]);
+    const totalVisits = allVisitorFingerprints.length;
+    res.set('Cache-Control', 'no-store');
+    res.json({ success: true, stats: { totalVisits, todayVisits, registeredUsers, totalVisitorDays } });
+  } catch (error) {
+    console.error('Analytics stats error:', error.message);
+    res.status(500).json({ success: false, message: 'دریافت آمار انجام نشد' });
+  }
+});
 
 app.get('/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date().toISOString() });

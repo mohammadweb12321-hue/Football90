@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useUser } from '../contexts/UserContext';
+import api from '../services/api';
 
 
 import { FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
@@ -16,28 +17,31 @@ import styles from '../styles/Home2.module.css';
 
 function Home2() {
   const { user } = useUser();
-  const [backgroundImage, setBackgroundImage] = useState(`${process.env.PUBLIC_URL}/images/2398.jpg`);
+  const [siteStats, setSiteStats] = useState({ totalVisits: null, todayVisits: null, registeredUsers: null, totalVisitorDays: null });
+
+  useEffect(() => {
+    let active = true;
+    const loadStats = async () => {
+      try {
+        try { await api.post('/analytics/visit'); } catch (error) {
+          console.warn('ثبت بازدید انجام نشد.');
+        }
+        const response = await api.get('/analytics/public-stats');
+        if (active && response.data?.success) setSiteStats(response.data.stats);
+      } catch (error) {
+        console.error('خطا در دریافت آمار واقعی سایت:', error);
+      }
+    };
+    loadStats();
+    return () => { active = false; };
+  }, []);
   // تشخیص اینکه آیا کاربر تیمش را تنظیم کرده است
   const needsTeamSetup = user && (!user.teamName || user.teamName === 'سی تی' || user.teamName === '');
 
-  useEffect(() => {
-    const updateBackground = () => {
-      if (window.innerWidth <= 768) {
-        setBackgroundImage(`${process.env.PUBLIC_URL}/images/mob.jpg`);
-        console.log('Mobile background loaded');
-      } else {
-        setBackgroundImage(`${process.env.PUBLIC_URL}/images/2398.jpg`);
-        console.log('Desktop background loaded');
-      }
-    };
 
-    updateBackground();
-    window.addEventListener('resize', updateBackground);
-    return () => window.removeEventListener('resize', updateBackground);
-  }, []);
 
   return (
-    <div className={`${styles.container} container-fluid p-0 d-flex flex-column min-vh-100`}>
+    <div className={`${styles.container} container-fluid p-0 d-flex flex-column min-vh-100`} style={{ backgroundColor: "#fff" }}>
       {/* بنر راه‌اندازی تیم - فقط برای کاربران بدون تیم */}
       {needsTeamSetup && (
         <div style={{
@@ -104,18 +108,17 @@ function Home2() {
         </div>
       </nav>
 
-      <main
-        style={{
-          backgroundImage: `url(${backgroundImage})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center center',
-          width: '100%',
-          height: '800px',
-        }}
-        className="flex-grow-1 p-3 d-flex flex-column justify-content-center"
-      >
-        <div className="text-center text-white" dir="rtl">
+      <main className={`${styles.hero} flex-grow-1 p-3 d-flex flex-column justify-content-center`}>
+        <picture className={styles.heroPicture} aria-hidden="true">
+          <source media="(max-width: 768px)" srcSet={`${process.env.PUBLIC_URL}/images/mob.jpg`} />
+          <img
+            src={`${process.env.PUBLIC_URL}/images/2398.jpg`}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div className={`${styles.heroContent} text-center text-white`} dir="rtl">
           <h2 className="mb-3">به فوتبال ۹۰ خوش آمدید</h2>
           <p className="mb-4">برای مشاهده جوایز روزانه و پیشنهادهای تخفیف‌دار وارد مرکز جوایز شوید.</p>
           <Link to="/Rewards" className="btn btn-warning btn-lg">🎁 مشاهده جوایز و پیشنهادهای ویژه</Link>
@@ -126,30 +129,10 @@ function Home2() {
         <div className="container14">
           <h2 className="text-center mb-4">آمار بازدید و کاربران سایت</h2>
           <div className="row text-center g-4">
-            <div className="col-6 col-md-3">
-              <div className={styles.statCard}>
-                <div className={styles.statNumber}>1250</div>
-                <div className={styles.statLabel}>کاربران آنلاین</div>
-              </div>
-            </div>
-            <div className="col-6 col-md-3">
-              <div className={styles.statCard}>
-                <div className={styles.statNumber}>50,342</div>
-                <div className={styles.statLabel}>بازدید کل</div>
-              </div>
-            </div>
-            <div className="col-6 col-md-3">
-              <div className={styles.statCard}>
-                <div className={styles.statNumber}>8,765</div>
-                <div className={styles.statLabel}>کاربران ثبت‌نام‌شده</div>
-              </div>
-            </div>
-            <div className="col-6 col-md-3">
-              <div className={styles.statCard}>
-                <div className={styles.statNumber}>1,324</div>
-                <div className={styles.statLabel}>بازدید امروز</div>
-              </div>
-            </div>
+            <div className="col-6 col-md-3"><div className={styles.statCard}><div className={styles.statNumber}>{siteStats.totalVisits == null ? '—' : siteStats.totalVisits.toLocaleString('fa-IR')}</div><div className={styles.statLabel}>بازدیدکنندگان یکتای کل</div></div></div>
+            <div className="col-6 col-md-3"><div className={styles.statCard}><div className={styles.statNumber}>{siteStats.totalVisitorDays == null ? '—' : siteStats.totalVisitorDays.toLocaleString('fa-IR')}</div><div className={styles.statLabel}>مجموع بازدیدهای یکتای روزانه</div></div></div>
+            <div className="col-6 col-md-3"><div className={styles.statCard}><div className={styles.statNumber}>{siteStats.registeredUsers == null ? '—' : siteStats.registeredUsers.toLocaleString('fa-IR')}</div><div className={styles.statLabel}>کاربران ثبت‌نام‌شده</div></div></div>
+            <div className="col-6 col-md-3"><div className={styles.statCard}><div className={styles.statNumber}>{siteStats.todayVisits == null ? '—' : siteStats.todayVisits.toLocaleString('fa-IR')}</div><div className={styles.statLabel}>بازدیدکنندگان امروز</div></div></div>
           </div>
         </div>
       </section>
