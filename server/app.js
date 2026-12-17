@@ -39,6 +39,7 @@ const crypto = require('crypto');
 const authRoutes = require('./routes/auth');
 
 const app = express();
+app.set('trust proxy', 1);
 const server = http.createServer(app);
 
 // ensure uploads folders exist (مسیر مطلق نسبت به پوشه server)
@@ -122,7 +123,7 @@ module.exports.io = io;
 // آمار بازدیدکنندگان یکتای صفحه اصلی (یک ثبت برای هر بازدیدکننده در هر روز)
 app.post('/api/analytics/visit', async (req, res) => {
   try {
-    const day = new Date().toISOString().slice(0, 10);
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const ip = String(req.ip || req.socket?.remoteAddress || 'unknown').replace(/^::ffff:/, '');
     const userAgent = String(req.get('user-agent') || 'unknown').slice(0, 300);
     const secret = process.env.ANALYTICS_SALT || process.env.JWT_SECRET || 'football90-public-analytics';
@@ -137,7 +138,7 @@ app.post('/api/analytics/visit', async (req, res) => {
 
 app.get('/api/analytics/public-stats', async (req, res) => {
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const [totalVisits, todayVisits, registeredUsers] = await Promise.all([
       VisitorEvent.countDocuments({}),
       VisitorEvent.countDocuments({ day: today }),
