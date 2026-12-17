@@ -474,3 +474,18 @@ button, input, select, textarea {
 img, svg {
   max-width: 100%;
 }
+
+
+/* Short landscape phones: allow auth cards to scroll vertically instead of clipping. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .auth-page,
+  .register-page {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding-block: 10px;
+  }
+  .auth-card,
+  .register-box {
+    margin-block: 8px;
+  }
+}
