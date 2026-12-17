@@ -1120,3 +1120,86 @@
     max-width: 100% !important;
   }
 }
+
+/* Portrait-first layout safeguards for narrow phones and tablets. */
+.team-setup-wizard,
+.team-setup-wizard * {
+  box-sizing: border-box;
+}
+.team-setup-wizard {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+.team-setup-wizard .wizard-card,
+.team-setup-wizard .wizard-header {
+  width: 100%;
+  min-width: 0;
+}
+.team-setup-wizard .user-info-form,
+.team-setup-wizard .tactics-section,
+.team-setup-wizard .players-grid,
+.team-setup-wizard .colors-section {
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.team-setup-wizard .wizard-stepper {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .team-setup-wizard {
+    padding: 14px 8px;
+  }
+  .team-setup-wizard .wizard-card {
+    padding: 18px 12px;
+  }
+  .team-setup-wizard .wizard-header {
+    padding: 20px 12px;
+  }
+  .team-setup-wizard .wizard-stepper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 2px 10px;
+    scrollbar-width: thin;
+  }
+  .team-setup-wizard .wizard-stepper .MuiStep-root {
+    min-width: 64px;
+    padding-inline: 3px;
+  }
+  .team-setup-wizard .wizard-stepper .MuiStepLabel-label {
+    font-size: 10px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .team-setup-wizard .wizard-stepper .MuiStepConnector-root {
+    top: 12px;
+  }
+  .team-setup-wizard .players-grid,
+  .team-setup-wizard .tactics-section,
+  .team-setup-wizard .colors-section,
+  .team-setup-wizard .user-info-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .team-setup-wizard input,
+  .team-setup-wizard select,
+  .team-setup-wizard textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 360px) {
+  .team-setup-wizard {
+    padding-inline: 5px;
+  }
+  .team-setup-wizard .wizard-card {
+    padding-inline: 9px;
+  }
+  .team-setup-wizard .wizard-stepper .MuiStep-root {
+    min-width: 58px;
+  }
+  .team-setup-wizard .wizard-stepper .MuiStepLabel-label {
+    font-size: 9px;
+  }
+}
