@@ -1,0 +1,476 @@
+/* Football90 responsive polish — scoped overrides, preserving the existing visual identity. */
+
+/* Only the four requested entry/setup routes clip accidental horizontal overflow. */
+body:has(.navbar),
+body:has(.auth-page),
+body:has(.register-page),
+body:has(.team-setup-wizard) {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.auth-page,
+.register-page,
+.team-setup-wizard {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.auth-page,
+.register-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: clamp(12px, 3vw, 32px);
+}
+
+.auth-card,
+.register-box {
+  min-width: 0;
+  max-width: min(465px, 100%);
+}
+
+/* Homepage navigation stays in its own normal-flow row, never over the hero. */
+body:has(.navbar) .navbar {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px clamp(12px, 3vw, 32px);
+}
+
+body:has(.navbar) .navbar > .container-fluid {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+body:has(.navbar) .navbar-collapse {
+  flex-basis: 100%;
+  width: 100%;
+  order: 3;
+}
+
+body:has(.navbar) .navbar-nav {
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px !important;
+}
+
+body:has(.navbar) .navbar .nav-link {
+  padding: 8px 10px;
+  white-space: normal;
+  text-align: center;
+}
+
+body:has(.navbar) .navbar-toggler {
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 9px;
+  min-width: 46px;
+  min-height: 42px;
+  padding: 8px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+
+body:has(.navbar) .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(255,255,255,.25);
+}
+
+body:has(.navbar) .navbar-toggler .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+@media (min-width: 992px) {
+  body:has(.navbar) .navbar > .container-fluid {
+    flex-wrap: nowrap;
+  }
+  body:has(.navbar) .navbar-collapse {
+    flex-basis: auto;
+    width: auto;
+    order: initial;
+  }
+  body:has(.navbar) .navbar-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body:has(.navbar) .navbar-collapse.show,
+  body:has(.navbar) .navbar-collapse.collapsing {
+    background: #13193e;
+    padding: 8px 0 12px;
+  }
+  body:has(.navbar) .navbar-nav {
+    flex-direction: column !important;
+    width: 100%;
+  }
+  body:has(.navbar) .navbar-nav .nav-item,
+  body:has(.navbar) .navbar-nav .nav-link {
+    width: 100%;
+  }
+  body:has(.navbar) .navbar-nav .nav-link {
+    display: block;
+  }
+}
+
+/* Hero image remains fully visible on phones; the navigation occupies separate space. */
+body:has(.navbar) main[class*="hero"] {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: clamp(390px, 68svh, 760px);
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body:has(.navbar) main[class*="hero"] picture {
+  pointer-events: none;
+}
+
+body:has(.navbar) main[class*="hero"] picture img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 768px) {
+  body:has(.navbar) main[class*="hero"] {
+    min-height: clamp(420px, 70svh, 680px);
+    padding: 12px !important;
+  }
+  body:has(.navbar) main[class*="hero"] picture img {
+    object-fit: contain;
+    object-position: center;
+  }
+  body:has(.navbar) main[class*="hero"] > div {
+    padding-inline: 8px;
+  }
+  body:has(.navbar) main[class*="hero"] h2 {
+    font-size: clamp(1.25rem, 5vw, 2rem);
+    line-height: 1.5;
+  }
+  body:has(.navbar) main[class*="hero"] p {
+    font-size: clamp(.9rem, 3.2vw, 1.05rem);
+    line-height: 1.9;
+  }
+}
+
+/* More restrained footer spacing and imagery; preserve the desktop green. */
+footer, [class*="footer"] {
+  min-width: 0;
+}
+
+body:has(.navbar) [class*="footer"] {
+  gap: clamp(18px, 3vw, 48px);
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 48px);
+  align-items: flex-start;
+}
+
+body:has(.navbar) [class*="footer"] [class*="sdf"] {
+  min-width: 0;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+body:has(.navbar) [class*="footer"] [class*="sdf"] h3 {
+  align-items: flex-start;
+  text-align: right;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  margin-bottom: 8px;
+}
+
+body:has(.navbar) [class*="footer"] [class*="sdf"] li,
+body:has(.navbar) [class*="footer"] [class*="sdf"] a,
+body:has(.navbar) [class*="footer"] .contact-info {
+  font-size: clamp(.82rem, .95vw, .95rem);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+body:has(.navbar) [class*="footer"] [class*="aksa"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+body:has(.navbar) [class*="footer"] [class*="aksa"] img {
+  width: clamp(42px, 4.5vw, 64px);
+  height: auto;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+body:has(.navbar) [class*="sdhf"] {
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px clamp(14px, 4vw, 48px);
+  font-size: clamp(.78rem, .95vw, .9rem);
+}
+
+@media (min-width: 769px) {
+  body:has(.navbar) [class*="footer"] {
+    background-color: #25902a;
+    color: #fff;
+    justify-content: space-evenly;
+  }
+}
+
+@media (max-width: 768px) {
+  body:has(.navbar) [class*="footer"] {
+    flex-direction: column;
+    gap: 22px;
+  }
+  body:has(.navbar) [class*="footer"] [class*="sdf"] {
+    width: 100%;
+  }
+  body:has(.navbar) [class*="sdhf"] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Logged-in dashboard: keep the translucent shell full-size and reduce wasted gaps. */
+.container1:has(> .con1) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.container1 > .con1 {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  gap: clamp(6px, 1vw, 14px);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(5px, .8vw, 12px);
+  overflow: hidden;
+}
+
+.container1 > .con1 > .sidebarr,
+.container1 > .con1 > .sidebar {
+  flex: 0 0 clamp(150px, 17vw, 250px);
+  width: auto;
+  min-width: 0;
+  max-height: 100%;
+  margin: 0;
+  padding: 12px 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 14px;
+}
+
+.container1 > .con1 > .sidebarr a,
+.container1 > .con1 > .sidebar a {
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 9px;
+  font-size: clamp(.78rem, .95vw, .95rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.container1 > .con1 > .main1 {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: clamp(5px, .8vw, 12px);
+  overflow: hidden;
+  gap: 6px;
+}
+
+.container1 > .con1 .slam {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  height: auto;
+  margin: 0;
+  padding: 8px 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-radius: 10px;
+}
+
+.container1 > .con1 .slam .left {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px clamp(10px, 1.2vw, 20px);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.container1 > .con1 .slam .left > div,
+.container1 > .con1 .slam .right > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.container1 > .con1 .slam .left img {
+  width: clamp(20px, 2.2vw, 30px);
+  height: clamp(20px, 2.2vw, 30px);
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.container1 > .con1 .slam .left span,
+.container1 > .con1 .slam .right span {
+  font-size: clamp(.72rem, .9vw, .9rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.container1 > .con1 .slam .right {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.container1 > .con1 .cardd26 {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: clamp(8px, 1vw, 16px);
+  overflow: auto;
+  border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+  .container1:has(> .con1) > .con1 > .sidebarr,
+  .container1:has(> .con1) > .con1 > .sidebar {
+    flex-basis: 142px;
+  }
+  .container1:has(> .con1) > .con1 > .main1 {
+    padding: 4px;
+  }
+  .container1:has(> .con1) .slam {
+    padding: 7px 8px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .container1:has(> .con1) {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .container1:has(> .con1) > .con1 {
+    min-height: 100dvh;
+    height: auto;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .container1:has(> .con1) > .con1 > .sidebarr,
+  .container1:has(> .con1) > .con1 > .sidebar {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: 190px;
+  }
+  .container1:has(> .con1) > .con1 > .main1 {
+    flex: 1 1 auto;
+    height: auto;
+    overflow: visible;
+  }
+  .container1:has(> .con1) .cardd26 {
+    min-height: 60vh;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .container1:has(> .con1) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .container1:has(> .con1) > .con1 {
+    height: 100%;
+    min-height: 0;
+    padding: 4px;
+    gap: 5px;
+  }
+  .container1:has(> .con1) > .con1 > .sidebarr,
+  .container1:has(> .con1) > .con1 > .sidebar {
+    flex-basis: clamp(112px, 18vw, 160px);
+    padding: 5px;
+    margin: 0;
+  }
+  .container1:has(> .con1) > .con1 > .sidebarr a,
+  .container1:has(> .con1) > .con1 > .sidebar a {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+  .container1:has(> .con1) > .con1 > .main1 {
+    padding: 2px;
+    gap: 3px;
+  }
+  .container1:has(> .con1) .slam {
+    min-height: 44px;
+    padding: 4px 7px;
+    gap: 4px;
+  }
+  .container1:has(> .con1) .slam .left {
+    flex-basis: 300px;
+    gap: 4px 9px;
+  }
+  .container1:has(> .con1) .slam .left span,
+  .container1:has(> .con1) .slam .right span {
+    font-size: 10px;
+  }
+  .container1:has(> .con1) .slam .left img {
+    width: 18px;
+    height: 18px;
+  }
+  .container1:has(> .con1) .cardd26 {
+    padding: 5px;
+  }
+}
+
+/* Global readable type scale without overriding component-specific display sizes. */
+.sidebarr a,
+.sidebar a,
+.sidebar7 a {
+  font-size: clamp(.82rem, .9vw, .98rem);
+  line-height: 1.65;
+}
+button, input, select, textarea {
+  max-width: 100%;
+}
+img, svg {
+  max-width: 100%;
+}
