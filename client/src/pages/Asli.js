@@ -81,7 +81,7 @@ function Home2() {
         <div className="container-fluid justify-content-between">
           
           <button
-            className={`navbar-toggler hamburger-btn ${styles.hamburger}`}
+            className={`navbar-toggler ${styles.hamburgerBtn}`}
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#navbarResponsive"
@@ -89,7 +89,7 @@ function Home2() {
             aria-expanded="false"
             aria-label="Toggle navigation"
           >
-            <span className="hamburger-line"></span>
+            <span className={styles.hamburgerLine}></span>
             <span className="hamburger-line"></span>
             <span className="hamburger-line"></span>
           </button>
@@ -101,7 +101,7 @@ function Home2() {
               <li className="nav-item"><span className="nav-link text-white">تماس با ما</span></li>
             </ul>
           </div>
-          <div className="    d-flex gap-2 order-lg-1 order-2">
+          <div className="d-flex gap-2 order-lg-1 order-2 flex-shrink-0">
             <Link to="/register" className={`btn btn-danger ${styles.log}`}>ثبت نام</Link>
             <Link to="/login" className={`btn btn-success ${styles.sign}`}>ورود</Link>
           </div>
