@@ -34,6 +34,8 @@ require('./jobs/LeagueJob');
 // مدل‌ها
 const User = require('./models/user');
 const Match = require('./models/Match');
+const VisitorEvent = require('./models/VisitorEvent');
+const crypto = require('crypto');
 const authRoutes = require('./routes/auth');
 
 const app = express();
@@ -116,6 +118,38 @@ global.io = io;
 module.exports.io = io;
 
 // ==================== ROUTES ====================
+
+// آمار بازدیدکنندگان یکتای صفحه اصلی (یک ثبت برای هر بازدیدکننده در هر روز)
+app.post('/api/analytics/visit', async (req, res) => {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const ip = String(req.ip || req.socket?.remoteAddress || 'unknown').replace(/^::ffff:/, '');
+    const userAgent = String(req.get('user-agent') || 'unknown').slice(0, 300);
+    const secret = process.env.ANALYTICS_SALT || process.env.JWT_SECRET || 'football90-public-analytics';
+    const fingerprint = crypto.createHmac('sha256', secret).update(ip + '|' + userAgent).digest('hex');
+    await VisitorEvent.updateOne({ fingerprint, day }, { $setOnInsert: { fingerprint, day } }, { upsert: true });
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Analytics visit error:', error.message);
+    res.status(500).json({ success: false, message: 'ثبت بازدید انجام نشد' });
+  }
+});
+
+app.get('/api/analytics/public-stats', async (req, res) => {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const [totalVisits, todayVisits, registeredUsers] = await Promise.all([
+      VisitorEvent.countDocuments({}),
+      VisitorEvent.countDocuments({ day: today }),
+      User.countDocuments({})
+    ]);
+    res.set('Cache-Control', 'no-store');
+    res.json({ success: true, stats: { totalVisits, todayVisits, registeredUsers } });
+  } catch (error) {
+    console.error('Analytics stats error:', error.message);
+    res.status(500).json({ success: false, message: 'دریافت آمار انجام نشد' });
+  }
+});
 
 app.get('/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date().toISOString() });
