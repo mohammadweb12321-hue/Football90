@@ -139,14 +139,15 @@ app.post('/api/analytics/visit', async (req, res) => {
 app.get('/api/analytics/public-stats', async (req, res) => {
   try {
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    const [allVisitorFingerprints, todayVisits, registeredUsers] = await Promise.all([
+    const [allVisitorFingerprints, todayVisits, registeredUsers, totalVisitorDays] = await Promise.all([
       VisitorEvent.distinct('fingerprint'),
       VisitorEvent.countDocuments({ day: today }),
-      User.countDocuments({})
+      User.countDocuments({}),
+      VisitorEvent.countDocuments({})
     ]);
     const totalVisits = allVisitorFingerprints.length;
     res.set('Cache-Control', 'no-store');
-    res.json({ success: true, stats: { totalVisits, todayVisits, registeredUsers } });
+    res.json({ success: true, stats: { totalVisits, todayVisits, registeredUsers, totalVisitorDays } });
   } catch (error) {
     console.error('Analytics stats error:', error.message);
     res.status(500).json({ success: false, message: 'دریافت آمار انجام نشد' });
