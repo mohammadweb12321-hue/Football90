@@ -4,12 +4,9 @@ import { useUser } from '../contexts/UserContext';
 import api from '../services/api';
 
 
-import { FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
-import Image1 from '../images/0HsNN1LBSZwosPwDHz5lWANKIfgy7kFsuO9fOrh1/namad.png'
-import Image2 from '../images/0HsNN1LBSZwosPwDHz5lWANKIfgy7kFsuO9fOrh1/ezgif-5aa45279c68915.png'
+
 import Image3 from '../images/0HsNN1LBSZwosPwDHz5lWANKIfgy7kFsuO9fOrh1/logo.png';
-import image4 from '../images/تیک-سبز.png'
 
 import styles from '../styles/Home2.module.css';
 
@@ -192,7 +189,7 @@ function Home2() {
           </section>
           <section className={styles.footerColumn}>
             <h3>ارتباط با ما</h3>
-            <a href="mailto:info@football90.ir"><FaEnvelope aria-hidden="true" /> info@football90.ir</a>
+            
             <p className={styles.footerNote}>برای پشتیبانی و پیگیری درخواست‌ها از بخش پشتیبانی داخل بازی استفاده کنید.</p>
             <Link to="/Poshtibani" className={styles.supportLink}>ورود به پشتیبانی</Link>
           </section>
