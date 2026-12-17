@@ -519,3 +519,15 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep Persian labels right-aligned and password entry LTR. */
+.register-field label {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: right;
+}
+.register-input-wrapper input[type="password"],
+.register-input-wrapper input[name="password"] {
+  direction: ltr;
+  text-align: left;
+}
