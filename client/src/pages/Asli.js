@@ -90,8 +90,8 @@ function Home2() {
             aria-label="Toggle navigation"
           >
             <span className={styles.hamburgerLine}></span>
-            <span className="hamburger-line"></span>
-            <span className="hamburger-line"></span>
+            <span className={styles.hamburgerLine}></span>
+            <span className={styles.hamburgerLine}></span>
           </button>
 
           <div className={`collapse navbar-collapse justify-content-center order-lg-2 order-1`} id="navbarResponsive">
