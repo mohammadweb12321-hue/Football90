@@ -17,7 +17,6 @@ import styles from '../styles/Home2.module.css';
 
 function Home2() {
   const { user } = useUser();
-  const [backgroundImage, setBackgroundImage] = useState(`${process.env.PUBLIC_URL}/images/2398.jpg`);
   const [siteStats, setSiteStats] = useState({ totalVisits: null, todayVisits: null, registeredUsers: null, totalVisitorDays: null });
 
   useEffect(() => {
@@ -39,24 +38,10 @@ function Home2() {
   // تشخیص اینکه آیا کاربر تیمش را تنظیم کرده است
   const needsTeamSetup = user && (!user.teamName || user.teamName === 'سی تی' || user.teamName === '');
 
-  useEffect(() => {
-    const updateBackground = () => {
-      if (window.innerWidth <= 768) {
-        setBackgroundImage(`${process.env.PUBLIC_URL}/images/mob.jpg`);
-        console.log('Mobile background loaded');
-      } else {
-        setBackgroundImage(`${process.env.PUBLIC_URL}/images/2398.jpg`);
-        console.log('Desktop background loaded');
-      }
-    };
 
-    updateBackground();
-    window.addEventListener('resize', updateBackground);
-    return () => window.removeEventListener('resize', updateBackground);
-  }, []);
 
   return (
-    <div className={`${styles.container} container-fluid p-0 d-flex flex-column min-vh-100`}>
+    <div className={`${styles.container} container-fluid p-0 d-flex flex-column min-vh-100`} style={{ backgroundColor: "#fff" }}>
       {/* بنر راه‌اندازی تیم - فقط برای کاربران بدون تیم */}
       {needsTeamSetup && (
         <div style={{
@@ -123,18 +108,17 @@ function Home2() {
         </div>
       </nav>
 
-      <main
-        style={{
-          backgroundImage: `url(${backgroundImage})`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center center',
-          width: '100%',
-          height: '800px',
-        }}
-        className="flex-grow-1 p-3 d-flex flex-column justify-content-center"
-      >
-        <div className="text-center text-white" dir="rtl">
+      <main className={`${styles.hero} flex-grow-1 p-3 d-flex flex-column justify-content-center`}>
+        <picture className={styles.heroPicture} aria-hidden="true">
+          <source media="(max-width: 768px)" srcSet={`${process.env.PUBLIC_URL}/images/mob.jpg`} />
+          <img
+            src={`${process.env.PUBLIC_URL}/images/2398.jpg`}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div className={`${styles.heroContent} text-center text-white`} dir="rtl">
           <h2 className="mb-3">به فوتبال ۹۰ خوش آمدید</h2>
           <p className="mb-4">برای مشاهده جوایز روزانه و پیشنهادهای تخفیف‌دار وارد مرکز جوایز شوید.</p>
           <Link to="/Rewards" className="btn btn-warning btn-lg">🎁 مشاهده جوایز و پیشنهادهای ویژه</Link>
