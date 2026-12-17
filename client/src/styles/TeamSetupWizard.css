@@ -1203,3 +1203,64 @@
     font-size: 9px;
   }
 }
+
+
+/* Final layout alignment: keep wizard content centered at every breakpoint. */
+.team-setup-wizard {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  overflow-x: clip;
+}
+.team-setup-wizard > .MuiContainer-root {
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin-inline: auto;
+}
+.team-setup-wizard .MuiPaper-root {
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+.team-setup-wizard .wizard-header {
+  width: 100%;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+.team-setup-wizard .wizard-stepper {
+  width: 100%;
+  margin-inline: auto;
+}
+.team-setup-wizard .wizard-navigation {
+  width: 100%;
+  margin-inline: auto;
+}
+.team-setup-wizard .MuiGrid-container {
+  min-width: 0;
+  justify-content: center;
+}
+.team-setup-wizard .MuiGrid-item {
+  min-width: 0;
+}
+.team-setup-wizard img,
+.team-setup-wizard input,
+.team-setup-wizard select,
+.team-setup-wizard textarea {
+  max-width: 100%;
+}
+@media (max-width: 768px) {
+  .team-setup-wizard > .MuiContainer-root {
+    padding-inline: 8px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+  .team-setup-wizard .MuiPaper-root {
+    padding: clamp(12px, 3vw, 22px);
+  }
+  .team-setup-wizard .wizard-header {
+    margin-bottom: 20px;
+  }
+}
