@@ -1,6 +1,5 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { LandscapeNotice } from './components/LandscapeNotice';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import Home from './pages/Home';
@@ -49,7 +48,6 @@ import RewardsCenter from './pages/RewardsCenter';
 function App() {
   return (
     <>
-      <LandscapeNotice />
     <Routes>
       <Route path="/" element={<Asli />} />
       <Route path="/login" element={<Login />} />
