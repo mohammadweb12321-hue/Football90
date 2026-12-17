@@ -36,7 +36,7 @@
 .auth-background-overlay {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background:
     linear-gradient(
       135deg,
@@ -50,6 +50,7 @@
 /* کارت اصلی */
 
 .auth-card {
+  z-index: 1;
   width: 100%;
   max-width: 465px;
   background: #ffffff;
