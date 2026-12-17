@@ -4,9 +4,12 @@ import { useUser } from '../contexts/UserContext';
 import api from '../services/api';
 
 
+import { FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
-
+import Image1 from '../images/0HsNN1LBSZwosPwDHz5lWANKIfgy7kFsuO9fOrh1/namad.png'
+import Image2 from '../images/0HsNN1LBSZwosPwDHz5lWANKIfgy7kFsuO9fOrh1/ezgif-5aa45279c68915.png'
 import Image3 from '../images/0HsNN1LBSZwosPwDHz5lWANKIfgy7kFsuO9fOrh1/logo.png';
+import image4 from '../images/تیک-سبز.png'
 
 import styles from '../styles/Home2.module.css';
 
@@ -21,9 +24,8 @@ function Home2() {
     let active = true;
     const loadStats = async () => {
       try {
-        // ثبت بازدید و دریافت آمار مستقل‌اند؛ خطای ثبت نباید نمایش آمار را متوقف کند.
-        try { await api.post('/analytics/visit'); } catch (visitError) {
-          console.warn('ثبت بازدید انجام نشد؛ دریافت آمار ادامه پیدا می‌کند.');
+        try { await api.post('/analytics/visit'); } catch (error) {
+          console.warn('ثبت بازدید انجام نشد.');
         }
         const response = await api.get('/analytics/public-stats');
         if (active && response.data?.success) setSiteStats(response.data.stats);
@@ -139,26 +141,28 @@ function Home2() {
         </div>
       </main>
 
-      <section className={styles.statsSection} aria-labelledby="site-stats-title" dir="rtl">
-        <div className={styles.statsInner}>
-          <div className={styles.statsHeading}>
-            <span className={styles.statsEyebrow}>فوتبال ۹۰</span>
-            <h2 id="site-stats-title">آمار واقعی وب‌سایت</h2>
-            <p>آمار بر اساس بازدیدکنندگان یکتای ثبت‌شده در سرور به‌روزرسانی می‌شود.</p>
-          </div>
-          <div className={styles.statsGrid}>
-            <article className={styles.statCard}>
-              <span className={styles.statLabel}>بازدیدکنندگان امروز</span>
-              <strong className={styles.statNumber}>{siteStats.todayVisits == null ? '—' : siteStats.todayVisits.toLocaleString('fa-IR')}</strong>
-            </article>
-            <article className={styles.statCard}>
-              <span className={styles.statLabel}>بازدیدکنندگان از ابتدای فعالیت</span>
-              <strong className={styles.statNumber}>{siteStats.totalVisits == null ? '—' : siteStats.totalVisits.toLocaleString('fa-IR')}</strong>
-            </article>
-            <article className={styles.statCard}>
-              <span className={styles.statLabel}>اعضای ثبت‌نام‌شده</span>
-              <strong className={styles.statNumber}>{siteStats.registeredUsers == null ? '—' : siteStats.registeredUsers.toLocaleString('fa-IR')}</strong>
-            </article>
+      <section className={`${styles.statsSection} bg-dark text-white py-5`}>
+        <div className="container14">
+          <h2 className="text-center mb-4">آمار بازدید و کاربران سایت</h2>
+          <div className="row text-center g-4">
+            <div className="col-6 col-md-4">
+              <div className={styles.statCard}>
+                <div className={styles.statNumber}>{siteStats.todayVisits == null ? '—' : siteStats.todayVisits.toLocaleString('fa-IR')}</div>
+                <div className={styles.statLabel}>بازدیدکنندگان امروز</div>
+              </div>
+            </div>
+            <div className="col-6 col-md-4">
+              <div className={styles.statCard}>
+                <div className={styles.statNumber}>{siteStats.totalVisits == null ? '—' : siteStats.totalVisits.toLocaleString('fa-IR')}</div>
+                <div className={styles.statLabel}>بازدیدکنندگان یکتای کل</div>
+              </div>
+            </div>
+            <div className="col-6 col-md-4">
+              <div className={styles.statCard}>
+                <div className={styles.statNumber}>{siteStats.registeredUsers == null ? '—' : siteStats.registeredUsers.toLocaleString('fa-IR')}</div>
+                <div className={styles.statLabel}>کاربران ثبت‌نام‌شده</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -167,41 +171,117 @@ function Home2() {
 
 
   
-      <footer className={styles.footer} dir="rtl">
-        <div className={styles.footerGrid}>
-          <section className={styles.footerBrand}>
-            <div className={styles.footerLogoRow}>
-              <img src={Image3} alt="نشان فوتبال ۹۰" />
-              <div><h2>فوتبال ۹۰</h2><p>مدیریت باشگاه، ساخت تیم و رقابت در دنیای فوتبال</p></div>
-            </div>
-            <p className={styles.footerDescription}>در فوتبال ۹۰ تیم خودت را بساز، بازیکنانت را پرورش بده، برای مسابقات آماده شو و جایگاهت را در جدول رقابت‌ها ارتقا بده.</p>
-          </section>
-          <nav className={styles.footerColumn} aria-label="دسترسی سریع">
-            <h3>دسترسی سریع</h3>
-            <Link to="/About">درباره فوتبال ۹۰</Link>
-            <Link to="/register">ساخت حساب کاربری</Link>
-            <Link to="/login">ورود به بازی</Link>
-            <Link to="/Rewards">جوایز و پیشنهادها</Link>
-          </nav>
-          <section className={styles.footerColumn}>
-            <h3>امکانات بازی</h3>
-            <span>مدیریت تیم و ترکیب</span>
-            <span>خرید و پرورش بازیکن</span>
-            <span>تمرین و ارتقای بازیکنان</span>
-            <span>شرکت در لیگ و جام حذفی</span>
-          </section>
-          <section className={styles.footerColumn}>
-            <h3>ارتباط با ما</h3>
-            
-            <p className={styles.footerNote}>برای پشتیبانی و پیگیری درخواست‌ها از بخش پشتیبانی داخل بازی استفاده کنید.</p>
-            <Link to="/Poshtibani" className={styles.supportLink}>ورود به پشتیبانی</Link>
-          </section>
+  <div className= {`${styles.footer}`}>
+
+  
+
+      
+
+      
+      
+      {/* آخرین اخبار سایت */}
+      <div className={`${styles.sdf}`}>
+        <h3 className="title">فوتبال ۹۰</h3>
+        <h4>به روز ترین سایت مربیگری فوتبال در ایران</h4>
+        <ul className='shsq'>
+        <div className={`${styles.wrfcr}`}> <li>   تمرین بازیکنان   </li> <img src={image4}/> </div>
+        <div className={`${styles.wrfcr}`}> <li>   تمرین بازیکنان   </li> <img src={image4}/> </div>
+        <div className={`${styles.wrfcr}`}> <li>   تمرین بازیکنان   </li> <img src={image4}/> </div>
+        <div className={`${styles.wrfcr}`}> <li>   تمرین بازیکنان   </li> <img src={image4}/> </div>
+        <div className={`${styles.wrfcr}`}> <li>   تمرین بازیکنان   </li> <img src={image4}/> </div>
+        </ul>
+      </div>
+
+      {/* آخرین اخبار سایت */}
+      <div className={`${styles.sdf}`} >
+
+        <h3 className="title">آخرین اخبار سایت</h3>
+        <ul className="list space-y-2">
+          {[1, 2, 3, 4, 5, 6].map((item) => (
+            <li key={item} className="list-item flex justify-between">
+              <span className="date">1404/10/19</span>
+              <span className="news-title">{item} تیر خبر</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      {/* لینک‌های مفید */}
+      <div className={`${styles.sdf}`} >
+        <h3 className="title">لینک های مفید</h3>
+        <ul className="list space-y-2">
+          {["تماس با ما", "درباره ما", "قوانین و مقررات", "DMCA", "دانلود اپلیکیشن", "وبلاگ"].map((item) => (
+            <li key={item}>
+              <a    href="#" className="link"     >{item}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* اطلاعات تماس */}
+      <div className={`${styles.sdf}`} >
+    
+        <div className={`${styles.aksa}`}>
+          <img src={Image1} alt='ds'/>
+          <img src={Image2} alt='ds'/>
+          <img src={Image3} alt='ds'/>
         </div>
-        <div className={styles.footerBottom}>
-          <span>© {new Date().getFullYear().toLocaleString('fa-IR')} فوتبال ۹۰ — تمامی حقوق محفوظ است.</span>
-          <span>ساخته‌شده برای علاقه‌مندان به مدیریت و رقابت فوتبالی</span>
+        <div className="contact-info space-y-5">
+          <div className="contact-item flex items-center gap-2">
+            <FaEnvelope className="icon" />
+            <span>EMAIL: info@ir.doal99.ir</span>
+          </div>
+          <div className="contact-item flex items-center gap-2">
+            <FaPhone className="icon" />
+            <span>CALL: +999910510472</span>
+          </div>
+          <div className="contact-item flex items-start gap-2">
+            <FaMapMarkerAlt className="icon mt-1" />
+            <span>Address: ایران، تهران، میدان فلسطین، شماره 2؛ فاهیل بیلگی</span>
+          </div>
         </div>
-      </footer>
+      </div>
+
+
+
+    
+
+  
+
+    </div>
+    
+
+    <div className={`${styles.sdhf}`} style={{ textAlign: 'right', direction: 'rtl' }}>
+
+<div>   <div style={{ marginTop: '10px' }}>
+    تمام حقوق این سایت برای فوتبال ۹۰ محفوظ می‌باشد
+  </div>
+
+  <div style={{ marginTop: '10px', fontWeight: 'bold', fontSize: '14px' }}>
+    طراحی شده توسط واحد طراحی و توسعه فوتبال ۹۰
+  </div> </div>
+  
+
+  <div style={{ marginLeft: '10px' }}>فوتبال ۹۰ در شبکه‌های مجازی:
+  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style={{ marginLeft: '10px',  }}>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
+        <path d="M7.75 2a5.76 5.76 0 0 0-5.75 5.75v8.5A5.76 5.76 0 0 0 7.75 22h8.5a5.76 5.76 0 0 0 5.75-5.75v-8.5A5.76 5.76 0 0 0 16.25 2h-8.5zM12 7.75a4.25 4.25 0 1 1 0 8.5 4.25 4.25 0 0 1 0-8.5zm4.5-.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+      </svg>
+    </a>
+    <a href="https://t.me" target="_blank" rel="noopener noreferrer" style={{  marginLeft: '10px' ,  }}>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
+        <path d="M12 0C5.372 0 0 5.372 0 12c0 6.627 5.372 12 12 12s12-5.373 12-12c0-6.628-5.372-12-12-12zm5.31 7.23l-2.97 14.03c-.222 1.07-1.44 1.4-2.03.74l-3.56-4.04-1.72 1.66c-.3.3-.57.57-1.14.57l.41-5.76 10.4-9.4c.45-.41-.1-.64-.7-.43z"/>
+      </svg>
+    </a>
+  </div>
+    
+
+  
+</div>
+
+
+
+
     </div>
   );
 }
