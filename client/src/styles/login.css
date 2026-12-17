@@ -18,6 +18,12 @@
   direction: rtl;
   font-family: 'Vazirmatn', sans-serif;
   overflow: hidden;
+  background-image:
+    linear-gradient(135deg, rgba(5, 30, 18, 0.38), rgba(5, 35, 20, 0.13), rgba(5, 25, 17, 0.40)),
+    url('../images/Background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .auth-page *,
@@ -517,4 +523,16 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Keep Persian field labels right-aligned; keep password entry LTR. */
+.auth-field label {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: right;
+}
+.auth-input-wrapper input[type="password"],
+.auth-input-wrapper input[name="password"] {
+  direction: ltr;
+  text-align: left;
 }
