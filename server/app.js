@@ -139,11 +139,12 @@ app.post('/api/analytics/visit', async (req, res) => {
 app.get('/api/analytics/public-stats', async (req, res) => {
   try {
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    const [totalVisits, todayVisits, registeredUsers] = await Promise.all([
-      VisitorEvent.countDocuments({}),
+    const [allVisitorFingerprints, todayVisits, registeredUsers] = await Promise.all([
+      VisitorEvent.distinct('fingerprint'),
       VisitorEvent.countDocuments({ day: today }),
       User.countDocuments({})
     ]);
+    const totalVisits = allVisitorFingerprints.length;
     res.set('Cache-Control', 'no-store');
     res.json({ success: true, stats: { totalVisits, todayVisits, registeredUsers } });
   } catch (error) {
