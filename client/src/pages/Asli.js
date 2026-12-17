@@ -18,7 +18,7 @@ import styles from '../styles/Home2.module.css';
 function Home2() {
   const { user } = useUser();
   const [backgroundImage, setBackgroundImage] = useState(`${process.env.PUBLIC_URL}/images/2398.jpg`);
-  const [siteStats, setSiteStats] = useState({ totalVisits: null, todayVisits: null, registeredUsers: null });
+  const [siteStats, setSiteStats] = useState({ totalVisits: null, todayVisits: null, registeredUsers: null, totalVisitorDays: null });
 
   useEffect(() => {
     let active = true;
@@ -145,24 +145,10 @@ function Home2() {
         <div className="container14">
           <h2 className="text-center mb-4">آمار بازدید و کاربران سایت</h2>
           <div className="row text-center g-4">
-            <div className="col-6 col-md-4">
-              <div className={styles.statCard}>
-                <div className={styles.statNumber}>{siteStats.todayVisits == null ? '—' : siteStats.todayVisits.toLocaleString('fa-IR')}</div>
-                <div className={styles.statLabel}>بازدیدکنندگان امروز</div>
-              </div>
-            </div>
-            <div className="col-6 col-md-4">
-              <div className={styles.statCard}>
-                <div className={styles.statNumber}>{siteStats.totalVisits == null ? '—' : siteStats.totalVisits.toLocaleString('fa-IR')}</div>
-                <div className={styles.statLabel}>بازدیدکنندگان یکتای کل</div>
-              </div>
-            </div>
-            <div className="col-6 col-md-4">
-              <div className={styles.statCard}>
-                <div className={styles.statNumber}>{siteStats.registeredUsers == null ? '—' : siteStats.registeredUsers.toLocaleString('fa-IR')}</div>
-                <div className={styles.statLabel}>کاربران ثبت‌نام‌شده</div>
-              </div>
-            </div>
+            <div className="col-6 col-md-3"><div className={styles.statCard}><div className={styles.statNumber}>{siteStats.totalVisits == null ? '—' : siteStats.totalVisits.toLocaleString('fa-IR')}</div><div className={styles.statLabel}>بازدیدکنندگان یکتای کل</div></div></div>
+            <div className="col-6 col-md-3"><div className={styles.statCard}><div className={styles.statNumber}>{siteStats.totalVisitorDays == null ? '—' : siteStats.totalVisitorDays.toLocaleString('fa-IR')}</div><div className={styles.statLabel}>مجموع بازدیدهای یکتای روزانه</div></div></div>
+            <div className="col-6 col-md-3"><div className={styles.statCard}><div className={styles.statNumber}>{siteStats.registeredUsers == null ? '—' : siteStats.registeredUsers.toLocaleString('fa-IR')}</div><div className={styles.statLabel}>کاربران ثبت‌نام‌شده</div></div></div>
+            <div className="col-6 col-md-3"><div className={styles.statCard}><div className={styles.statNumber}>{siteStats.todayVisits == null ? '—' : siteStats.todayVisits.toLocaleString('fa-IR')}</div><div className={styles.statLabel}>بازدیدکنندگان امروز</div></div></div>
           </div>
         </div>
       </section>
