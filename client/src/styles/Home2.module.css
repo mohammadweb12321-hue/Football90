@@ -374,3 +374,42 @@ ul {
     padding-inline: 4px;
   }
 }
+
+
+/* CSS-module-safe hamburger selectors (the JSX uses generated module class names). */
+.hamburgerBtn {
+  border: 2px solid rgba(255,255,255,.92);
+  background: transparent;
+  border-radius: 9px;
+  min-width: 46px;
+  min-height: 42px;
+  padding: 8px 9px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: none !important;
+}
+.hamburgerLine {
+  display: block;
+  width: 25px;
+  height: 3px;
+  flex: 0 0 3px;
+  border-radius: 3px;
+  background: #fff;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.hamburgerBtn[aria-expanded="true"] .hamburgerLine:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburgerBtn[aria-expanded="true"] .hamburgerLine:nth-child(2) {
+  opacity: 0;
+}
+.hamburgerBtn[aria-expanded="true"] .hamburgerLine:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+@media (max-width: 991.98px) {
+  .uu { gap: 4px !important; }
+  .log, .sign { min-height: 38px; padding: 7px 12px; }
+}
