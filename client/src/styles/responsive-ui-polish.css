@@ -489,3 +489,194 @@ img, svg {
     margin-block: 8px;
   }
 }
+
+
+/* Follow-up corrections: preserve original footer, dashboard shell and SlamHeader dimensions. */
+
+/* Footer: return to the original Home2.module.css layout and sizing. */
+@media (min-width: 769px) {
+  body:has(.navbar) [class*="footer"] {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 200px;
+    justify-content: center;
+    align-items: center;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    padding-left: 0;
+    padding-right: 0;
+    background-color: #25902a;
+    color: #fff;
+  }
+}
+@media (max-width: 768px) {
+  body:has(.navbar) [class*="footer"] {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0;
+    background-color: #2a2a72;
+  }
+}
+body:has(.navbar) [class*="footer"] [class*="sdf"] {
+  align-items: center;
+  gap: initial;
+}
+body:has(.navbar) [class*="footer"] [class*="sdf"] h3 {
+  align-items: center;
+  text-align: center;
+  font-size: inherit;
+  margin-bottom: initial;
+}
+body:has(.navbar) [class*="footer"] [class*="sdf"] li,
+body:has(.navbar) [class*="footer"] [class*="sdf"] a,
+body:has(.navbar) [class*="footer"] .contact-info {
+  font-size: inherit;
+  line-height: normal;
+}
+body:has(.navbar) [class*="footer"] [class*="aksa"] {
+  gap: 3.5%;
+}
+body:has(.navbar) [class*="footer"] [class*="aksa"] img {
+  width: 6rem;
+  max-height: none;
+}
+body:has(.navbar) [class*="sdhf"] {
+  padding-left: 200px;
+  padding-right: 200px;
+  font-size: inherit;
+}
+@media (max-width: 768px) {
+  body:has(.navbar) [class*="footer"] [class*="sdf"] { width: auto; }
+  body:has(.navbar) [class*="sdhf"] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* The hamburger belongs only to the phone/tablet collapsed navigation. */
+@media (min-width: 992px) {
+  body:has(.navbar) .navbar-toggler { display: none !important; }
+}
+@media (max-width: 991.98px) {
+  body:has(.navbar) .navbar-toggler { display: inline-flex !important; }
+}
+
+/* Restore the hero's edge-to-edge crop on mobile; do not letterbox it. */
+@media (max-width: 768px) {
+  body:has(.navbar) main[class*="hero"] picture img {
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+}
+
+/* Desktop/tablet shell retains the original percentage-based proportions. */
+@media (min-width: 601px) {
+  .container1:has(> .con1) {
+    height: 100vh;
+    min-height: 0;
+    overflow: visible;
+  }
+  .container1:has(> .con1) > .con1 {
+    width: 100%;
+    height: 94%;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    overflow: visible;
+  }
+  .container1:has(> .con1) > .con1 > .main1 {
+    width: 80%;
+    height: auto;
+    padding: 30px;
+    overflow-y: auto;
+    gap: normal;
+  }
+}
+
+/* Keep SlamHeader's original outer height/percentage; only its contents adapt. */
+.container1 > .con1 .slam {
+  flex: 0 0 10%;
+  height: 10%;
+  min-height: 0;
+  padding: 0;
+  gap: 100px;
+  flex-wrap: nowrap;
+}
+.container1 > .con1 .slam .left {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px clamp(8px, 1vw, 16px);
+  padding: 0;
+}
+.container1 > .con1 .slam .left > div {
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.container1 > .con1 .slam .right {
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+}
+.container1 > .con1 .slam .left img {
+  flex: 0 0 auto;
+}
+.container1 > .con1 .slam .left span,
+.container1 > .con1 .slam .right span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .container1:has(> .con1) {
+    width: 100vw;
+    max-width: 100vw;
+    min-height: 100dvh;
+    height: auto;
+    margin-inline: calc(50% - 50vw);
+    padding: 0;
+    overflow: visible;
+  }
+  .container1:has(> .con1) > .con1 {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 4px;
+    gap: 4px;
+    overflow: visible;
+  }
+  .container1:has(> .con1) > .con1 > .main1 {
+    width: 100%;
+    min-width: 0;
+    padding: 4px;
+    gap: 4px;
+  }
+  .container1:has(> .con1) .slam {
+    width: 100%;
+    flex-basis: 10%;
+    height: 10%;
+    min-height: 0;
+    padding: 0;
+    gap: 100px;
+  }
+  .container1:has(> .con1) .slam .left {
+    flex: 1 1 0;
+    justify-content: flex-start;
+    gap: 4px 8px;
+  }
+  .container1:has(> .con1) .slam .left > div,
+  .container1:has(> .con1) .slam .right > div {
+    gap: 3px;
+  }
+  .container1:has(> .con1) .slam .left span,
+  .container1:has(> .con1) .slam .right span {
+    font-size: clamp(10px, 2.8vw, 13px);
+    line-height: 1.35;
+  }
+  .container1:has(> .con1) .slam .left img {
+    width: clamp(16px, 4vw, 22px);
+    height: clamp(16px, 4vw, 22px);
+  }
+}
