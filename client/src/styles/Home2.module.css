@@ -318,29 +318,3 @@ ul {
   padding-right: 200px;
 }
 
-
-
-/* Small layout refinements only: preserve the original footer design */
-@media (min-width: 768px) {
-  .footer {
-    gap: clamp(24px, 4vw, 72px);
-    padding: 36px clamp(16px, 3vw, 48px);
-    flex-wrap: wrap;
-  }
-  .footer .sdf { min-width: 0; max-width: 100%; }
-  .sdhf {
-    gap: 16px;
-    flex-wrap: wrap;
-    padding-left: clamp(12px, 5vw, 72px);
-    padding-right: clamp(12px, 5vw, 72px);
-  }
-}
-@media (max-width: 767px) {
-  .sdhf {
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-    text-align: center;
-  }
-  .aksa { flex-wrap: wrap; justify-content: center; }
-}
