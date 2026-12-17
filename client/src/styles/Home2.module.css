@@ -320,30 +320,27 @@ ul {
 
 
 
-/* Homepage statistics and footer refresh */
-.statsSection{margin:0;padding:clamp(42px,6vw,76px) 20px;background:linear-gradient(135deg,#101a35 0%,#172d4d 55%,#123b43 100%);color:#f8fafc}
-.statsInner{max-width:1180px;margin:0 auto}
-.statsHeading{text-align:center;margin-bottom:30px}
-.statsEyebrow{display:inline-block;color:#75e0b1;font-size:.82rem;font-weight:800;letter-spacing:.04em;margin-bottom:8px}
-.statsHeading h2{font-size:clamp(1.45rem,3vw,2rem);font-weight:850;margin:0 0 10px}
-.statsHeading p{color:#cbd5e1;font-size:clamp(.88rem,1.5vw,1rem);margin:0;line-height:1.9}
-.statsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.statCard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:145px;padding:24px 18px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(255,255,255,.07);box-shadow:0 12px 30px rgba(0,0,0,.12)}
-.statNumber{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2;font-weight:850;color:#86efac;font-variant-numeric:tabular-nums}
-.statLabel{font-size:clamp(.85rem,1.6vw,1rem);font-weight:650;color:#e2e8f0;text-align:center;line-height:1.7}
-.footer{background:#0b1426;color:#e2e8f0;padding:clamp(38px,5vw,64px) clamp(18px,4vw,48px) 0;direction:rtl}
-.footerGrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:clamp(24px,4vw,54px);align-items:start}
-.footerBrand,.footerColumn{display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-width:0}
-.footerLogoRow{display:flex;align-items:center;gap:13px}
-.footerLogoRow img{width:54px;height:54px;object-fit:contain;border-radius:12px;background:#fff;padding:5px}
-.footerLogoRow h2{font-size:1.35rem;font-weight:850;margin:0 0 5px;color:#fff}
-.footerLogoRow p,.footerDescription,.footerNote{font-size:.9rem;line-height:1.9;color:#aebbd0;margin:0}
-.footerDescription{max-width:390px;margin-top:5px}
-.footerColumn h3{font-size:1rem;font-weight:800;color:#fff;margin:0 0 5px;padding-bottom:9px;position:relative}
-.footerColumn h3:after{content:"";position:absolute;right:0;bottom:0;width:34px;height:2px;background:#34d399;border-radius:3px}
-.footerColumn a,.footerColumn span{display:flex;align-items:center;gap:8px;color:#cbd5e1;text-decoration:none;font-size:.9rem;line-height:1.8;transition:color .2s}
-.footerColumn a:hover{color:#6ee7b7}
-.supportLink{margin-top:2px;padding:8px 14px;border:1px solid rgba(110,231,183,.45);border-radius:9px}
-.footerBottom{max-width:1240px;margin:38px auto 0;padding:18px 0;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#94a3b8;font-size:.82rem;line-height:1.8}
-@media(max-width:900px){.footerGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.statsGrid{gap:12px}}
-@media(max-width:560px){.statsSection{padding:38px 16px}.statsGrid{grid-template-columns:1fr;gap:10px}.statCard{min-height:105px;padding:18px}.footerGrid{grid-template-columns:1fr;gap:28px}.footerBottom{margin-top:28px;flex-direction:column;align-items:flex-start}}
+/* Small layout refinements only: preserve the original footer design */
+@media (min-width: 768px) {
+  .footer {
+    gap: clamp(24px, 4vw, 72px);
+    padding: 36px clamp(16px, 3vw, 48px);
+    flex-wrap: wrap;
+  }
+  .footer .sdf { min-width: 0; max-width: 100%; }
+  .sdhf {
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-left: clamp(12px, 5vw, 72px);
+    padding-right: clamp(12px, 5vw, 72px);
+  }
+}
+@media (max-width: 767px) {
+  .sdhf {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+  .aksa { flex-wrap: wrap; justify-content: center; }
+}
