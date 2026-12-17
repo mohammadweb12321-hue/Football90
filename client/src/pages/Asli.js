@@ -21,7 +21,10 @@ function Home2() {
     let active = true;
     const loadStats = async () => {
       try {
-        await api.post('/analytics/visit');
+        // ثبت بازدید و دریافت آمار مستقل‌اند؛ خطای ثبت نباید نمایش آمار را متوقف کند.
+        try { await api.post('/analytics/visit'); } catch (visitError) {
+          console.warn('ثبت بازدید انجام نشد؛ دریافت آمار ادامه پیدا می‌کند.');
+        }
         const response = await api.get('/analytics/public-stats');
         if (active && response.data?.success) setSiteStats(response.data.stats);
       } catch (error) {
