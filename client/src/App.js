@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import './styles/responsive-ui-polish.css';
 import Home from './pages/Home';
 import Login from './compoenents/login'
 import Register from './compoenents/Register';

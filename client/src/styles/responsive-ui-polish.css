@@ -1,0 +1,399 @@
+/* Football90 responsive polish — scoped overrides, preserving the existing visual identity. */
+
+/* Only the four requested entry/setup routes clip accidental horizontal overflow. */
+body:has(.navbar),
+body:has(.auth-page),
+body:has(.register-page),
+body:has(.team-setup-wizard) {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.auth-page,
+.register-page,
+.team-setup-wizard {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.auth-page,
+.register-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: clamp(12px, 3vw, 32px);
+}
+
+.auth-card,
+.register-box {
+  min-width: 0;
+  max-width: min(465px, 100%);
+}
+
+/* Homepage navigation stays in its own normal-flow row, never over the hero. */
+body:has(.navbar) .navbar {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px clamp(12px, 3vw, 32px);
+}
+
+body:has(.navbar) .navbar > .container-fluid {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+body:has(.navbar) .navbar-collapse {
+  flex-basis: 100%;
+  width: 100%;
+  order: 3;
+}
+
+body:has(.navbar) .navbar-nav {
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px !important;
+}
+
+body:has(.navbar) .navbar .nav-link {
+  padding: 8px 10px;
+  white-space: normal;
+  text-align: center;
+}
+
+body:has(.navbar) .navbar-toggler {
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 9px;
+  min-width: 46px;
+  min-height: 42px;
+  padding: 8px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+
+body:has(.navbar) .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(255,255,255,.25);
+}
+
+body:has(.navbar) .navbar-toggler .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+@media (min-width: 992px) {
+  body:has(.navbar) .navbar > .container-fluid {
+    flex-wrap: nowrap;
+  }
+  body:has(.navbar) .navbar-collapse {
+    flex-basis: auto;
+    width: auto;
+    order: initial;
+  }
+  body:has(.navbar) .navbar-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body:has(.navbar) .navbar-collapse.show,
+  body:has(.navbar) .navbar-collapse.collapsing {
+    background: #13193e;
+    padding: 8px 0 12px;
+  }
+  body:has(.navbar) .navbar-nav {
+    flex-direction: column !important;
+    width: 100%;
+  }
+  body:has(.navbar) .navbar-nav .nav-item,
+  body:has(.navbar) .navbar-nav .nav-link {
+    width: 100%;
+  }
+  body:has(.navbar) .navbar-nav .nav-link {
+    display: block;
+  }
+}
+
+/* Hero image remains fully visible on phones; the navigation occupies separate space. */
+body:has(.navbar) main[class*="hero"] {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: clamp(390px, 68svh, 760px);
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body:has(.navbar) main[class*="hero"] picture {
+  pointer-events: none;
+}
+
+body:has(.navbar) main[class*="hero"] picture img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 768px) {
+  body:has(.navbar) main[class*="hero"] {
+    min-height: clamp(420px, 70svh, 680px);
+    padding: 12px !important;
+  }
+  body:has(.navbar) main[class*="hero"] picture img {
+    object-fit: contain;
+    object-position: center;
+  }
+  body:has(.navbar) main[class*="hero"] > div {
+    padding-inline: 8px;
+  }
+  body:has(.navbar) main[class*="hero"] h2 {
+    font-size: clamp(1.25rem, 5vw, 2rem);
+    line-height: 1.5;
+  }
+  body:has(.navbar) main[class*="hero"] p {
+    font-size: clamp(.9rem, 3.2vw, 1.05rem);
+    line-height: 1.9;
+  }
+}
+
+/* More restrained footer spacing and imagery; preserve the desktop green. */
+footer, [class*="footer"] {
+  min-width: 0;
+}
+
+body:has(.navbar) [class*="footer"] {
+  gap: clamp(18px, 3vw, 48px);
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 48px);
+  align-items: flex-start;
+}
+
+body:has(.navbar) [class*="footer"] [class*="sdf"] {
+  min-width: 0;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+body:has(.navbar) [class*="footer"] [class*="sdf"] h3 {
+  align-items: flex-start;
+  text-align: right;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  margin-bottom: 8px;
+}
+
+body:has(.navbar) [class*="footer"] [class*="sdf"] li,
+body:has(.navbar) [class*="footer"] [class*="sdf"] a,
+body:has(.navbar) [class*="footer"] .contact-info {
+  font-size: clamp(.82rem, .95vw, .95rem);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+body:has(.navbar) [class*="footer"] [class*="aksa"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+body:has(.navbar) [class*="footer"] [class*="aksa"] img {
+  width: clamp(42px, 4.5vw, 64px);
+  height: auto;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+body:has(.navbar) [class*="sdhf"] {
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px clamp(14px, 4vw, 48px);
+  font-size: clamp(.78rem, .95vw, .9rem);
+}
+
+@media (min-width: 769px) {
+  body:has(.navbar) [class*="footer"] {
+    background-color: #25902a;
+    color: #fff;
+    justify-content: space-evenly;
+  }
+}
+
+@media (max-width: 768px) {
+  body:has(.navbar) [class*="footer"] {
+    flex-direction: column;
+    gap: 22px;
+  }
+  body:has(.navbar) [class*="footer"] [class*="sdf"] {
+    width: 100%;
+  }
+  body:has(.navbar) [class*="sdhf"] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+button, input, select, textarea {
+  max-width: 100%;
+}
+img, svg {
+  max-width: 100%;
+}
+
+
+/* Short landscape phones: allow auth cards to scroll vertically instead of clipping. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .auth-page,
+  .register-page {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding-block: 10px;
+  }
+  .auth-card,
+  .register-box {
+    margin-block: 8px;
+  }
+}
+
+
+/* Follow-up corrections: preserve original footer, dashboard shell and SlamHeader dimensions. */
+
+/* Footer: return to the original Home2.module.css layout and sizing. */
+@media (min-width: 769px) {
+  body:has(.navbar) [class*="footer"] {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 200px;
+    justify-content: center;
+    align-items: center;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    padding-left: 0;
+    padding-right: 0;
+    background-color: #25902a;
+    color: #fff;
+  }
+}
+@media (max-width: 768px) {
+  body:has(.navbar) [class*="footer"] {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0;
+    background-color: #2a2a72;
+  }
+}
+body:has(.navbar) [class*="footer"] [class*="sdf"] {
+  align-items: center;
+  gap: initial;
+}
+body:has(.navbar) [class*="footer"] [class*="sdf"] h3 {
+  align-items: center;
+  text-align: center;
+  font-size: inherit;
+  margin-bottom: initial;
+}
+body:has(.navbar) [class*="footer"] [class*="sdf"] li,
+body:has(.navbar) [class*="footer"] [class*="sdf"] a,
+body:has(.navbar) [class*="footer"] .contact-info {
+  font-size: inherit;
+  line-height: normal;
+}
+body:has(.navbar) [class*="footer"] [class*="aksa"] {
+  gap: 3.5%;
+}
+body:has(.navbar) [class*="footer"] [class*="aksa"] img {
+  width: 6rem;
+  max-height: none;
+}
+body:has(.navbar) [class*="sdhf"] {
+  padding-left: 200px;
+  padding-right: 200px;
+  font-size: inherit;
+}
+@media (max-width: 768px) {
+  body:has(.navbar) [class*="footer"] [class*="sdf"] { width: auto; }
+  body:has(.navbar) [class*="sdhf"] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* The hamburger belongs only to the phone/tablet collapsed navigation. */
+@media (min-width: 992px) {
+  body:has(.navbar) .navbar-toggler { display: none !important; }
+}
+@media (max-width: 991.98px) {
+  body:has(.navbar) .navbar-toggler { display: inline-flex !important; }
+}
+
+/* Restore the hero's edge-to-edge crop on mobile; do not letterbox it. */
+@media (max-width: 768px) {
+  body:has(.navbar) main[class*="hero"] picture img {
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+}
+
+
+
+/* Dashboard: preserve the original desktop/tablet proportions from coatch.css and main.css.
+   Only phone-width layouts receive a full-bleed translucent shell and tighter section spacing. */
+@media (max-width: 600px) {
+  .container1:has(> .con1) {
+    width: 100vw;
+    max-width: 100vw;
+    min-height: 100dvh;
+    height: auto;
+    margin-inline: calc(50% - 50vw);
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  .container1:has(> .con1) > .con1 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    min-height: 94dvh;
+    margin: 0;
+    padding: 2px;
+    gap: 2px;
+    overflow: visible;
+  }
+
+  .container1:has(> .con1) > .con1 > .sidebarr,
+  .container1:has(> .con1) > .con1 > .sidebar {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: 150px;
+    margin: 0;
+    padding: 6px 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform: none;
+  }
+
+  .container1:has(> .con1) > .con1 > .main1 {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 4px;
+    overflow: visible;
+  }
+
+  .container1:has(> .con1) .slam {
+    margin-bottom: 2px;
+  }
+}

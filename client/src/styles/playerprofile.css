@@ -664,3 +664,446 @@ body {
     height: 100px;
   }
 }
+
+
+/* ===== Player profile: balanced responsive layout ===== */
+/* Keep the existing sections and their DOM order; normalize only sizing and alignment. */
+.container1 .main1 {
+  min-width: 0;
+  min-height: 0;
+}
+
+.container1 .cardd27 {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  gap: 12px;
+}
+
+.container1 .basa {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(220px, 0.85fr);
+  align-items: stretch;
+  gap: clamp(10px, 1.5vw, 22px);
+  height: clamp(290px, 39vh, 390px);
+  min-height: 290px;
+  padding: clamp(10px, 1.2vw, 18px);
+  overflow: hidden;
+}
+
+.container1 .jrwsf,
+.container1 .ekjwekj {
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.container1 .jrwsf {
+  flex-direction: row-reverse;
+}
+
+.container1 .wdkwdk {
+  flex: 0 1 38%;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+}
+
+.container1 .wdkwdk img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.container1 .kjzds {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  justify-content: space-evenly;
+  gap: 8px;
+}
+
+.container1 .lkkjk {
+  width: min(100%, 190px);
+  height: min(52%, 190px);
+  min-height: 0;
+}
+
+.container1 .lkkjk img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.container1 .bapa {
+  width: 100%;
+  min-height: 38px;
+  height: auto;
+  gap: 2px;
+  padding: 3px 5px;
+  overflow: hidden;
+}
+
+.container1 .bapa img {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: clamp(24px, 5vh, 42px);
+  object-fit: contain;
+}
+
+.container1 .hsa {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 30px;
+  margin: 0;
+  padding: 5px 7px;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+.container1 .ekjwekj {
+  flex-direction: column;
+}
+
+.container1 .invar {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  justify-content: center;
+  gap: 8px;
+}
+
+.container1 .invar > img {
+  width: min(100%, 190px);
+  height: min(65%, 210px);
+  object-fit: contain;
+}
+
+.container1 .qazf {
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.container1 .qazf img {
+  width: clamp(22px, 3vw, 42px);
+  height: auto;
+  object-fit: contain;
+}
+
+.container1 .qazf h4 {
+  min-width: 0;
+  margin: 0;
+  padding: 7px 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.container1 .invar4 {
+  min-width: 0;
+  height: 100%;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: stretch;
+  gap: 7px;
+  direction: rtl;
+  overflow: hidden;
+}
+
+.container1 .invar4 h4 {
+  margin: 0;
+  padding: 3px 0;
+  font-size: clamp(0.78rem, 1vw, 1.05rem);
+  line-height: 1.45;
+  text-align: right;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Player cards form a consistent grid instead of shrinking into each other. */
+.container1 .pasa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  align-items: stretch;
+  justify-items: center;
+  justify-content: stretch;
+  gap: clamp(8px, 1vw, 14px);
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: clamp(10px, 1.5vw, 18px);
+}
+
+.container1 .pasa .player {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 170px;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.container1 .pasa .player > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.container1 .pasa .player > div {
+  box-sizing: border-box;
+  max-height: 38%;
+  padding: 4px 5px !important;
+  font-size: clamp(9px, 0.8vw, 12px) !important;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .container1 .main1 {
+    padding: 10px;
+  }
+
+  .container1 .cardd27 {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .container1 .basa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(190px, auto) auto;
+    height: auto;
+    min-height: 0;
+    gap: 8px;
+    padding: 10px;
+    overflow: visible;
+  }
+
+  .container1 .jrwsf {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .container1 .wdkwdk {
+    width: 100%;
+    flex: 1 1 50%;
+    height: 105px;
+  }
+
+  .container1 .kjzds {
+    width: 100%;
+    flex: 1 1 50%;
+    gap: 5px;
+  }
+
+  .container1 .lkkjk {
+    width: min(100%, 112px);
+    height: 105px;
+  }
+
+  .container1 .bapa {
+    min-height: 28px;
+  }
+
+  .container1 .bapa img {
+    height: 25px;
+  }
+
+  .container1 .hsa {
+    min-height: 25px;
+    padding: 3px;
+  }
+
+  .container1 .ekjwekj {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    gap: 5px;
+  }
+
+  .container1 .invar {
+    gap: 6px;
+  }
+
+  .container1 .invar > img {
+    width: min(100%, 125px);
+    height: 125px;
+  }
+
+  .container1 .qazf img {
+    width: 22px;
+  }
+
+  .container1 .qazf h4 {
+    font-size: 0.82rem;
+    padding: 5px 7px;
+  }
+
+  .container1 .invar4 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    gap: 5px 12px;
+    padding: 8px 10px;
+  }
+
+  .container1 .invar4 h4 {
+    font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+    line-height: 1.45;
+    padding: 3px 0;
+  }
+
+  .container1 .pasa {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+    padding: 10px 6px;
+  }
+
+  .container1 .pasa .player {
+    max-width: 145px;
+  }
+
+  .container1 .pasa .player > div {
+    font-size: 9px !important;
+    padding: 3px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .container1 .basa {
+    padding: 7px;
+    gap: 6px;
+  }
+
+  .container1 .wdkwdk {
+    height: 88px;
+  }
+
+  .container1 .lkkjk {
+    height: 88px;
+  }
+
+  .container1 .invar > img {
+    height: 105px;
+  }
+
+  .container1 .invar4 {
+    gap: 4px 8px;
+    padding: 6px;
+  }
+
+  .container1 .pasa {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .container1 .basa {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(180px, 0.85fr);
+    height: clamp(220px, 48vh, 290px);
+    min-height: 220px;
+    overflow: hidden;
+  }
+
+  .container1 .jrwsf,
+  .container1 .ekjwekj {
+    flex-direction: row;
+  }
+
+  .container1 .wdkwdk {
+    height: 100%;
+  }
+
+  .container1 .lkkjk {
+    width: min(100%, 110px);
+    height: min(55%, 110px);
+  }
+
+  .container1 .invar > img {
+    height: min(65%, 125px);
+  }
+
+  .container1 .invar4 {
+    display: flex;
+    padding: 5px 8px;
+    gap: 3px;
+  }
+
+  .container1 .invar4 h4 {
+    font-size: clamp(0.65rem, 1.7vh, 0.82rem);
+  }
+
+  .container1 .pasa {
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  }
+}
+
+
+/* ===== Final viewport fixes: player profile scrolling and desktop player scale ===== */
+@media (min-width: 1200px) {
+  .container1 .pasa {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: clamp(12px, 1.2vw, 22px);
+    padding: clamp(14px, 1.8vw, 26px);
+  }
+
+  .container1 .pasa .player {
+    max-width: 230px;
+    min-width: 150px;
+  }
+}
+
+/* Portrait phones: keep the profile in one vertical scroll area.
+   The previously tuned mobile-landscape layout remains untouched. */
+@media (max-width: 768px) and (orientation: portrait) {
+  .container1 {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .container1 > .con1 {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .container1 .main1 {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  .container1 .cardd27 {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .container1 .pasa {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}

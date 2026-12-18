@@ -4,7 +4,7 @@ import { useUser } from '../contexts/UserContext';
 import api from '../services/api';
 
 
-import { FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
 
 import Image1 from '../images/0HsNN1LBSZwosPwDHz5lWANKIfgy7kFsuO9fOrh1/namad.png'
 import Image2 from '../images/0HsNN1LBSZwosPwDHz5lWANKIfgy7kFsuO9fOrh1/ezgif-5aa45279c68915.png'
@@ -81,7 +81,7 @@ function Home2() {
         <div className="container-fluid justify-content-between">
           
           <button
-            className={`navbar-toggler hamburger-btn ${styles.hamburger}`}
+            className={`navbar-toggler ${styles.hamburgerBtn}`}
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#navbarResponsive"
@@ -89,9 +89,9 @@ function Home2() {
             aria-expanded="false"
             aria-label="Toggle navigation"
           >
-            <span className="hamburger-line"></span>
-            <span className="hamburger-line"></span>
-            <span className="hamburger-line"></span>
+            <span className={styles.hamburgerLine}></span>
+            <span className={styles.hamburgerLine}></span>
+            <span className={styles.hamburgerLine}></span>
           </button>
 
           <div className={`collapse navbar-collapse justify-content-center order-lg-2 order-1`} id="navbarResponsive">
@@ -101,7 +101,7 @@ function Home2() {
               <li className="nav-item"><span className="nav-link text-white">تماس با ما</span></li>
             </ul>
           </div>
-          <div className="    d-flex gap-2 order-lg-1 order-2">
+          <div className="d-flex gap-2 order-lg-1 order-2 flex-shrink-0">
             <Link to="/register" className={`btn btn-danger ${styles.log}`}>ثبت نام</Link>
             <Link to="/login" className={`btn btn-success ${styles.sign}`}>ورود</Link>
           </div>

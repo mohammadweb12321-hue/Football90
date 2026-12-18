@@ -392,3 +392,166 @@ body {
   display: flex;
   justify-content: space-between;
 }
+
+/* ===== Training & tactics responsive proportions ===== */
+.container1 .main1,
+.container1 .cardd45,
+.container1 .cardd45 .tas {
+  min-width: 0;
+  min-height: 0;
+}
+
+.container1 .cardd45 {
+  height: auto;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(10px, 1.2vw, 18px);
+}
+
+.container1 .cardd45 .tas {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.8vw, 24px);
+  width: 100%;
+}
+
+.container1 .cardd45 .tamba {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(10px, 1.5vw, 20px);
+  width: 100%;
+  min-width: 0;
+  padding: clamp(8px, 1vw, 14px);
+}
+
+.container1 .cardd45 .pss {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  min-width: 0;
+  padding: clamp(10px, 1.2vw, 18px);
+  border-radius: 12px;
+}
+
+.container1 .cardd45 .pasdpa {
+  min-width: 0;
+}
+
+.container1 .cardd45 .pasdpa h4,
+.container1 .cardd45 .pasdpa h6 {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.container1 .cardd45 .tamva {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 1.5vw, 22px) !important;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+}
+
+.container1 .cardd45 .adara,
+.container1 .cardd45 .sdscha {
+  min-width: 0;
+  width: 100%;
+  max-height: none;
+}
+
+.container1 .cardd45 .adara ul {
+  height: auto;
+  max-height: 520px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.container1 .cardd45 .adara li {
+  width: 100%;
+  min-height: 52px;
+  height: auto;
+  line-height: 1.45;
+}
+
+.container1 .cardd45 .tamva img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.container1 .cardd45 .tampa {
+  width: 100%;
+  min-width: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .container1 .cardd45 .tamva {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .container1 .cardd45 .adara ul {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container1 .cardd45 {
+    overflow-x: hidden;
+    padding: 8px;
+  }
+
+  .container1 .cardd45 .tamba {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 4px;
+  }
+
+  .container1 .cardd45 .pss {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .container1 .cardd45 .tamva {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px !important;
+  }
+
+  .container1 .cardd45 .adara ul {
+    max-height: 360px;
+    padding: 8px;
+  }
+
+  .container1 .cardd45 .sdscha {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 12px !important;
+  }
+
+  .container1 .cardd45 .tampa {
+    padding: 4px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .container1 .cardd45 .tamba,
+  .container1 .cardd45 .tamva {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .container1 .cardd45 .pss {
+    padding: 7px;
+  }
+
+  .container1 .cardd45 .adara ul {
+    max-height: 48vh;
+  }
+}
