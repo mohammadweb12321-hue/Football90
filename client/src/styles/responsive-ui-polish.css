@@ -397,35 +397,3 @@ body:has(.navbar) [class*="sdhf"] {
     margin-bottom: 2px;
   }
 }
-
-
-/* Phone landscape: preserve the existing dashboard flow and proportions.
-   Only extend the translucent shell to the viewport and remove excess spacing. */
-@media screen and (orientation: landscape) and (max-height: 500px) and (max-width: 950px) {
-  .container1:has(> .con1) {
-    width: 100vw;
-    max-width: 100vw;
-    margin-inline: calc(50% - 50vw);
-  }
-
-  .container1:has(> .con1) > .con1 {
-    width: 100%;
-    max-width: 100%;
-    gap: 0;
-  }
-
-  .container1:has(> .con1) > .con1 > .sidebarr,
-  .container1:has(> .con1) > .con1 > .sidebar {
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-  }
-
-  .container1:has(> .con1) > .con1 > .main1 {
-    padding: 2px;
-  }
-
-  .container1:has(> .con1) .slam {
-    margin-bottom: 0;
-  }
-}
