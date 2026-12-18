@@ -397,3 +397,64 @@ body:has(.navbar) [class*="sdhf"] {
     margin-bottom: 2px;
   }
 }
+
+
+/* Phone landscape only: full-width translucent dashboard shell with compressed outer spacing. */
+/* max-height keeps tablets and all desktop/laptop layouts outside this rule. */
+@media screen and (orientation: landscape) and (max-height: 500px) and (max-width: 950px) {
+  .container1:has(> .con1) {
+    display: flex;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    margin-inline: calc(50% - 50vw) !important;
+    padding: 0 !important;
+    overflow-x: clip;
+  }
+
+  .container1:has(> .con1) > .con1 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    background-color: rgba(223, 229, 225, 0.89);
+    overflow: visible;
+  }
+
+  .container1:has(> .con1) > .con1 > .sidebarr,
+  .container1:has(> .con1) > .con1 > .sidebar {
+    flex: 0 0 auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 88px;
+    margin: 0 !important;
+    padding: 2px 6px !important;
+    overflow-x: auto;
+    overflow-y: auto;
+    transform: none;
+    border-radius: 0;
+  }
+
+  .container1:has(> .con1) > .con1 > .main1 {
+    flex: 1 1 auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    height: auto !important;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 2px !important;
+    overflow: visible;
+  }
+
+  .container1:has(> .con1) .slam {
+    margin: 0 !important;
+  }
+}
