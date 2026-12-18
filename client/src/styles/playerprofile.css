@@ -1056,3 +1056,54 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
   }
 }
+
+
+/* ===== Final viewport fixes: player profile scrolling and desktop player scale ===== */
+@media (min-width: 1200px) {
+  .container1 .pasa {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: clamp(12px, 1.2vw, 22px);
+    padding: clamp(14px, 1.8vw, 26px);
+  }
+
+  .container1 .pasa .player {
+    max-width: 230px;
+    min-width: 150px;
+  }
+}
+
+/* Portrait phones: keep the profile in one vertical scroll area.
+   The previously tuned mobile-landscape layout remains untouched. */
+@media (max-width: 768px) and (orientation: portrait) {
+  .container1 {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .container1 > .con1 {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .container1 .main1 {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  .container1 .cardd27 {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .container1 .pasa {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}
