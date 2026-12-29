@@ -193,8 +193,14 @@ app.post('/api/team/register', authMiddleware(), async (req, res) => {
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
     
-    user.teamName = teamInfo.name;
-    user.teamCity = teamInfo.city;
+    if ((user.players || []).length > 0) {
+      return res.status(400).json({ success: false, message: 'شما قبلاً تیم ثبت کرده‌اید' });
+    }
+    if (teamInfo.name.trim().length > 20) {
+      return res.status(400).json({ success: false, message: 'نام تیم حداکثر ۲۰ کاراکتر است' });
+    }
+    user.teamName = teamInfo.name.trim();
+    user.teamCity = typeof teamInfo.city === 'string' ? teamInfo.city.trim().slice(0, 60) : 'تهران';
     
     const leagueNames = ['لیگ محلات دسته ۳', 'لیگ محلات دسته ۲', 'لیگ محلات دسته ۱', 'لیگ استانی دسته ۳', 'لیگ استانی دسته ۲', 'لیگ استانی دسته ۱', 'لیگ برتر دسته ۳', 'لیگ برتر دسته ۲', 'لیگ برتر دسته ۱', 'لیگ ستارگان'];
     const selectedLeagueName = leagueNames[Number(leagueInfo?.leagueId) - 1] || leagueNames[0];
@@ -207,7 +213,8 @@ app.post('/api/team/register', authMiddleware(), async (req, res) => {
       matchesPlayed: 0
     };
     
-    user.coins = financialInfo.startingBudget || 10000;
+    const startingBudget = Number(financialInfo?.startingBudget);
+    user.coins = Number.isFinite(startingBudget) && startingBudget >= 0 ? startingBudget : (user.coins ?? 10000);
     
     user.facilities = {
       sponsor: { level: 1, lastCollection: new Date(), currentCoins: 0 },
@@ -247,9 +254,37 @@ app.post('/api/team/create', authMiddleware(), uploadTeam.single('teamLogo'), as
   try {
     const { teamName, teamCity, league, players, formation, playStyle, primaryColor, secondaryColor } = req.body || {};
     const userId = req.user.id || req.user._id;
+    const allowedFormations = ['4-4-2', '4-3-3', '3-5-2', '4-2-3-1', '5-3-2'];
+    const allowedStyles = ['تهاجمی', 'متوازن', 'دفاعی', 'کنترلی'];
+    const allowedLeagues = [
+      'لیگ محلات دسته ۳', 'لیگ محلات دسته ۲', 'لیگ محلات دسته ۱',
+      'لیگ استانی دسته ۳', 'لیگ استانی دسته ۲', 'لیگ استانی دسته ۱',
+      'لیگ برتر دسته ۳', 'لیگ برتر دسته ۲', 'لیگ برتر دسته ۱', 'لیگ ستارگان',
+      'لیگ محلات دسته 3', 'لیگ محلات دسته 2', 'لیگ محلات دسته 1',
+      'لیگ استانی دسته 3', 'لیگ استانی دسته 2', 'لیگ استانی دسته 1',
+      'لیگ برتر دسته 3', 'لیگ برتر دسته 2', 'لیگ برتر دسته 1'
+    ];
 
     if (!userId) {
-      return res.status(400).json({ success: false, message: 'userId الزامی است' });
+      return res.status(401).json({ success: false, message: 'احراز هویت نامعتبر است' });
+    }
+    if (typeof teamName !== 'string' || !teamName.trim() || teamName.trim().length > 20) {
+      return res.status(400).json({ success: false, message: 'نام تیم باید بین ۱ تا ۲۰ کاراکتر باشد' });
+    }
+    if (league && !allowedLeagues.includes(league)) {
+      return res.status(400).json({ success: false, message: 'لیگ انتخاب‌شده معتبر نیست' });
+    }
+    if (formation && !allowedFormations.includes(formation)) {
+      return res.status(400).json({ success: false, message: 'ترکیب انتخاب‌شده معتبر نیست' });
+    }
+    if (playStyle && !allowedStyles.includes(playStyle)) {
+      return res.status(400).json({ success: false, message: 'سبک بازی معتبر نیست' });
+    }
+    if (primaryColor && !/^#[0-9a-fA-F]{6}$/.test(primaryColor)) {
+      return res.status(400).json({ success: false, message: 'رنگ اصلی معتبر نیست' });
+    }
+    if (secondaryColor && !/^#[0-9a-fA-F]{6}$/.test(secondaryColor)) {
+      return res.status(400).json({ success: false, message: 'رنگ دوم معتبر نیست' });
     }
 
     const user = await User.findById(userId);
@@ -282,25 +317,52 @@ app.post('/api/team/create', authMiddleware(), uploadTeam.single('teamLogo'), as
     user.banknotes = user.banknotes ?? 10;
 
     // ذخیره بازیکنان - اگر بازیکنان انتخابی وجود دارد از آنها استفاده کن، در غیر این صورت بازیکنان پیش‌فرض
-    if (players && Array.isArray(players) && players.length > 0) {
-      user.players = players.map((p, index) => ({
-        name: p.name || `بازیکن ${index + 1}`,
-        age: p.age || 25,
-        overall: p.overall || 60,
-        position: p.position || 'MF',
-        skills: p.skills || {
-          speed: 60, shot: 60, pass: 60, stamina: 60, defense: 60, dribble: 60, physical: 60
-        },
-        contract: p.contract || {
-          expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-          originalCost: 0,
-          isBasePlayer: true
-        },
-        isInjured: false,
-        injuryEndTime: null
-      }));
+    if (players !== undefined) {
+      if (!Array.isArray(players) || players.length !== 11) {
+        return res.status(400).json({ success: false, message: 'برای ساخت تیم دقیقاً ۱۱ بازیکن انتخاب کنید' });
+      }
+
+      const skillKeys = ['speed', 'shot', 'pass', 'stamina', 'defense', 'dribble', 'physical'];
+      const normalizedPlayers = [];
+      for (let index = 0; index < players.length; index += 1) {
+        const player = players[index] || {};
+        const name = typeof player.name === 'string' ? player.name.trim() : '';
+        const age = Number(player.age);
+        const overall = Number(player.overall);
+        const position = String(player.position || '').toUpperCase();
+        if (!name || name.length > 60 || !Number.isInteger(age) || age < 15 || age > 45 ||
+            !Number.isFinite(overall) || overall < 1 || overall > 99 ||
+            !['GK', 'DF', 'MF', 'FW'].includes(position)) {
+          return res.status(400).json({ success: false, message: `اطلاعات بازیکن شماره ${index + 1} معتبر نیست` });
+        }
+
+        const sourceSkills = player.skills && typeof player.skills === 'object' ? player.skills : {};
+        const skills = {};
+        for (const key of skillKeys) {
+          const value = sourceSkills[key] === undefined ? 60 : Number(sourceSkills[key]);
+          if (!Number.isFinite(value) || value < 1 || value > 99) {
+            return res.status(400).json({ success: false, message: `مهارت ${key} برای بازیکن ${name} معتبر نیست` });
+          }
+          skills[key] = Math.round(value);
+        }
+
+        normalizedPlayers.push({
+          name,
+          age,
+          overall: Math.round(overall),
+          position,
+          skills,
+          contract: {
+            expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+            originalCost: 0,
+            isBasePlayer: true
+          },
+          isInjured: false,
+          injuryEndTime: null
+        });
+      }
+      user.players = normalizedPlayers;
     } else {
-      // بازیکنان پیش‌فرض
       user.players = generateDefaultPlayers();
     }
 
@@ -550,11 +612,11 @@ app.get('/api/squad/my-squad', authMiddleware(), async (req, res) => {
 
 // بازیکنان پایه با چهار فاکتور (سرعت، پاس/شوت، دفاع، قدرت بدنی) و مهارت‌های تفصیلی
 function generateBasePlayers() {
-  const positions = ['GK', 'DF', 'DF', 'DF', 'MF', 'MF', 'MF', 'FW', 'FW', 'FW'];
-  const names = ['دروازه\u200cبان پایه', 'مدافع چپ', 'مدافع وسط', 'مدافع راست', 'هافبک دفاعی', 'هافبک مرکزی', 'هافبک حمله', 'ویگر چپ', 'مهاجم', 'ویگر راست'];
+  const positions = ['GK', 'DF', 'DF', 'DF', 'DF', 'MF', 'MF', 'MF', 'MF', 'FW', 'FW'];
+  const names = ['دروازه\u200cبان پایه', 'مدافع چپ', 'مدافع وسط', 'مدافع راست', 'مدافع ذخیره', 'هافبک دفاعی', 'هافبک مرکزی', 'هافبک حمله', 'هافبک ذخیره', 'مهاجم', 'مهاجم دوم'];
   const players = [];
 
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 11; i++) {
     const pos = positions[i];
     const base = 55 + Math.floor(Math.random() * 12);
     const speed = pos === 'GK' ? 40 + Math.floor(Math.random() * 15) : 50 + Math.floor(Math.random() * 25);
