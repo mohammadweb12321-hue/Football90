@@ -235,17 +235,6 @@ router.put('/profile', authMiddleware(), async (req, res) => {
   }
 });
 
-// روت ادمین (اختیاری)
-router.get('/admin/users', authMiddleware(['admin']), async (req, res) => {
-  try {
-    const users = await User.find().select('-password');
-    res.json({ success: true, users });
-  } catch (err) {
-    console.error('خطا در لیست کاربران ادمین:', err);
-    res.status(500).json({ success: false, message: 'خطای سرور' });
-  }
-});
-
 // ========== مدیریت کاربران ==========
 
 // ادمین کردن یک کاربر
