@@ -165,6 +165,10 @@ class OfferService {
     if (offer.players.length > remainingSlots) {
       throw new Error(`تیم شما فقط ${remainingSlots} جای خالی دارد ولی این آفر ${offer.players.length} بازیکن دارد. اول چند بازیکن را بفروشید`);
     }
+    const ownedShopPlayerIds = new Set((user.players || []).map((player) => player.shopPlayerId?.toString()).filter(Boolean));
+    if (offer.players.some((playerId) => ownedShopPlayerIds.has(playerId.toString()))) {
+      throw new Error('تیم شما بعضی از بازیکنان این آفر را از قبل دارد');
+    }
 
 
     if (!ZARINPAL_CONFIG.merchantId || ZARINPAL_CONFIG.merchantId.includes('xxxx')) {
