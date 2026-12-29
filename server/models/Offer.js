@@ -11,7 +11,7 @@ const offerSchema = new mongoose.Schema({
   originalTotal: { type: Number, default: 0 },
   durationHours: { type: Number, default: 48 },
   expiresAt: { type: Date, required: true },
-  status: { type: String, enum: ['active', 'sold', 'expired'], default: 'active' },
+  status: { type: String, enum: ['active', 'processing', 'sold', 'expired'], default: 'active' },
   soldTo: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
   soldAt: { type: Date, default: null }
 }, { timestamps: true });
