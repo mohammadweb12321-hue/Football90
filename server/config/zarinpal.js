@@ -9,7 +9,7 @@ const ZARINPAL_CONFIG = {
   startPayURL: isProduction
     ? 'https://www.zarinpal.com/pg/StartPay/'
     : 'https://sandbox.zarinpal.com/pg/StartPay/',
-  callbackURL: process.env.PAYMENT_CALLBACK_URL || 'http://localhost:5000/api/payment/verify',
+  callbackURL: process.env.PAYMENT_CALLBACK_URL || `http://localhost:${process.env.PORT || 5003}/api/payment/verify`,
   webhookURL: process.env.PAYMENT_WEBHOOK_URL || ''
 };
 
