@@ -89,10 +89,10 @@ class MatchService {
     if (!match || match.isFinished) return;
 
     activeSimulations.add(matchId.toString());
-    match.simulationStarted = true;
-    await match.save();
 
     try {
+      match.simulationStarted = true;
+      await match.save();
       const homeTeam = await User.findById(match.homeTeam);
       const awayTeam = await User.findById(match.awayTeam);
       if (!homeTeam || !awayTeam) {
