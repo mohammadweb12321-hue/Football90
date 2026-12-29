@@ -17,7 +17,8 @@ router.post('/create', authMiddleware(['admin']), async (req, res) => {
       entryFeeCoins: entryFeeCoins || 0,
       rewardBanknotes: rewardBanknotes || 1000,
       rewardCoins: rewardCoins || 5000,
-      maxTeams: maxTeams || 16
+      maxTeams: Math.min(Math.max(Number(maxTeams) || 16, 16), 16),
+      status: 'registration'
     });
 
     await cup.save();
@@ -54,7 +55,7 @@ router.get('/active', authMiddleware(), async (req, res) => {
     }
 
     const user = await User.findById(userId).lean();
-    const isRegistered = cup.registered.includes(userId);
+    const isRegistered = (cup.registered || []).some((id) => id.toString() === userId.toString());
     const isAdmin = user?.role === 'admin';
 
     res.json({
@@ -63,7 +64,7 @@ router.get('/active', authMiddleware(), async (req, res) => {
         ...cup,
         isRegistered,
         isAdmin,
-        canRegister: cup.status === 'registration' && !isRegistered && !cup.isFull()
+        canRegister: cup.status === 'registration' && !isRegistered && (cup.registered || []).length < cup.maxTeams
       }
     });
   } catch (error) {
@@ -108,7 +109,7 @@ router.post('/:id/register', authMiddleware(), async (req, res) => {
       return res.status(400).json({ success: false, message: 'ثبت‌نام بسته شده' });
     }
 
-    if (cup.registered.includes(userId)) {
+    if ((cup.registered || []).some((id) => id.toString() === userId.toString())) {
       return res.status(400).json({ success: false, message: 'شما قبلاً ثبت‌نام کرده‌اید' });
     }
 
@@ -190,17 +191,28 @@ router.get('/:id/bracket', authMiddleware(), async (req, res) => {
 });
 
 // ثبت نتیجه بازی
-router.post('/match/:round/:index/result', authMiddleware(), async (req, res) => {
+router.post('/match/:round/:index/result', authMiddleware(['admin']), async (req, res) => {
   try {
     const { round, index } = req.params;
-    const { team1Score, team2Score } = req.body;
+    const team1Score = Number(req.body?.team1Score);
+    const team2Score = Number(req.body?.team2Score);
+    const matchIndex = Number.parseInt(index, 10);
+    const allowedRounds = ['round16', 'quarterfinal', 'semifinal', 'final', 'thirdplace'];
+    if (!allowedRounds.includes(round) || !Number.isInteger(matchIndex) || matchIndex < 0 ||
+        !Number.isInteger(team1Score) || team1Score < 0 || !Number.isInteger(team2Score) || team2Score < 0) {
+      return res.status(400).json({ success: false, message: 'نتیجه یا مرحله بازی نامعتبر است' });
+    }
 
-    const cup = await Cup.findOne();
-    if (!cup || !cup.bracket[round]) {
+    const cup = await Cup.findOne({ status: 'in_progress' }).sort({ startedAt: -1 });
+    if (!cup || !cup.bracket?.[round]) {
       return res.status(404).json({ success: false, message: 'بازی یافت نشد' });
     }
 
-    const match = cup.bracket[round][parseInt(index)];
+    const roundMatches = Array.isArray(cup.bracket[round]) ? cup.bracket[round] : [cup.bracket[round]];
+    const match = roundMatches[matchIndex];
+    if (!match || !match.team1 || !match.team2 || match.status === 'finished') {
+      return res.status(404).json({ success: false, message: 'بازی قابل ثبت نتیجه نیست' });
+    }
     match.team1Score = team1Score;
     match.team2Score = team2Score;
 
@@ -210,7 +222,9 @@ router.post('/match/:round/:index/result', authMiddleware(), async (req, res) =>
 
     match.status = 'finished';
 
-    await cup.updateNextRound(round, parseInt(index));
+    if (round !== 'final' && round !== 'thirdplace') {
+      await cup.updateNextRound(round, matchIndex);
+    }
 
     if (round === 'final') {
       cup.winner = match.winner;
