@@ -354,6 +354,11 @@ class OfferService {
       throw new Error('بازیکنان این آفر در فروشگاه یافت نشدند');
     }
 
+    const ownedShopPlayerIds = new Set((user.players || []).map((player) => player.shopPlayerId?.toString()).filter(Boolean));
+    if (players.some((player) => ownedShopPlayerIds.has(player._id.toString()))) {
+      throw new Error('تیم شما بعضی از بازیکنان این آفر را از قبل دارد');
+    }
+
     const newPlayers = players.map((shopPlayer) => {
       const rawSkills = shopPlayer.skills || {};
       const skillKeys = ['speed', 'shot', 'pass', 'stamina', 'defense', 'dribble', 'physical'];
@@ -370,6 +375,7 @@ class OfferService {
       const overall = Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
       return {
         _id: new mongoose.Types.ObjectId(),
+        shopPlayerId: shopPlayer._id,
         name: shopPlayer.name,
         position: normalizePosition(shopPlayer.position),
         image: resolveImagePath(shopPlayer.images),
@@ -406,6 +412,7 @@ class OfferService {
       {
         _id: user._id,
         processedOfferIds: { $ne: offerId },
+        'players.shopPlayerId': { $nin: players.map((player) => player._id) },
         $expr: {
           $lte: [
             { $add: [{ $size: { $ifNull: ['$players', []] } }, newPlayers.length] },
