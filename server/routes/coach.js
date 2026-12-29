@@ -26,7 +26,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 // اضافه کردن مربی
-router.post('/add', authMiddleware(), upload.single('image'), async (req, res) => {
+router.post('/add', authMiddleware(['admin']), upload.single('image'), async (req, res) => {
   try {
     const {
       groupTraining,
