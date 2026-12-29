@@ -159,7 +159,7 @@ class OfferService {
       throw new Error('این آفر منقضی شده است');
     }
 
-    // محدودیت ۲۰ بازیکن تیم
+    // محدودیت ۲۲ بازیکن تیم
     const teamPlayerCount = (user.players || []).length;
     const remainingSlots = 22 - teamPlayerCount;
     if (offer.players.length > remainingSlots) {
@@ -178,7 +178,7 @@ class OfferService {
 
     const transaction = new Transaction({
       user: userId,
-      amount: offer.price * 10,
+      amount: offer.price,
       package: {
         type: 'offer',
         offerId: offer._id,
@@ -193,7 +193,7 @@ class OfferService {
 
     const paymentData = {
       merchant_id: ZARINPAL_CONFIG.merchantId,
-      amount: offer.price,
+      amount: offer.price * 10,
       callback_url: callbackURL,
       description: `خرید آفر ویژه "${offer.title}" - تیم ${user.teamName || user.username}`,
       metadata: {
@@ -205,7 +205,7 @@ class OfferService {
 
     try {
       const response = await axios.post(`${ZARINPAL_CONFIG.baseURL}request.json`, paymentData, { timeout: 15000 });
-      if (response.data.data && response.data.data.authority) {
+      if (response.data?.data?.code === 100 && response.data?.data?.authority) {
         transaction.authority = response.data.data.authority;
         await transaction.save();
 
