@@ -107,31 +107,39 @@ class ContractService {
 
   // خرید بازیکن از فروشگاه
   static async buyPlayerFromShop(userId, playerData, cost) {
-    const user = await User.findById(userId);
-    if (!user) throw new Error('کاربر یافت نشد');
-
-    if (user.players.length >= 22) {
-      throw new Error('تیم کامل است');
-    }
-
-    if (user.coins < cost) {
-      throw new Error('سکه کافی نیست');
-    }
+    const safeCost = Number(cost);
+    if (!Number.isFinite(safeCost) || safeCost <= 0) throw new Error('قیمت بازیکن نامعتبر است');
 
     const newPlayer = {
       ...playerData,
       contract: {
         expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-        originalCost: cost,
+        originalCost: safeCost,
         isBasePlayer: false
       }
     };
 
-    user.coins -= cost;
-    user.players.push(newPlayer);
-    await user.save();
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        coins: { $gte: safeCost },
+        $expr: { $lt: [{ $size: { $ifNull: ['$players', []] } }, 22] }
+      },
+      {
+        $inc: { coins: -safeCost },
+        $push: { players: newPlayer }
+      },
+      { new: true, runValidators: true }
+    );
 
-    return newPlayer;
+    if (!updatedUser) {
+      const latest = await User.findById(userId);
+      if (!latest) throw new Error('کاربر یافت نشد');
+      if (latest.players.length >= 22) throw new Error('تیم کامل است');
+      throw new Error('سکه کافی نیست یا خرید هم‌زمان تغییر کرده است');
+    }
+
+    return updatedUser.players[updatedUser.players.length - 1];
   }
 }
 
