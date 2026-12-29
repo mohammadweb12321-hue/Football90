@@ -22,30 +22,21 @@ const PaymentCallback = () => {
 
   const verifyPayment = async (authority, status) => {
     try {
-      // در واقعیت این باید در بک‌اند انجام شود
-      // اینجا فقط شبیه‌سازی می‌کنیم
-      
-      if (status === 'OK') {
-        // پرداخت موفق
-        setPaymentStatus('success');
-        setPaymentData({
-          refId: Math.random().toString(36).substr(2, 9).toUpperCase(),
-          amount: 10000, // از authority می‌توان مقدار واقعی را گرفت
-          package: { description: "۱۰,۰۰۰ سکه" }
-        });
-        
-        // آپدیت موجودی کاربر
-        setTimeout(() => {
-          // اینجا می‌توانید موجودی کاربر را آپدیت کنید
-          console.log('موجودی کاربر آپدیت شد');
-        }, 2000);
-      } else {
-        // پرداخت ناموفق
+      const result = await paymentService.verifyPayment(authority, status);
+      if (!result?.success) {
         setPaymentStatus('failed');
+        return;
       }
+
+      setPaymentStatus('success');
+      setPaymentData({
+        refId: result.refId || '-',
+        amount: Number(result.amount) || 0,
+        package: result.package || { description: 'خرید بسته' }
+      });
     } catch (error) {
-      console.error('Verification error:', error);
-      setPaymentStatus('error');
+      console.error('Payment verification error:', error);
+      setPaymentStatus(status === 'OK' ? 'error' : 'failed');
     }
   };
 
