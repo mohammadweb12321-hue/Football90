@@ -88,23 +88,39 @@ async function claim(userId) {
     throw new Error('جایزه فعلا قابل دریافت نیست');
   }
 
-  if (!user.dailyReward) user.dailyReward = {};
-  user.dailyReward.day = state.nextDay;
-  user.dailyReward.lastClaimAt = new Date();
-  user.banknotes = (user.banknotes || 0) + state.nextDay;
-  await user.save();
+  const previousClaimAt = user.dailyReward?.lastClaimAt
+    ? new Date(user.dailyReward.lastClaimAt)
+    : null;
+  const now = new Date();
+  const updatedUser = await User.findOneAndUpdate(
+    {
+      _id: userId,
+      'dailyReward.lastClaimAt': previousClaimAt
+    },
+    {
+      $set: {
+        'dailyReward.day': state.nextDay,
+        'dailyReward.lastClaimAt': now
+      },
+      $inc: { banknotes: state.nextDay }
+    },
+    { new: true }
+  );
 
-  // آپدیت لحظه‌ای کلاینت
+  if (!updatedUser) {
+    throw new Error('جایزه امروز قبلاً در درخواست دیگری دریافت شده است');
+  }
+
   let io = null;
   try { io = require('../app').io; } catch (_) {}
   if (io) {
-    io.to(`user:${user._id.toString()}`).emit('user:update', {
-      coins: user.coins,
-      banknotes: user.banknotes
+    io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+      coins: updatedUser.coins,
+      banknotes: updatedUser.banknotes
     });
   }
 
-  const newState = computeState(user);
+  const newState = computeState(updatedUser);
   return { ...newState, claimedBanknotes: state.nextDay };
 }
 
