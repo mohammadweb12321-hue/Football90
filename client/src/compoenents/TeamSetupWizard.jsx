@@ -259,6 +259,8 @@ const TeamSetupWizard = ({ onSubmit }) => {
         }
       },
       players: formData.basePlayers.map(p => ({
+        shopPlayerId: p._id || null,
+        basePlayerId: p.id || null,
         name: p.name,
         position: p.position,
         overall: p.overall,
