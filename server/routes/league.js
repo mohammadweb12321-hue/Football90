@@ -317,7 +317,9 @@ router.post('/simulate', authMiddleware(['admin']), async (req, res) => {
         matchType: 'league',
         week: 0,
         score: { home: homeScore, away: awayScore },
-        isFinished: true
+        isFinished: true,
+        resultProcessedAt: new Date(),
+        resultProcessingPending: false
       });
 
       const homeInc = {
@@ -345,6 +347,6 @@ router.post('/simulate', authMiddleware(['admin']), async (req, res) => {
     console.error('Error simulating matches:', error);
     return res.status(500).json({ success: false, message: 'خطا در شبیه‌سازی' });
   }
-});;
+});
 
 module.exports = router;
