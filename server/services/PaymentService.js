@@ -53,7 +53,7 @@ class PaymentService {
       );
 
       const authority = response.data?.data?.authority;
-      if (!authority) {
+      if (response.data?.data?.code !== 100 || !authority) {
         const gatewayMessage = response.data?.errors?.message || response.data?.data?.message;
         throw new Error(gatewayMessage || 'درگاه پرداخت شناسه پرداخت برنگرداند');
       }
