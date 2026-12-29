@@ -4,6 +4,16 @@ const authMiddleware = require('../Middleware/auth');
 const OfferService = require('../services/OfferService');
 
 // ---------- کال‌بک و وب‌هوک زرین‌پال (حتما قبل از /:id ثبت می‌شود) ----------
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
 function successHTML(message) {
   return `<!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -21,7 +31,7 @@ function successHTML(message) {
   <div class="card">
     <div class="icon">✅</div>
     <h2>پرداخت با موفقیت انجام شد</h2>
-    <p>${message}</p>
+    <p>${escapeHTML(message)}</p>
     <a href="/">بازگشت به سایت</a>
   </div>
 </body>
@@ -45,7 +55,7 @@ function errorHTML(message) {
   <div class="card">
     <div class="icon">❌</div>
     <h2>پرداخت انجام نشد</h2>
-    <p>${message}</p>
+    <p>${escapeHTML(message)}</p>
     <a href="/">بازگشت به سایت</a>
   </div>
 </body>
