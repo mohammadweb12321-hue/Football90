@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const axios = require('axios');
 const Transaction = require('../models/Transaction');
 const User = require('../models/user');
@@ -119,62 +118,102 @@ class PaymentService {
       throw new Error(response.data?.errors?.message || 'پرداخت توسط درگاه تأیید نشد');
     }
 
-    const session = await mongoose.startSession();
-    let result;
-    try {
-      await session.withTransaction(async () => {
-        const claimed = await Transaction.findOneAndUpdate(
-          { _id: transaction._id, status: 'pending', creditedAt: null },
-          {
-            $set: {
-              status: 'verified',
-              refId: String(gatewayData.ref_id || ''),
-              zarinpalData: response.data,
-              creditedAt: new Date()
-            }
-          },
-          { new: true, session }
-        );
-
-        if (!claimed) {
-          const latest = await Transaction.findById(transaction._id).session(session);
-          if (latest?.creditedAt || latest?.status === 'verified') {
-            result = {
-              success: true,
-              refId: latest.refId,
-              amount: latest.amount,
-              package: latest.package,
-              alreadyProcessed: true
-            };
-            return;
-          }
-          throw new Error('وضعیت تراکنش تغییر کرده است؛ دوباره وضعیت را بررسی کنید');
+    const transactionId = transaction._id;
+    const claim = await Transaction.findOneAndUpdate(
+      {
+        _id: transactionId,
+        status: { $in: ['pending', 'verifying'] },
+        creditedAt: null
+      },
+      {
+        $set: {
+          status: 'verifying',
+          refId: String(gatewayData.ref_id || ''),
+          zarinpalData: response.data
         }
+      },
+      { new: true }
+    );
 
-        const increments = {};
-        if (claimed.package?.coins) increments.coins = claimed.package.coins;
-        if (claimed.package?.banknotes) increments.banknotes = claimed.package.banknotes;
-
-        const update = await User.updateOne(
-          { _id: claimed.user },
-          { $inc: increments },
-          { session }
-        );
-        if (update.matchedCount !== 1) throw new Error('حساب کاربر برای واریز پیدا نشد');
-
-        result = {
+    if (!claim) {
+      const latest = await Transaction.findById(transactionId);
+      if (latest?.creditedAt || latest?.status === 'verified') {
+        return {
           success: true,
-          refId: claimed.refId,
-          amount: claimed.amount,
-          package: claimed.package,
-          alreadyProcessed: false
+          refId: latest.refId,
+          amount: latest.amount,
+          package: latest.package,
+          alreadyProcessed: true
         };
-      });
-    } finally {
-      await session.endSession();
+      }
+      throw new Error('وضعیت تراکنش قابل تأیید نیست؛ با پشتیبانی تماس بگیرید');
     }
 
-    return result;
+    const coins = Number(claim.package?.coins) || 0;
+    const banknotes = Number(claim.package?.banknotes) || 0;
+    const creditedUser = await User.updateOne(
+      { _id: claim.user },
+      [
+        {
+          $set: {
+            coins: {
+              $add: [
+                { $ifNull: ['$coins', 0] },
+                {
+                  $cond: [
+                    { $in: [transactionId, { $ifNull: ['$creditedPaymentTransactions', []] }] },
+                    0,
+                    coins
+                  ]
+                }
+              ]
+            },
+            banknotes: {
+              $add: [
+                { $ifNull: ['$banknotes', 0] },
+                {
+                  $cond: [
+                    { $in: [transactionId, { $ifNull: ['$creditedPaymentTransactions', []] }] },
+                    0,
+                    banknotes
+                  ]
+                }
+              ]
+            },
+            creditedPaymentTransactions: {
+              $setUnion: [
+                { $ifNull: ['$creditedPaymentTransactions', []] },
+                [transactionId]
+              ]
+            }
+          }
+        }
+      ]
+    );
+
+    if (creditedUser.matchedCount !== 1) {
+      throw new Error('حساب کاربر برای واریز پیدا نشد');
+    }
+
+    await Transaction.updateOne(
+      { _id: transactionId, creditedAt: null },
+      {
+        $set: {
+          status: 'verified',
+          creditedAt: new Date(),
+          refId: String(gatewayData.ref_id || ''),
+          zarinpalData: response.data
+        }
+      }
+    );
+
+    return {
+      success: true,
+      refId: String(gatewayData.ref_id || ''),
+      amount: claim.amount,
+      package: claim.package,
+      alreadyProcessed: false
+    };
   }
 
   static async getUserTransactions(userId, limit = 10) {
