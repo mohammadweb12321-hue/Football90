@@ -224,7 +224,17 @@ app.post('/api/team/register', authMiddleware(), async (req, res) => {
     };
     
     user.players = generateBasePlayers();
-    
+    user.coach = {
+      name: 'مربی پایه',
+      quality: 1,
+      contract: {
+        expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+        originalCost: 0
+      }
+    };
+    user.squad.formation = '4-4-2';
+    user.squad.applied = false;
+
     await user.save();
     
     io.to(`user:${user._id.toString()}`).emit('user:update', {
