@@ -1,11 +1,13 @@
 const User = require('../models/user');
 const { FACILITY_DATA } = require('../config/constants');
 
-let io;
-try {
-  io = require('../app').io;
-} catch (_) {
-  io = null;
+function getIO() {
+  if (global.io) return global.io;
+  try {
+    return require('../app').io || null;
+  } catch (_) {
+    return null;
+  }
 }
 
 const FACILITY_TYPES = Object.keys(FACILITY_DATA);
@@ -69,8 +71,9 @@ class CoinService {
       throw new Error('این برداشت هم‌زمان در درخواست دیگری انجام شده؛ موجودی را تازه‌سازی کنید');
     }
 
-    if (io) {
-      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+    const socket = getIO();
+    if (socket) {
+      socket.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
         coins: updatedUser.coins,
         banknotes: updatedUser.banknotes || 0,
         teamPower: updatedUser.teamPower || 0,
@@ -162,8 +165,9 @@ class CoinService {
           );
         }
 
-        if (io && Object.keys(facilityUpdates).length) {
-          io.to(`user:${user._id.toString()}`).emit('facility:update', { facilities: facilityUpdates });
+        const socket = getIO();
+        if (socket && Object.keys(facilityUpdates).length) {
+          socket.to(`user:${user._id.toString()}`).emit('facility:update', { facilities: facilityUpdates });
         }
       }));
     }
@@ -192,9 +196,10 @@ class CoinService {
       }
     );
 
-    if (result.modifiedCount === 1 && io) {
+    if (result.modifiedCount === 1) {
       const updatedUser = await User.findById(userId).select('coins banknotes teamPower');
-      io.to(`user:${userId.toString()}`).emit('user:update', {
+      const socket = getIO();
+      if (socket) socket.to(`user:${userId.toString()}`).emit('user:update', {
         coins: updatedUser?.coins || 0,
         banknotes: updatedUser?.banknotes || 0,
         teamPower: updatedUser?.teamPower || 0
