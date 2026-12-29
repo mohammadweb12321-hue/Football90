@@ -45,6 +45,11 @@ jobs:
             routes/team.js \
             routes/league.js \
             routes/cup.js \
+            routes/offer.js \
+            routes/purchase.js \
+            routes/Player.js \
+            routes/coach.js \
+            routes/upload.js \
             routes/formation.js \
             routes/squad.js \
             controllers/PaymentController.js \
@@ -52,8 +57,12 @@ jobs:
             services/CoinService.js \
             services/MatchService.js \
             services/CupMatchService.js \
+            services/OfferService.js \
+            services/DailyRewardService.js \
             config/zarinpal.js \
             models/Transaction.js \
+            models/Offer.js \
+            models/purchase.js \
             models/user.js \
             models/Match.js; do
             node --check "$file"
