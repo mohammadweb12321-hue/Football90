@@ -15,8 +15,8 @@ const TeamSetupWizardPage = () => {
 
       // تبدیل بازیکنان انتخابی به فرمتی که سرور انتظار دارد
       const selectedPlayers = data.players.map((p) => ({
-        shopPlayerId: p._id || null,
-        basePlayerId: p.id || null,
+        shopPlayerId: p.shopPlayerId || p._id || null,
+        basePlayerId: p.basePlayerId || p.id || null,
         name: p.name,
         age: p.age,
         overall: p.overall,
