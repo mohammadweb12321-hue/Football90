@@ -116,6 +116,7 @@ class MatchService {
       const finalMatch = await Match.findById(matchId);
       if (finalMatch && !finalMatch.isFinished) {
         finalMatch.isFinished = true;
+        finalMatch.resultProcessingPending = true;
         await finalMatch.save();
         MatchService.emitMatchUpdate(finalMatch);
         await MatchService.processMatchResult(finalMatch, homeTeam, awayTeam);
@@ -308,7 +309,7 @@ class MatchService {
 
     await Match.updateOne(
       { _id: currentMatch._id, resultProcessedAt: null },
-      { $set: { resultProcessedAt: new Date() } }
+      { $set: { resultProcessedAt: new Date(), resultProcessingPending: false } }
     );
     MatchService.emitMatchUpdate(currentMatch, true);
   }
@@ -383,7 +384,7 @@ class MatchService {
   static async resumePendingMatches() {
     const unfinishedResults = await Match.find({
       isFinished: true,
-      resultProcessedAt: null
+      resultProcessingPending: true
     });
 
     for (const match of unfinishedResults) {
