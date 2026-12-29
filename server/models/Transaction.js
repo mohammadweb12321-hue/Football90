@@ -4,41 +4,37 @@ const transactionSchema = new mongoose.Schema({
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    required: true
+    required: true,
+    index: true
   },
   amount: {
     type: Number,
-    required: true
+    required: true,
+    min: 1
   },
   package: {
-    type: Object,
+    type: mongoose.Schema.Types.Mixed,
     required: true
   },
   authority: {
     type: String,
-    unique: true
+    unique: true,
+    sparse: true
   },
   status: {
     type: String,
     enum: ['pending', 'success', 'failed', 'verified'],
-    default: 'pending'
+    default: 'pending',
+    index: true
   },
-  refId: {
-    type: String
-  },
-  zarinpalData: {
-    type: Object
-  },
-  webhookData: {
-    type: Object
-  }
+  refId: { type: String },
+  zarinpalData: { type: mongoose.Schema.Types.Mixed },
+  webhookData: { type: mongoose.Schema.Types.Mixed },
+  creditedAt: { type: Date, default: null }
 }, {
   timestamps: true
 });
 
-// ایندکس برای جستجوی سریع
 transactionSchema.index({ user: 1, createdAt: -1 });
-transactionSchema.index({ authority: 1 });
-transactionSchema.index({ status: 1 });
 
-export const Transaction = mongoose.model('Transaction', transactionSchema);
+module.exports = mongoose.models.Transaction || mongoose.model('Transaction', transactionSchema);
