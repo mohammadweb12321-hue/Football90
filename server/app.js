@@ -175,7 +175,7 @@ app.use('/api/formation', require('./routes/formation'));
 // تیکت و پشتیبانی
 app.use('/api/ticket', require('./routes/ticket'));
 // جام حذفی
-app.use('/api/cup', require('./routes/cup'));
+// جام حذفی در بالا فقط یک‌بار mount شده است.
 
 
 // ثبت‌نام تیم جدید (قبلی بدون تغییر)
