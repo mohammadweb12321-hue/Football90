@@ -322,36 +322,88 @@ app.post('/api/team/create', authMiddleware(), uploadTeam.single('teamLogo'), as
         return res.status(400).json({ success: false, message: 'برای ساخت تیم دقیقاً ۱۱ بازیکن انتخاب کنید' });
       }
 
+      const ShopPlayer = require('./models/Player');
+      const baseRoster = {
+        1: { name: 'علیرضا حقیقی', position: 'GK', overall: 78, age: 28 },
+        2: { name: 'امیرعلی مرادمند', position: 'GK', overall: 75, age: 25 },
+        3: { name: 'میلاد محمدی', position: 'DF', overall: 76, age: 29 },
+        4: { name: 'سعید عزت‌اللهی', position: 'DF', overall: 77, age: 27 },
+        5: { name: 'مجید حسینی', position: 'DF', overall: 75, age: 26 },
+        6: { name: 'شجاع خلیل‌زاده', position: 'DF', overall: 74, age: 24 },
+        7: { name: 'علیرضا جهانبخش', position: 'MF', overall: 79, age: 28 },
+        8: { name: 'احمد نوراللهی', position: 'MF', overall: 76, age: 27 },
+        9: { name: 'سامان قدوس', position: 'MF', overall: 77, age: 26 },
+        10: { name: 'مهدی طارمی', position: 'FW', overall: 81, age: 29 },
+        11: { name: 'سردار آزمون', position: 'FW', overall: 80, age: 28 },
+        12: { name: 'کریم انصاریمهر', position: 'FW', overall: 79, age: 25 }
+      };
+      const selectedKeys = new Set();
       const skillKeys = ['speed', 'shot', 'pass', 'stamina', 'defense', 'dribble', 'physical'];
       const normalizedPlayers = [];
+
       for (let index = 0; index < players.length; index += 1) {
-        const player = players[index] || {};
-        const name = typeof player.name === 'string' ? player.name.trim() : '';
-        const age = Number(player.age);
-        const overall = Number(player.overall);
-        const position = String(player.position || '').toUpperCase();
-        if (!name || name.length > 60 || !Number.isInteger(age) || age < 15 || age > 45 ||
-            !Number.isFinite(overall) || overall < 1 || overall > 99 ||
-            !['GK', 'DF', 'MF', 'FW'].includes(position)) {
-          return res.status(400).json({ success: false, message: `اطلاعات بازیکن شماره ${index + 1} معتبر نیست` });
+        const selected = players[index] || {};
+        let source;
+        let uniqueKey;
+
+        if (selected.shopPlayerId && mongoose.isValidObjectId(selected.shopPlayerId)) {
+          uniqueKey = `shop:${String(selected.shopPlayerId)}`;
+          const shopPlayer = await ShopPlayer.findById(selected.shopPlayerId).lean();
+          if (!shopPlayer) {
+            return res.status(400).json({ success: false, message: 'یکی از بازیکنان انتخاب‌شده دیگر در دسترس نیست' });
+          }
+
+          const rawPosition = String(shopPlayer.position || '').toUpperCase();
+          let position = 'MF';
+          if (rawPosition === 'GK' || rawPosition.includes('GOAL')) position = 'GK';
+          else if (['DF', 'CB', 'LB', 'RB', 'DEF'].includes(rawPosition) || rawPosition.startsWith('D')) position = 'DF';
+          else if (['FW', 'ST', 'CF', 'FWD', 'ATT'].includes(rawPosition) || rawPosition.startsWith('F')) position = 'FW';
+
+          const rawSkills = shopPlayer.skills || {};
+          const skills = {
+            speed: Number(rawSkills.speed) || 60,
+            shot: Number(rawSkills.shot) || 60,
+            pass: Number(rawSkills.pass) || 60,
+            stamina: Number(rawSkills.stamina || rawSkills.power) || 60,
+            defense: Number(rawSkills.defense) || 60,
+            dribble: Number(rawSkills.dribble) || 60,
+            physical: Number(rawSkills.physical || rawSkills.power) || 60
+          };
+          const values = skillKeys.map((key) => Math.min(99, Math.max(1, skills[key])));
+          source = {
+            name: shopPlayer.name,
+            age: 25,
+            position,
+            overall: Math.round(values.reduce((sum, value) => sum + value, 0) / values.length),
+            skills: Object.fromEntries(skillKeys.map((key, i) => [key, values[i]]))
+          };
+        } else {
+          const baseId = Number(selected.basePlayerId);
+          source = baseRoster[baseId];
+          if (!source) {
+            return res.status(400).json({ success: false, message: 'شناسه بازیکن پایه معتبر نیست' });
+          }
+          uniqueKey = `base:${baseId}`;
+          source = {
+            ...source,
+            skills: {
+              speed: 60, shot: 60, pass: 60, stamina: 60,
+              defense: 60, dribble: 60, physical: 60
+            }
+          };
         }
 
-        const sourceSkills = player.skills && typeof player.skills === 'object' ? player.skills : {};
-        const skills = {};
-        for (const key of skillKeys) {
-          const value = sourceSkills[key] === undefined ? 60 : Number(sourceSkills[key]);
-          if (!Number.isFinite(value) || value < 1 || value > 99) {
-            return res.status(400).json({ success: false, message: `مهارت ${key} برای بازیکن ${name} معتبر نیست` });
-          }
-          skills[key] = Math.round(value);
+        if (selectedKeys.has(uniqueKey)) {
+          return res.status(400).json({ success: false, message: 'نمی‌توانید یک بازیکن را دوبار انتخاب کنید' });
         }
+        selectedKeys.add(uniqueKey);
 
         normalizedPlayers.push({
-          name,
-          age,
-          overall: Math.round(overall),
-          position,
-          skills,
+          name: String(source.name || '').trim(),
+          age: source.age,
+          overall: source.overall,
+          position: source.position,
+          skills: source.skills,
           contract: {
             expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
             originalCost: 0,
@@ -361,6 +413,7 @@ app.post('/api/team/create', authMiddleware(), uploadTeam.single('teamLogo'), as
           injuryEndTime: null
         });
       }
+
       user.players = normalizedPlayers;
     } else {
       user.players = generateDefaultPlayers();
