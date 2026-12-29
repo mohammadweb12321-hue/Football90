@@ -8,21 +8,17 @@ const { ZARINPAL_CONFIG } = require('../config/zarinpal');
 
 function normalizePosition(rawPos) {
   const pos = (rawPos || '').toString().toUpperCase();
-  if (['GK', 'GOALKEEPER', 'DR'].includes(pos)) return 'GK';
-  if (['CB', 'LB', 'RB', 'FB', 'LWB', 'RWB', 'SW', 'WB', 'DCB', 'LCB', 'RCB'].includes(pos)) return 'DF';
+  if (['GK', 'GOALKEEPER'].includes(pos)) return 'GK';
+  if (['CB', 'LB', 'RB', 'FB', 'LWB', 'RWB', 'SW', 'WB', 'DCB', 'LCB', 'RCB', 'DR', 'DL', 'DEF'].includes(pos)) return 'DF';
   if (['ST', 'CF', 'FW', 'FWD', 'SS', 'TS', 'LW', 'RW'].includes(pos)) return 'FW';
   return 'MF';
 }
 
 function calculateTeamPower(user) {
-  const players = (user.players || []).slice(0, 11);
+  const players = user.players || [];
   if (players.length === 0) return 0;
-  const posWeights = { GK: 1.2, DF: 1.1, MF: 1.0, FW: 0.9 };
-  const power = players.reduce((sum, p) => {
-    const weight = posWeights[p.position] || 1;
-    return sum + ((p.overall || 50) * weight);
-  }, 0);
-  return Math.round(power / players.length);
+  const total = players.reduce((sum, player) => sum + (Number(player.overall) || 0), 0);
+  return Math.round(total / players.length);
 }
 
 function baseUrl() {
