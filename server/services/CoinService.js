@@ -171,9 +171,11 @@ class CoinService {
     console.log(`✅ Produced coins for ${users.length} users`);
   }
 
-  static async addMatchIncome(userId, facilityType) {
+  static async addMatchIncome(userId, facilityType, matchId) {
     const config = this.getFacilityConfig(facilityType);
-    const user = await User.findById(userId).select(`facilities.${facilityType} coins banknotes teamPower`);
+    if (!matchId) throw new Error('شناسه مسابقه برای ثبت درآمد الزامی است');
+
+    const user = await User.findById(userId).select(`facilities.${facilityType}`);
     const facility = user?.facilities?.[facilityType];
     if (!user || !facility) return 0;
 
@@ -181,19 +183,24 @@ class CoinService {
     const income = Math.floor((Number(config.production[level - 1]) || 0) * 0.5);
     if (income <= 0) return 0;
 
-    const updatedUser = await User.findByIdAndUpdate(
-      userId,
-      { $inc: { coins: income } },
-      { new: true }
+    const idempotencyKey = `${String(matchId)}:${facilityType}`;
+    const result = await User.updateOne(
+      { _id: userId, processedMatchIncomeKeys: { $ne: idempotencyKey } },
+      {
+        $inc: { coins: income },
+        $addToSet: { processedMatchIncomeKeys: idempotencyKey }
+      }
     );
-    if (io && updatedUser) {
-      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
-        coins: updatedUser.coins,
-        banknotes: updatedUser.banknotes || 0,
-        teamPower: updatedUser.teamPower || 0
+
+    if (result.modifiedCount === 1 && io) {
+      const updatedUser = await User.findById(userId).select('coins banknotes teamPower');
+      io.to(`user:${userId.toString()}`).emit('user:update', {
+        coins: updatedUser?.coins || 0,
+        banknotes: updatedUser?.banknotes || 0,
+        teamPower: updatedUser?.teamPower || 0
       });
     }
-    return income;
+    return result.modifiedCount === 1 ? income : 0;
   }
 }
 
