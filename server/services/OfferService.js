@@ -3,6 +3,8 @@ const axios = require('axios');
 const Offer = require('../models/Offer');
 const Player = require('../models/Player');
 const User = require('../models/user');
+const Transaction = require('../models/Transaction');
+const { ZARINPAL_CONFIG } = require('../config/zarinpal');
 
 function normalizePosition(rawPos) {
   const pos = (rawPos || '').toString().toUpperCase();
@@ -162,13 +164,11 @@ class OfferService {
 
     // محدودیت ۲۰ بازیکن تیم
     const teamPlayerCount = (user.players || []).length;
-    const remainingSlots = 20 - teamPlayerCount;
+    const remainingSlots = 22 - teamPlayerCount;
     if (offer.players.length > remainingSlots) {
       throw new Error(`تیم شما فقط ${remainingSlots} جای خالی دارد ولی این آفر ${offer.players.length} بازیکن دارد. اول چند بازیکن را بفروشید`);
     }
 
-    const { Transaction } = await import('../models/Transaction.js');
-    const { ZARINPAL_CONFIG } = await import('../config/zarinpal.js');
 
     const transaction = new Transaction({
       user: userId,
@@ -185,27 +185,34 @@ class OfferService {
     });
     await transaction.save();
 
-    const origin = `http://localhost:${process.env.PORT || 5003}`;
+    if (!ZARINPAL_CONFIG.merchantId || ZARINPAL_CONFIG.merchantId.includes('xxxx')) {
+      throw new Error('شناسه پذیرنده زرین‌پال در تنظیمات سرور ثبت نشده است');
+    }
+    const callbackURL = process.env.OFFER_PAYMENT_CALLBACK_URL ||
+      (process.env.NODE_ENV === 'production' ? '' : `http://localhost:${process.env.PORT || 5003}/api/offer/verify`);
+    if (!callbackURL || (process.env.NODE_ENV === 'production' && /localhost|127\\.0\\.0\\.1/i.test(callbackURL))) {
+      throw new Error('آدرس بازگشت پرداخت آفر در سرور تنظیم نشده است');
+    }
     const paymentData = {
       merchant_id: ZARINPAL_CONFIG.merchantId,
       amount: offer.price,
-      callback_url: process.env.OFFER_PAYMENT_CALLBACK_URL || `${origin}/api/offer/verify`,
+      callback_url: callbackURL,
       description: `خرید آفر ویژه "${offer.title}" - تیم ${user.teamName || user.username}`,
       metadata: {
-        mobile,
-        email,
+        mobile: mobile || undefined,
+        email: email || user.email || undefined,
         offerId: offer._id.toString()
       }
     };
 
     try {
-      const response = await axios.post(`${ZARINPAL_CONFIG.baseURL}request.json`, paymentData);
+      const response = await axios.post(`${ZARINPAL_CONFIG.baseURL}request.json`, paymentData, { timeout: 15000 });
       if (response.data.data && response.data.data.authority) {
         transaction.authority = response.data.data.authority;
         await transaction.save();
 
         return {
-          paymentURL: `${ZARINPAL_CONFIG.baseURL.replace('/payment/', '')}/pg/StartPay/${response.data.data.authority}`,
+          paymentURL: `${ZARINPAL_CONFIG.startPayURL}${response.data.data.authority}`,
           authority: response.data.data.authority,
           transactionId: transaction._id
         };
@@ -220,10 +227,7 @@ class OfferService {
 
   // ---------- تأیید پرداخت (کال‌بک زرین‌پال) ----------
   async verifyOfferPayment(authority, status) {
-    const { Transaction } = await import('../models/Transaction.js');
-    const { ZARINPAL_CONFIG } = await import('../config/zarinpal.js');
-
-    if (!authority) throw new Error('Authority یافت نشد');
+    if (!authority || typeof authority !== 'string') throw new Error('Authority یافت نشد');
 
     const transaction = await Transaction.findOne({ authority });
     if (!transaction) throw new Error('تراکنش یافت نشد');
@@ -231,148 +235,228 @@ class OfferService {
       throw new Error('این تراکنش مربوط به آفر ویژه نیست');
     }
 
+    if (transaction.status === 'verified' || transaction.creditedAt) {
+      return {
+        success: true,
+        refId: transaction.refId,
+        amount: transaction.amount,
+        package: transaction.package,
+        alreadyProcessed: true
+      };
+    }
+
     if (status !== 'OK') {
-      transaction.status = 'failed';
-      await transaction.save();
+      await Transaction.updateOne(
+        { _id: transaction._id, status: 'pending', creditedAt: null },
+        { $set: { status: 'failed' } }
+      );
       throw new Error('پرداخت توسط کاربر لغو شد');
     }
 
-    try {
-      const verifyData = {
+    const response = await axios.post(
+      `${ZARINPAL_CONFIG.baseURL}verify.json`,
+      {
         merchant_id: ZARINPAL_CONFIG.merchantId,
         authority,
         amount: transaction.amount
-      };
+      },
+      { timeout: 15000 }
+    );
 
-      const response = await axios.post(`${ZARINPAL_CONFIG.baseURL}verify.json`, verifyData);
-
-      if (response.data.data && response.data.data.code === 100) {
-        transaction.status = 'verified';
-        transaction.refId = response.data.data.ref_id;
-        transaction.zarinpalData = response.data.data;
-        await transaction.save();
-
-        // اهدای بازیکن‌ها؛ اگر آفر پیش‌تر فروخته/منقضی شده باشد خطا می‌دهد
-        // و تراکنش verified می‌ماند تا ادمین آن را پیگیری/عودت کند.
-        await this.fulfillOffer(transaction);
-
-        return {
-          success: true,
-          refId: response.data.data.ref_id,
-          amount: transaction.amount,
-          package: transaction.package
-        };
-      }
-
-      transaction.status = 'failed';
-      await transaction.save();
-      throw new Error('پرداخت ناموفق بود');
-    } catch (error) {
-      // فقط اگر هنوز verified نشده باشد، وضعیت را failed بگذار
-      if (transaction.status !== 'verified') {
-        transaction.status = 'failed';
-        await transaction.save();
-      }
-      throw error;
+    const gatewayData = response.data?.data;
+    if (![100, 101].includes(gatewayData?.code)) {
+      await Transaction.updateOne(
+        { _id: transaction._id, status: 'pending', creditedAt: null },
+        { $set: { status: 'failed', zarinpalData: response.data || {} } }
+      );
+      throw new Error(response.data?.errors?.message || 'پرداخت ناموفق بود');
     }
+
+    await Transaction.updateOne(
+      { _id: transaction._id, status: { $in: ['pending', 'verifying'] } },
+      {
+        $set: {
+          status: 'verifying',
+          refId: String(gatewayData.ref_id || ''),
+          zarinpalData: response.data
+        }
+      }
+    );
+
+    const result = await this.fulfillOffer(transaction);
+    await Transaction.updateOne(
+      { _id: transaction._id, creditedAt: null },
+      {
+        $set: {
+          status: 'verified',
+          creditedAt: new Date(),
+          refId: String(gatewayData.ref_id || ''),
+          zarinpalData: response.data
+        }
+      }
+    );
+
+    return {
+      success: true,
+      refId: String(gatewayData.ref_id || ''),
+      amount: transaction.amount,
+      package: transaction.package,
+      fulfillment: result
+    };
   }
 
   // ---------- وب‌هوک زرین‌پال ----------
   async handleOfferWebhook(webhookData) {
-    const { authority, status, ref_id } = webhookData || {};
-    const { Transaction } = await import('../models/Transaction.js');
-
+    const { authority, status } = webhookData || {};
     if (!authority) throw new Error('Authority در وب‌هوک یافت نشد');
 
     const transaction = await Transaction.findOne({ authority });
     if (!transaction) throw new Error('تراکنش یافت نشد');
-
-    // وب‌هوک پکیج‌های دیگر (نه آفر) را نادیده بگیر
     if (!transaction.package || transaction.package.type !== 'offer') {
       return { success: true, ignored: true };
     }
 
-    transaction.webhookData = webhookData;
+    await Transaction.updateOne(
+      { _id: transaction._id },
+      { $set: { webhookData } }
+    );
 
-    if (status === 'success' && ref_id) {
-      if (!transaction.zarinpalData) {
-        transaction.status = 'success';
-        transaction.refId = ref_id;
-        await transaction.save();
-        await this.fulfillOffer(transaction);
-      }
-      return { success: true, message: 'وب‌هوک آفر با موفقیت پردازش شد' };
+    // داده وب‌هوک به‌تنهایی قابل اعتماد نیست؛ تأیید نهایی از خود زرین‌پال گرفته می‌شود.
+    if (status !== 'success' && status !== 'OK') {
+      throw new Error('پرداخت در وب‌هوک موفق اعلام نشده است');
     }
-
-    transaction.status = 'failed';
-    await transaction.save();
-    throw new Error('پرداخت در وب‌هوک ناموفق بود');
+    return this.verifyOfferPayment(authority, 'OK');
   }
 
   // ---------- اهدای بازیکن‌ها به تیم کاربر ----------
   async fulfillOffer(transaction) {
-    // گرفتن اتمیک: فقط اولین پرداخت موفق آفر را "sold" می‌کند
-    const offer = await Offer.findOneAndUpdate(
-      { _id: transaction.package.offerId, status: 'active', expiresAt: { $gt: new Date() } },
-      { status: 'sold', soldTo: transaction.user, soldAt: new Date() },
-      { new: true }
-    );
-    if (!offer) {
-      throw new Error('این آفر پیش از این فروخته شده یا منقضی شده است. مبلغ پرداختی به حساب شما عودت داده می‌شود.');
+    const offerId = transaction.package?.offerId;
+    if (!offerId || !mongoose.isValidObjectId(offerId)) {
+      throw new Error('شناسه آفر در تراکنش معتبر نیست');
     }
 
     const user = await User.findById(transaction.user);
     if (!user) throw new Error('کاربر یافت نشد');
 
+    const offer = await Offer.findById(offerId);
+    if (!offer) throw new Error('آفر یافت نشد');
+
+    const alreadyFulfilled = (user.processedOfferIds || []).some(
+      (id) => id.toString() === offerId.toString()
+    );
+    if (alreadyFulfilled) {
+      if (offer.status === 'processing' && offer.soldTo?.toString() === user._id.toString()) {
+        await Offer.updateOne({ _id: offerId, status: 'processing' }, { $set: { status: 'sold' } });
+      }
+      return { alreadyProcessed: true, playersCount: offer.players.length };
+    }
+
     const players = await Player.find({ _id: { $in: offer.players } });
-    if (players.length === 0) {
+    if (players.length !== offer.players.length || players.length === 0) {
       throw new Error('بازیکنان این آفر در فروشگاه یافت نشدند');
     }
 
-    const shareCost = Math.round(offer.price / players.length);
-
-    for (const shopPlayer of players) {
-      const skillValues = Object.values(shopPlayer.skills || {});
-      const overall = skillValues.length
-        ? Math.round(skillValues.reduce((a, b) => a + b, 0) / skillValues.length)
-        : 50;
-
-      user.players.push({
+    const newPlayers = players.map((shopPlayer) => {
+      const rawSkills = shopPlayer.skills || {};
+      const skillKeys = ['speed', 'shot', 'pass', 'stamina', 'defense', 'dribble', 'physical'];
+      const skills = {
+        speed: Number(rawSkills.speed) || 60,
+        shot: Number(rawSkills.shot) || 60,
+        pass: Number(rawSkills.pass) || 60,
+        stamina: Number(rawSkills.stamina || rawSkills.power) || 60,
+        defense: Number(rawSkills.defense) || 60,
+        dribble: Number(rawSkills.dribble) || 60,
+        physical: Number(rawSkills.physical || rawSkills.power) || 60
+      };
+      const values = skillKeys.map((key) => Math.min(99, Math.max(1, skills[key])));
+      const overall = Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
+      return {
+        _id: new mongoose.Types.ObjectId(),
         name: shopPlayer.name,
         position: normalizePosition(shopPlayer.position),
         image: resolveImagePath(shopPlayer.images),
-        skills: shopPlayer.skills || {},
+        skills: Object.fromEntries(skillKeys.map((key, index) => [key, values[index]])),
         age: 25,
         overall,
         contract: {
           expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-          originalCost: shareCost,
+          originalCost: Math.round(offer.price / players.length),
           isBasePlayer: false
         },
         isInjured: false
-      });
+      };
+    });
+
+    const now = new Date();
+    if (offer.status === 'active') {
+      const claimed = await Offer.findOneAndUpdate(
+        { _id: offerId, status: 'active', expiresAt: { $gt: now } },
+        { $set: { status: 'processing', soldTo: user._id, soldAt: now } },
+        { new: true }
+      );
+      if (!claimed) {
+        const latestOffer = await Offer.findById(offerId);
+        if (latestOffer?.status !== 'processing' || latestOffer.soldTo?.toString() !== user._id.toString()) {
+          throw new Error('این آفر پیش از این فروخته شده یا منقضی شده است');
+        }
+      }
+    } else if (offer.status !== 'processing' || offer.soldTo?.toString() !== user._id.toString()) {
+      throw new Error('این آفر پیش از این فروخته شده یا منقضی شده است');
     }
 
-    user.teamPower = calculateTeamPower(user);
-    await user.save();
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: user._id,
+        processedOfferIds: { $ne: offerId },
+        $expr: {
+          $lte: [
+            { $add: [{ $size: { $ifNull: ['$players', []] } }, newPlayers.length] },
+            22
+          ]
+        }
+      },
+      {
+        $push: { players: { $each: newPlayers } },
+        $addToSet: { processedOfferIds: offerId }
+      },
+      { new: true, runValidators: true }
+    );
 
-    // آپدیت لحظه‌ای کلاینت
+    if (!updatedUser) {
+      const latestUser = await User.findById(user._id).select('players processedOfferIds');
+      const fulfilled = (latestUser?.processedOfferIds || []).some(
+        (id) => id.toString() === offerId.toString()
+      );
+      if (!fulfilled) {
+        throw new Error('ظرفیت تیم برای دریافت بازیکنان این آفر کافی نیست');
+      }
+    }
+
+    const finalUser = updatedUser || await User.findById(user._id);
+    finalUser.teamPower = calculateTeamPower(finalUser);
+    await finalUser.save();
+
+    await Offer.updateOne(
+      { _id: offerId, status: 'processing', soldTo: user._id },
+      { $set: { status: 'sold' } }
+    );
+
     let io = null;
     try { io = require('../app').io; } catch (_) {}
     if (io) {
       io.to(`user:${user._id.toString()}`).emit('user:update', {
-        coins: user.coins,
-        banknotes: user.banknotes,
-        playersCount: user.players.length,
-        teamPower: user.teamPower,
-        players: user.players
+        coins: finalUser.coins,
+        banknotes: finalUser.banknotes,
+        playersCount: finalUser.players.length,
+        teamPower: finalUser.teamPower,
+        players: finalUser.players
       });
     }
 
     return {
       message: `بازیکنان آفر «${offer.title}» به تیم شما اضافه شدند`,
-      playersCount: players.length,
-      teamPower: user.teamPower
+      playersCount: newPlayers.length,
+      teamPower: finalUser.teamPower
     };
   }
 }
