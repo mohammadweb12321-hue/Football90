@@ -119,6 +119,7 @@ const userSchema = new mongoose.Schema({
     savedFormations: [{ type: mongoose.Schema.Types.Mixed }],
     applied: { type: Boolean, default: false },
     appliedAt: { type: Date },
+    substitutionsUsed: { type: Number, default: 0, min: 0, max: 5 },
     lastUpdated: { type: Date }
   },
   
