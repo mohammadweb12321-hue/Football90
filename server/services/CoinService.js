@@ -119,8 +119,9 @@ class CoinService {
       throw new Error('سطح امکانات هم‌زمان تغییر کرده؛ دوباره تلاش کنید');
     }
 
-    if (io) {
-      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+    const socket = getIO();
+    if (socket) {
+      socket.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
         coins: updatedUser.coins,
         banknotes: updatedUser.banknotes || 0,
         teamPower: updatedUser.teamPower || 0,
