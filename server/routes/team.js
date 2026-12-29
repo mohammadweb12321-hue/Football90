@@ -1,16 +1,17 @@
 const express = require('express');
 const router = express.Router();
 const User = require('../models/user');
+const authMiddleware = require('../Middleware/auth');
 
 // دریافت رنکینگ تیم‌ها (بر اساس teamPower)
 // دریافت رنکینگ تیم‌ها (بر اساس teamPower)
 router.get('/rankings/teams', async (req, res) => {
   try {
     const users = await User.find({
-      teamName: { $exists: true, $ne: '', $ne: null },
-      players: { $exists: true, $ne: [] }
+      teamName: { $exists: true, $nin: ['', null] },
+      'players.0': { $exists: true }
     })
-    .select('teamName teamPower league players championships')
+    .select('username teamName teamPower league players championships')
     .sort({ teamPower: -1 })
     .limit(20)
     .lean();
@@ -126,113 +127,124 @@ router.get('/rewards/monthly', async (req, res) => {
   }
 });
 
-// اهدای جوایز ماهانه (توسط cron job یا دستی فراخوانی می‌شود)
-router.post('/rewards/distribute', async (req, res) => {
+// اهدای جوایز ماهانه (فقط مدیر؛ هر حساب حداکثر یک‌بار در هر ماه)
+router.post('/rewards/distribute', authMiddleware(['admin']), async (req, res) => {
   try {
-    // دریافت تیم‌های برتر
-    const topTeams = await User.find({
-      teamName: { $exists: true, $ne: '', $ne: null },
-      players: { $exists: true, $ne: [], $gt: 0 }
-    })
-    .sort({ teamPower: -1 })
-    .limit(3)
-    .lean();
+    const monthKey = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tehran',
+      year: 'numeric',
+      month: '2-digit'
+    }).format(new Date()).slice(0, 7);
 
-    // دریافت بازیکنان برتر
-    const users = await User.find({
+    const topTeams = await User.find({
+      teamName: { $exists: true, $nin: ['', null] },
       'players.0': { $exists: true }
-    }).lean();
+    }).sort({ teamPower: -1 }).limit(3).select('_id username teamName').lean();
+
+    const users = await User.find({ 'players.0': { $exists: true } })
+      .select('_id username teamName players.name players.overall')
+      .lean();
 
     const allPlayers = [];
     for (const user of users) {
-      if (user.players && Array.isArray(user.players) && user.players.length > 0) {
-        user.players.forEach(player => {
-          allPlayers.push({
-            player,
-            teamName: user.teamName || user.username,
-            userId: user._id
-          });
+      for (const player of user.players || []) {
+        allPlayers.push({
+          player,
+          teamName: user.teamName || user.username,
+          userId: user._id
         });
       }
     }
-
-    allPlayers.sort((a, b) => b.player.overall - a.player.overall);
+    allPlayers.sort((a, b) => (Number(b.player.overall) || 0) - (Number(a.player.overall) || 0));
     const topPlayers = allPlayers.slice(0, 3);
 
-    // جوایز تیم‌ها
     const teamRewards = [
       { coins: 3000000, banknotes: 100 },
       { coins: 2000000, banknotes: 70 },
       { coins: 1000000, banknotes: 50 }
     ];
-
-    let distributedCount = 0;
-    const distributedTeams = [];
-    const distributedPlayers = [];
-
-    for (let i = 0; i < topTeams.length; i++) {
-      const team = topTeams[i];
-      const reward = teamRewards[i];
-
-      await User.findByIdAndUpdate(team._id, {
-        $inc: { coins: reward.coins, banknotes: reward.banknotes },
-        $inc: { championships: 1 }
-      });
-
-      distributedTeams.push({
-        teamName: team.teamName || team.username,
-        rank: i + 1,
-        coins: reward.coins,
-        banknotes: reward.banknotes
-      });
-      distributedCount++;
-    }
-
-    // جوایز بازیکنان
     const playerRewards = [
       { coins: 3000000, banknotes: 100 },
       { coins: 2000000, banknotes: 70 },
       { coins: 1000000, banknotes: 50 }
     ];
 
-    for (let i = 0; i < topPlayers.length; i++) {
-      const topPlayer = topPlayers[i];
-      const reward = playerRewards[i];
+    const rewardByUser = new Map();
+    const addReward = (userId, reward, field) => {
+      const key = String(userId);
+      const current = rewardByUser.get(key) || {
+        userId,
+        coins: 0,
+        banknotes: 0,
+        championships: 0,
+        teamRanks: [],
+        playerRanks: []
+      };
+      current.coins += reward.coins;
+      current.banknotes += reward.banknotes;
+      if (field === 'team') current.championships += 1;
+      rewardByUser.set(key, current);
+      return current;
+    };
 
-      await User.findByIdAndUpdate(topPlayer.userId, {
-        $inc: { coins: reward.coins, banknotes: reward.banknotes }
+    topTeams.forEach((team, index) => {
+      const reward = teamRewards[index];
+      addReward(team._id, reward, 'team').teamRanks.push({
+        teamName: team.teamName || team.username,
+        rank: index + 1,
+        ...reward
       });
-
-      distributedPlayers.push({
-        playerName: topPlayer.player.name,
-        teamName: topPlayer.teamName,
-        rank: i + 1,
-        coins: reward.coins,
-        banknotes: reward.banknotes
-      });
-      distributedCount++;
-    }
-
-    const io = require('../app').io;
-    distributedTeams.forEach(team => {
-      const user = topTeams.find(t => (t.teamName || t.username) === team.teamName);
-      if (user && io) {
-        io.to(`user:${user._id.toString()}`).emit('user:update', {
-          coins: user.coins,
-          banknotes: user.banknotes
-        });
-      }
     });
 
-    res.json({
+    topPlayers.forEach((entry, index) => {
+      const reward = playerRewards[index];
+      addReward(entry.userId, reward, 'player').playerRanks.push({
+        playerName: entry.player.name,
+        teamName: entry.teamName,
+        rank: index + 1,
+        ...reward
+      });
+    });
+
+    const distributedTeams = [];
+    const distributedPlayers = [];
+    const io = require('../app').io;
+
+    for (const reward of rewardByUser.values()) {
+      const updatedUser = await User.findOneAndUpdate(
+        { _id: reward.userId, monthlyRewardMonth: { $ne: monthKey } },
+        {
+          $inc: {
+            coins: reward.coins,
+            banknotes: reward.banknotes,
+            championships: reward.championships
+          },
+          $set: { monthlyRewardMonth: monthKey }
+        },
+        { new: true }
+      ).select('_id coins banknotes');
+
+      if (!updatedUser) continue;
+      distributedTeams.push(...reward.teamRanks);
+      distributedPlayers.push(...reward.playerRanks);
+      if (io) {
+        io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+          coins: updatedUser.coins,
+          banknotes: updatedUser.banknotes
+        });
+      }
+    }
+
+    return res.json({
       success: true,
-      message: `جوایز ماهانه به ${distributedCount} تیم و بازیکن اهدا شد`,
+      month: monthKey,
+      message: `جوایز ماهانه به ${distributedTeams.length} تیم و ${distributedPlayers.length} بازیکن اهدا شد`,
       distributedTeams,
       distributedPlayers
     });
   } catch (error) {
-    console.error('Error distributing rewards:', error);
-    res.status(500).json({ success: false, message: 'خطا در اهدای جوایز' });
+    console.error('Error distributing monthly rewards:', error);
+    return res.status(500).json({ success: false, message: 'خطا در اهدای جوایز ماهانه' });
   }
 });
 
