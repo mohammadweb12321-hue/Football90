@@ -37,6 +37,7 @@ const Match = require('./models/Match');
 const VisitorEvent = require('./models/VisitorEvent');
 const crypto = require('crypto');
 const authRoutes = require('./routes/auth');
+const authMiddleware = require('./Middleware/auth');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -178,9 +179,14 @@ app.use('/api/cup', require('./routes/cup'));
 
 
 // ثبت‌نام تیم جدید (قبلی بدون تغییر)
-app.post('/api/team/register', async (req, res) => {
+app.post('/api/team/register', authMiddleware(), async (req, res) => {
   try {
-    const { userId, teamInfo, leagueInfo, financialInfo } = req.body;
+    const { teamInfo, leagueInfo, financialInfo } = req.body || {};
+    const userId = req.user.id || req.user._id;
+    if (!teamInfo || typeof teamInfo.name !== 'string' || !teamInfo.name.trim()) {
+      return res.status(400).json({ success: false, message: 'نام تیم الزامی است' });
+    }
+    if (userId == null) return res.status(401).json({ success: false, message: 'احراز هویت نامعتبر است' });
     
     console.log('📝 ثبت تیم جدید:', teamInfo.name);
     
@@ -237,9 +243,10 @@ app.post('/api/team/register', async (req, res) => {
 
 // روت جدید: ایجاد تیم (برای فرم SimpleTeamForm) — با بازیکنان پایه و امکانات
 // Accepts either JSON or multipart/form-data with optional `teamLogo` file
-app.post('/api/team/create', uploadTeam.single('teamLogo'), async (req, res) => {
+app.post('/api/team/create', authMiddleware(), uploadTeam.single('teamLogo'), async (req, res) => {
   try {
-    const { userId, teamName, teamCity, league, players, formation, playStyle, primaryColor, secondaryColor } = req.body || {};
+    const { teamName, teamCity, league, players, formation, playStyle, primaryColor, secondaryColor } = req.body || {};
+    const userId = req.user.id || req.user._id;
 
     if (!userId) {
       return res.status(400).json({ success: false, message: 'userId الزامی است' });
@@ -367,18 +374,13 @@ app.post('/api/team/create', uploadTeam.single('teamLogo'), async (req, res) => 
 });
 
 // خریدی بازیکن - اضافه کردن به تیم
-app.post('/api/squad/buy-player', async (req, res) => {
+app.post('/api/squad/buy-player', authMiddleware(), async (req, res) => {
   try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ success: false, message: 'توکن ندارید' });
+    const userId = req.user.id || req.user._id;
+    const { playerId, paymentType } = req.body || {}; // paymentType: 'coins' or 'banknotes'
+    if (!['coins', 'banknotes'].includes(paymentType)) {
+      return res.status(400).json({ success: false, message: 'نوع پرداخت نامعتبر است' });
     }
-
-    const token = authHeader.substring(7);
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret123');
-    const userId = decoded.id || decoded.userId;
-
-    const { playerId, paymentType } = req.body; // paymentType: 'coins' or 'banknotes'
     const Player = require('./models/player');
     const shopPlayer = await Player.findById(playerId);
     
@@ -391,10 +393,15 @@ app.post('/api/squad/buy-player', async (req, res) => {
       return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
     }
 
-    // بررسی موجودی
-    const cost = paymentType === 'coins' ? shopPlayer.priceCoin : shopPlayer.priceCash;
-    const userBalance = paymentType === 'coins' ? user.coins : user.banknotes;
-    
+    // بررسی موجودی و ظرفیت تیم
+    if ((user.players || []).length >= 22) {
+      return res.status(400).json({ success: false, message: 'ظرفیت تیم تکمیل است' });
+    }
+    const cost = Number(paymentType === 'coins' ? shopPlayer.priceCoin : shopPlayer.priceCash);
+    const userBalance = Number(paymentType === 'coins' ? user.coins : user.banknotes);
+    if (!Number.isFinite(cost) || cost < 0) {
+      return res.status(400).json({ success: false, message: 'قیمت بازیکن نامعتبر است' });
+    }
     if (userBalance < cost) {
       return res.status(400).json({ success: false, message: 'موجودی کافی نیست' });
     }
@@ -451,18 +458,13 @@ app.post('/api/squad/buy-player', async (req, res) => {
 });
 
 // خریدی مربی - تغییر مربی تیم
-app.post('/api/squad/buy-coach', async (req, res) => {
+app.post('/api/squad/buy-coach', authMiddleware(), async (req, res) => {
   try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ success: false, message: 'توکن ندارید' });
+    const userId = req.user.id || req.user._id;
+    const { coachId, paymentType } = req.body || {}; // paymentType: 'coins' or 'banknotes'
+    if (!['coins', 'banknotes'].includes(paymentType)) {
+      return res.status(400).json({ success: false, message: 'نوع پرداخت نامعتبر است' });
     }
-
-    const token = authHeader.substring(7);
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret123');
-    const userId = decoded.id || decoded.userId;
-
-    const { coachId, paymentType } = req.body; // paymentType: 'coins' or 'banknotes'
     const Coach = require('./models/Coach');
     const shopCoach = await Coach.findById(coachId);
     
@@ -476,9 +478,11 @@ app.post('/api/squad/buy-coach', async (req, res) => {
     }
 
     // بررسی موجودی
-    const cost = paymentType === 'coins' ? shopCoach.priceCoin : shopCoach.priceCash;
-    const userBalance = paymentType === 'coins' ? user.coins : user.banknotes;
-    
+    const cost = Number(paymentType === 'coins' ? shopCoach.priceCoin : shopCoach.priceCash);
+    const userBalance = Number(paymentType === 'coins' ? user.coins : user.banknotes);
+    if (!Number.isFinite(cost) || cost < 0) {
+      return res.status(400).json({ success: false, message: 'قیمت مربی نامعتبر است' });
+    }
     if (userBalance < cost) {
       return res.status(400).json({ success: false, message: 'موجودی کافی نیست' });
     }
@@ -521,16 +525,9 @@ app.post('/api/squad/buy-coach', async (req, res) => {
 });
 
 // دریافت تیم جاری (بازیکنان و مربی)
-app.get('/api/squad/my-squad', async (req, res) => {
+app.get('/api/squad/my-squad', authMiddleware(), async (req, res) => {
   try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ success: false, message: 'توکن ندارید' });
-    }
-
-    const token = authHeader.substring(7);
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret123');
-    const userId = decoded.id || decoded.userId;
+    const userId = req.user.id || req.user._id;
 
     const user = await User.findById(userId);
     if (!user) {
@@ -624,7 +621,6 @@ app.use('/uploads', (req, res, next) => {
 }, express.static(uploadsRoot));
 
 // جدول لیگ (امتیازات تیم‌های همان لیگ)
-const authMiddleware = require('./Middleware/auth');
 app.get('/api/league/standings', authMiddleware(), async (req, res) => {
   try {
     const leagueName = req.query.league || 'لیگ محلات دسته ۳';
