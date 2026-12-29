@@ -130,6 +130,8 @@ const userSchema = new mongoose.Schema({
   monthlyRewardMonth: { type: String, default: null },
   championships: { type: Number, default: 0, min: 0 },
   creditedPaymentTransactions: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Transaction' }],
+  processedLeagueMatchIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Match' }],
+  processedMatchIncomeKeys: [{ type: String }],
   
   settings: {
     teamNameChanged: { type: Boolean, default: false }
