@@ -335,7 +335,7 @@ app.post('/api/team/create', authMiddleware(), uploadTeam.single('teamLogo'), as
         9: { name: 'سامان قدوس', position: 'MF', overall: 77, age: 26 },
         10: { name: 'مهدی طارمی', position: 'FW', overall: 81, age: 29 },
         11: { name: 'سردار آزمون', position: 'FW', overall: 80, age: 28 },
-        12: { name: 'کریم انصاریمهر', position: 'FW', overall: 79, age: 25 }
+        12: { name: 'کریم انصاری‌فرد', position: 'FW', overall: 79, age: 25 }
       };
       const selectedKeys = new Set();
       const skillKeys = ['speed', 'shot', 'pass', 'stamina', 'defense', 'dribble', 'physical'];
