@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feature/real-homepage-stats-footer]
+    branches: [feature/real-homepage-stats-footer, fix/core-functionality]
 
 jobs:
   frontend-build:
@@ -35,7 +35,27 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - run: npm ci
         working-directory: server
-      - run: node --check app.js
-        working-directory: server
-      - run: node --check models/VisitorEvent.js
+      - name: Check backend JavaScript syntax
+        run: |
+          for file in \
+            app.js \
+            Middleware/auth.js \
+            routes/auth.js \
+            routes/payment.js \
+            routes/team.js \
+            routes/league.js \
+            routes/cup.js \
+            routes/formation.js \
+            routes/squad.js \
+            controllers/PaymentController.js \
+            services/PaymentService.js \
+            services/CoinService.js \
+            services/MatchService.js \
+            services/CupMatchService.js \
+            config/zarinpal.js \
+            models/Transaction.js \
+            models/user.js \
+            models/Match.js; do
+            node --check "$file"
+          done
         working-directory: server
