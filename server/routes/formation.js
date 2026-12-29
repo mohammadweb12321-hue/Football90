@@ -312,7 +312,8 @@ router.post('/substitute', authMiddleware(), async (req, res) => {
 
     user.squad.fieldPlayers = fieldPlayers;
     user.squad.substitutionsUsed = used + 1;
-    user.squad.applied = false;
+    user.squad.applied = true;
+    user.teamPower = calculateTeamPower(user).teamPower;
     await user.save();
 
     return res.json({ success: true, message: 'تعویض انجام شد', substitutionsUsed: used + 1 });
