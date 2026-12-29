@@ -181,7 +181,7 @@ app.use('/api/ticket', require('./routes/ticket'));
 // ثبت‌نام تیم جدید (قبلی بدون تغییر)
 app.post('/api/team/register', authMiddleware(), async (req, res) => {
   try {
-    const { teamInfo, leagueInfo, financialInfo } = req.body || {};
+    const { teamInfo, leagueInfo } = req.body || {};
     const userId = req.user.id || req.user._id;
     if (!teamInfo || typeof teamInfo.name !== 'string' || !teamInfo.name.trim()) {
       return res.status(400).json({ success: false, message: 'نام تیم الزامی است' });
@@ -213,8 +213,8 @@ app.post('/api/team/register', authMiddleware(), async (req, res) => {
       matchesPlayed: 0
     };
     
-    const startingBudget = Number(financialInfo?.startingBudget);
-    user.coins = Number.isFinite(startingBudget) && startingBudget >= 0 ? startingBudget : (user.coins ?? 10000);
+    // بودجه شروع از سرور تعیین می‌شود و از body کاربر پذیرفته نمی‌شود.
+    user.coins = user.coins ?? 10000;
     
     user.facilities = {
       sponsor: { level: 1, lastCollection: new Date(), currentCoins: 0 },
@@ -397,6 +397,9 @@ app.post('/api/team/create', authMiddleware(), uploadTeam.single('teamLogo'), as
           return res.status(400).json({ success: false, message: 'نمی‌توانید یک بازیکن را دوبار انتخاب کنید' });
         }
         selectedKeys.add(uniqueKey);
+        if (typeof source.name !== 'string' || !source.name.trim() || source.name.trim().length > 60) {
+          return res.status(400).json({ success: false, message: `نام بازیکن شماره ${index + 1} معتبر نیست` });
+        }
 
         normalizedPlayers.push({
           name: String(source.name || '').trim(),
