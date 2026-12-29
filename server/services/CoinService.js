@@ -1,184 +1,192 @@
 const User = require('../models/user');
 const { FACILITY_DATA } = require('../config/constants');
 
-// برای دسترسی به io، از export ماژول اصلی سرور استفاده می‌کنیم
 let io;
-try { io = require('../app').io; } catch (_) { io = null; }
+try {
+  io = require('../app').io;
+} catch (_) {
+  io = null;
+}
+
+const FACILITY_TYPES = Object.keys(FACILITY_DATA);
 
 class CoinService {
-  
-  // محاسبه سکه‌های قابل برداشت
-  static calculateCollectableCoins(user, facilityType) {
-    const facility = user.facilities[facilityType];
-    if (!facility) return 0;
-    
-    const productionRate = FACILITY_DATA[facilityType].production[facility.level - 1];
-    
-    const now = new Date();
-    const lastCollection = facility.lastCollection || now;
-    const hoursPassed = (now.getTime() - lastCollection.getTime()) / (1000 * 60 * 60);
-    
-    const maxCoins = productionRate * 10;
-    const producedCoins = Math.min(productionRate * hoursPassed, maxCoins);
-    
-    return Math.min(producedCoins + (facility.currentCoins || 0), maxCoins);
+  static getFacilityConfig(facilityType) {
+    if (!FACILITY_TYPES.includes(facilityType)) {
+      throw new Error('نوع امکانات نامعتبر است');
+    }
+    return FACILITY_DATA[facilityType];
   }
 
-  // برداشت سکه – اصلاح شده
+  static calculateCollectableCoins(user, facilityType) {
+    const config = this.getFacilityConfig(facilityType);
+    const facility = user?.facilities?.[facilityType];
+    if (!facility) return 0;
+
+    const level = Math.min(Math.max(Number(facility.level) || 1, 1), config.maxLevel);
+    const productionRate = Number(config.production[level - 1]) || 0;
+    const now = new Date();
+    const lastCollection = facility.lastCollection ? new Date(facility.lastCollection) : now;
+    const hoursPassed = Math.max(0, (now.getTime() - lastCollection.getTime()) / 3600000);
+    const maxCoins = productionRate * 10;
+    const producedCoins = Math.min(productionRate * hoursPassed, maxCoins);
+    const storedCoins = Math.max(0, Number(facility.currentCoins) || 0);
+
+    return Math.min(producedCoins + storedCoins, maxCoins);
+  }
+
   static async collectCoins(userId, facilityType) {
+    this.getFacilityConfig(facilityType);
+    const path = `facilities.${facilityType}`;
     const user = await User.findById(userId);
     if (!user) throw new Error('کاربر یافت نشد');
 
-    // محاسبه سکه‌های قابل برداشت
+    const facility = user.facilities?.[facilityType];
+    if (!facility) throw new Error('اطلاعات امکانات کاربر یافت نشد');
+
     const collectableCoins = Math.floor(this.calculateCollectableCoins(user, facilityType));
-    
-    if (collectableCoins <= 0) {
-      throw new Error('سکه‌ای برای جمع‌آوری وجود ندارد');
+    if (collectableCoins <= 0) throw new Error('سکه‌ای برای جمع‌آوری وجود ندارد');
+
+    const previousCollection = facility.lastCollection ? new Date(facility.lastCollection) : null;
+    const now = new Date();
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        [`${path}.lastCollection`]: previousCollection,
+        coins: { $gte: 0 }
+      },
+      {
+        $inc: { coins: collectableCoins },
+        $set: {
+          [`${path}.currentCoins`]: 0,
+          [`${path}.lastCollection`]: now
+        }
+      },
+      { new: true }
+    );
+
+    if (!updatedUser) {
+      throw new Error('این برداشت هم‌زمان در درخواست دیگری انجام شده؛ موجودی را تازه‌سازی کنید');
     }
 
-    // اضافه کردن به موجودی کاربر
-    user.coins = (user.coins || 0) + collectableCoins;
-    
-    // به‌روز‌رسانی facility
-    if (!user.facilities[facilityType]) {
-      user.facilities[facilityType] = {
-        level: 1,
-        lastCollection: new Date(),
-        currentCoins: 0
-      };
-    }
-    
-    // ریست lastCollection و صفر کردن currentCoins
-    user.facilities[facilityType].currentCoins = 0;
-    user.facilities[facilityType].lastCollection = new Date();
-    
-    await user.save();
-
-    // ارسال بروزرسانی به کلاینت خاص این کاربر
     if (io) {
-      io.to(`user:${user._id.toString()}`).emit('user:update', {
-        coins: user.coins,
-        banknotes: user.banknotes || 0,
-        teamPower: user.teamPower || 0,
-        facilities: user.facilities
+      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+        coins: updatedUser.coins,
+        banknotes: updatedUser.banknotes || 0,
+        teamPower: updatedUser.teamPower || 0,
+        facilities: updatedUser.facilities
       });
-      console.log(`Emit به کاربر ${user._id}: coins جدید = ${user.coins}`);
     }
-    
     return collectableCoins;
   }
 
-  // ارتقاء facility – اصلاح شده
   static async upgradeFacility(userId, facilityType) {
+    const config = this.getFacilityConfig(facilityType);
+    const path = `facilities.${facilityType}`;
     const user = await User.findById(userId);
     if (!user) throw new Error('کاربر یافت نشد');
 
-    if (!user.facilities[facilityType]) {
-      user.facilities[facilityType] = {
-        level: 1,
-        lastCollection: new Date(),
-        currentCoins: 0
-      };
+    const facility = user.facilities?.[facilityType];
+    if (!facility) throw new Error('اطلاعات امکانات کاربر یافت نشد');
+
+    const currentLevel = Number(facility.level) || 1;
+    if (currentLevel >= config.maxLevel) throw new Error('این امکان به حداکثر سطح رسیده است');
+
+    const upgradeCost = Number(config.upgradeCost[currentLevel]) || 0;
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        [`${path}.level`]: currentLevel,
+        coins: { $gte: upgradeCost }
+      },
+      {
+        $inc: { coins: -upgradeCost },
+        $set: {
+          [`${path}.level`]: currentLevel + 1,
+          [`${path}.lastCollection`]: new Date(),
+          [`${path}.currentCoins`]: 0
+        }
+      },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedUser) {
+      const latest = await User.findById(userId).select('coins');
+      if (latest && latest.coins < upgradeCost) throw new Error('سکه کافی نیست');
+      throw new Error('سطح امکانات هم‌زمان تغییر کرده؛ دوباره تلاش کنید');
     }
 
-    const facility = user.facilities[facilityType];
-    const currentLevel = facility.level;
-    
-    if (currentLevel >= 20) {
-      throw new Error('حداکثر سطح رسیده است');
-    }
-
-    const upgradeCost = FACILITY_DATA[facilityType].upgradeCost[currentLevel];
-    
-    if ((user.coins || 0) < upgradeCost) {
-      throw new Error('سکه کافی نیست');
-    }
-
-    user.coins -= upgradeCost;
-    facility.level = currentLevel + 1;
-    facility.lastCollection = new Date();
-    facility.currentCoins = 0; // ریست سکه‌های تولید شده بعد از ارتقا
-    
-    await user.save();
-
-    // emit بعد از ارتقا
     if (io) {
-      io.to(`user:${user._id.toString()}`).emit('user:update', {
-        coins: user.coins,
-        teamPower: user.teamPower || 0,
-        facilities: user.facilities
+      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+        coins: updatedUser.coins,
+        banknotes: updatedUser.banknotes || 0,
+        teamPower: updatedUser.teamPower || 0,
+        facilities: updatedUser.facilities
       });
     }
-
-    return user;
+    return updatedUser;
   }
 
-  // تولید سکه برای همه کاربران – با emit برای به‌روز‌رسانی currentCoins
   static async produceCoinsForAllUsers() {
     console.log('🔄 Producing coins for all users...');
-    
-    const users = await User.find({});
+    const users = await User.find({}).select('facilities');
     const batchSize = 100;
-    
+
     for (let i = 0; i < users.length; i += batchSize) {
       const batch = users.slice(i, i + batchSize);
-      
-      const updatePromises = batch.map(async user => {
+      await Promise.all(batch.map(async (user) => {
         const updates = {};
         const facilityUpdates = {};
-        
-        ['sponsor', 'stadium', 'tvRights', 'youthCamp'].forEach(facilityType => {
-          if (user.facilities && user.facilities[facilityType]) {
-            const collectable = this.calculateCollectableCoins(user, facilityType);
-            const maxCoins = FACILITY_DATA[facilityType].production[user.facilities[facilityType].level - 1] * 10;
-            const newCurrentCoins = Math.min(collectable, maxCoins);
-            
-            updates[`facilities.${facilityType}.currentCoins`] = newCurrentCoins;
-            facilityUpdates[facilityType] = {
-              currentCoins: newCurrentCoins,
-              level: user.facilities[facilityType].level
-            };
-          }
-        });
-        
-        await User.updateOne(
-          { _id: user._id },
-          { $set: updates }
-        );
 
-        // emit به کاربر خاص برای به‌روز‌رسانی currentCoins
-        if (io) {
-          io.to(`user:${user._id.toString()}`).emit('facility:update', {
-            facilities: facilityUpdates
-          });
+        for (const facilityType of FACILITY_TYPES) {
+          const facility = user.facilities?.[facilityType];
+          if (!facility) continue;
+
+          const config = this.getFacilityConfig(facilityType);
+          const level = Math.min(Math.max(Number(facility.level) || 1, 1), config.maxLevel);
+          const collectable = this.calculateCollectableCoins(user, facilityType);
+          const maxCoins = (Number(config.production[level - 1]) || 0) * 10;
+          const newCurrentCoins = Math.min(Math.floor(collectable), maxCoins);
+          updates[`facilities.${facilityType}.currentCoins`] = newCurrentCoins;
+          facilityUpdates[facilityType] = { currentCoins: newCurrentCoins, level };
         }
-      });
-      
-      await Promise.all(updatePromises);
+
+        if (Object.keys(updates).length) {
+          await User.updateOne({ _id: user._id }, { $set: updates });
+        }
+
+        if (io && Object.keys(facilityUpdates).length) {
+          io.to(`user:${user._id.toString()}`).emit('facility:update', { facilities: facilityUpdates });
+        }
+      }));
     }
-    
+
     console.log(`✅ Produced coins for ${users.length} users`);
   }
 
-  // درآمد از مسابقه برای یک امکانات
   static async addMatchIncome(userId, facilityType) {
-    const user = await User.findById(userId);
-    if (!user || !user.facilities || !user.facilities[facilityType]) return;
+    const config = this.getFacilityConfig(facilityType);
+    const user = await User.findById(userId).select(`facilities.${facilityType} coins banknotes teamPower`);
+    const facility = user?.facilities?.[facilityType];
+    if (!user || !facility) return 0;
 
-    const facility = user.facilities[facilityType];
-    const rate = FACILITY_DATA[facilityType].production[Math.min(facility.level - 1, 19)] || 0;
-    const income = Math.floor(rate * 0.5);
-    if (income > 0) {
-      user.coins = (user.coins || 0) + income;
-      await user.save();
-      if (io) {
-        io.to(`user:${user._id.toString()}`).emit('user:update', {
-          coins: user.coins,
-          banknotes: user.banknotes || 0,
-          teamPower: user.teamPower || 0
-        });
-      }
+    const level = Math.min(Math.max(Number(facility.level) || 1, 1), config.maxLevel);
+    const income = Math.floor((Number(config.production[level - 1]) || 0) * 0.5);
+    if (income <= 0) return 0;
+
+    const updatedUser = await User.findByIdAndUpdate(
+      userId,
+      { $inc: { coins: income } },
+      { new: true }
+    );
+    if (io && updatedUser) {
+      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+        coins: updatedUser.coins,
+        banknotes: updatedUser.banknotes || 0,
+        teamPower: updatedUser.teamPower || 0
+      });
     }
+    return income;
   }
 }
 
