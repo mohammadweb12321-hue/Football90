@@ -142,7 +142,7 @@ class OfferService {
     if (!mongoose.Types.ObjectId.isValid(id)) throw new Error('آی‌دی آفر نامعتبر است');
     const offer = await Offer.findById(id);
     if (!offer) throw new Error('آفر یافت نشد');
-    if (offer.status === 'sold') {
+    if (['sold', 'processing'].includes(offer.status)) {
       throw new Error('آفر فروخته‌شده برای ثبت تاریخچه قابل حذف نیست');
     }
     await offer.deleteOne();
@@ -153,6 +153,7 @@ class OfferService {
     const user = await User.findById(userId);
     if (!user) throw new Error('کاربر یافت نشد');
 
+    if (!mongoose.Types.ObjectId.isValid(offerId)) throw new Error('شناسه آفر نامعتبر است');
     const offer = await Offer.findById(offerId);
     if (!offer) throw new Error('آفر یافت نشد');
     if (offer.status !== 'active') throw new Error('این آفر دیگر در دسترس نیست');
@@ -170,6 +171,15 @@ class OfferService {
     }
 
 
+    if (!ZARINPAL_CONFIG.merchantId || ZARINPAL_CONFIG.merchantId.includes('xxxx')) {
+      throw new Error('شناسه پذیرنده زرین‌پال در تنظیمات سرور ثبت نشده است');
+    }
+    const callbackURL = process.env.OFFER_PAYMENT_CALLBACK_URL ||
+      (process.env.NODE_ENV === 'production' ? '' : `http://localhost:${process.env.PORT || 5003}/api/offer/verify`);
+    if (!callbackURL || (process.env.NODE_ENV === 'production' && /localhost|127\\.0\\.0\\.1/i.test(callbackURL))) {
+      throw new Error('آدرس بازگشت پرداخت آفر در سرور تنظیم نشده است');
+    }
+
     const transaction = new Transaction({
       user: userId,
       amount: offer.price,
@@ -185,14 +195,6 @@ class OfferService {
     });
     await transaction.save();
 
-    if (!ZARINPAL_CONFIG.merchantId || ZARINPAL_CONFIG.merchantId.includes('xxxx')) {
-      throw new Error('شناسه پذیرنده زرین‌پال در تنظیمات سرور ثبت نشده است');
-    }
-    const callbackURL = process.env.OFFER_PAYMENT_CALLBACK_URL ||
-      (process.env.NODE_ENV === 'production' ? '' : `http://localhost:${process.env.PORT || 5003}/api/offer/verify`);
-    if (!callbackURL || (process.env.NODE_ENV === 'production' && /localhost|127\\.0\\.0\\.1/i.test(callbackURL))) {
-      throw new Error('آدرس بازگشت پرداخت آفر در سرور تنظیم نشده است');
-    }
     const paymentData = {
       merchant_id: ZARINPAL_CONFIG.merchantId,
       amount: offer.price,
