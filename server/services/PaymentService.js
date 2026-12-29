@@ -41,7 +41,7 @@ class PaymentService {
         `${ZARINPAL_CONFIG.baseURL}request.json`,
         {
           merchant_id: ZARINPAL_CONFIG.merchantId,
-          amount: packageItem.price,
+          amount: packageItem.price * 10,
           callback_url: ZARINPAL_CONFIG.callbackURL,
           description: `خرید ${packageItem.description} - ${user.teamName || user.email}`,
           metadata: {
@@ -107,7 +107,7 @@ class PaymentService {
       {
         merchant_id: ZARINPAL_CONFIG.merchantId,
         authority,
-        amount: transaction.amount
+        amount: transaction.amount * 10
       },
       { timeout: 15000 }
     );
