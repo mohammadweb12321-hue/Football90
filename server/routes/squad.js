@@ -27,7 +27,10 @@ function calculateOverall(player) {
 router.post('/buy-player', authMiddleware(), async (req, res) => {
   try {
     const userId = req.user.id || req.user._id;
-    const { playerId, paymentType } = req.body;
+    const { playerId, paymentType } = req.body || {};
+    if (!['coins', 'banknotes'].includes(paymentType)) {
+      return res.status(400).json({ success: false, message: 'نوع پرداخت نامعتبر است' });
+    }
 
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
@@ -35,92 +38,128 @@ router.post('/buy-player', authMiddleware(), async (req, res) => {
     const shopPlayer = await Player.findById(playerId);
     if (!shopPlayer) return res.status(404).json({ success: false, message: 'بازیکن یافت نشد' });
 
-    const teamPlayerCount = (user.players || []).length;
-    if (teamPlayerCount >= 22) {
-      return res.status(400).json({ success: false, message: 'تیم شما پُر است (حداکثر ۲۲ بازیکن)' });
+    const cost = Number(paymentType === 'coins' ? shopPlayer.priceCoin : shopPlayer.priceCash);
+    if (!Number.isFinite(cost) || cost <= 0) {
+      return res.status(400).json({ success: false, message: 'این بازیکن با این نوع اعتبار قابل خرید نیست' });
     }
 
-    let cost;
-    if (paymentType === 'coins') {
-      cost = shopPlayer.priceCoin;
-      if (!cost) return res.status(400).json({ success: false, message: 'این بازیکن با سکه فروخته نمی‌شود' });
-      if ((user.coins || 0) < cost) return res.status(400).json({ success: false, message: 'سکه کافی ندارید' });
-      user.coins -= cost;
-    } else if (paymentType === 'banknotes') {
-      cost = shopPlayer.priceCash;
-      if (!cost) return res.status(400).json({ success: false, message: 'این بازیکن با اسکناس فروخته نمی‌شود' });
-      if ((user.banknotes || 0) < cost) return res.status(400).json({ success: false, message: 'اسکناس کافی ندارید' });
-      user.banknotes -= cost;
-    } else {
-      return res.status(400).json({ success: false, message: 'نوع پرداخت نامعتبر' });
+    if ((user.players || []).some((player) => player.shopPlayerId?.toString() === shopPlayer._id.toString())) {
+      return res.status(409).json({ success: false, message: 'این بازیکن قبلاً در تیم شما حضور دارد' });
     }
 
-    const skillValues = Object.values(shopPlayer.skills || {});
-    const sumSkills = skillValues.length ? skillValues.reduce((a, b) => a + b, 0) : 0;
-    const overallCalculated = Math.round(sumSkills / Math.max(1, skillValues.length));
+    const rawSkills = shopPlayer.skills || {};
+    const skillKeys = ['speed', 'shot', 'pass', 'stamina', 'defense', 'dribble', 'physical'];
+    const skills = {
+      speed: Number(rawSkills.speed) || 50,
+      shot: Number(rawSkills.shot) || 50,
+      pass: Number(rawSkills.pass) || 50,
+      stamina: Number(rawSkills.stamina || rawSkills.power) || 50,
+      defense: Number(rawSkills.defense) || 50,
+      dribble: Number(rawSkills.dribble) || 50,
+      physical: Number(rawSkills.physical || rawSkills.power) || 50
+    };
+    for (const key of skillKeys) {
+      skills[key] = Math.min(99, Math.max(1, skills[key]));
+    }
+    const overallCalculated = Math.round(
+      skillKeys.reduce((sum, key) => sum + skills[key], 0) / skillKeys.length
+    );
 
-    const rawPos = (shopPlayer.position || '').toString().toUpperCase();
+    const rawPos = String(shopPlayer.position || '').toUpperCase();
     let normalizedPos = 'MF';
-    if (rawPos === 'GK' || rawPos === 'GOALKEEPER') normalizedPos = 'GK';
-    else if (['CB', 'LB', 'RB', 'FB', 'LWB', 'RWB', 'SW', 'WB'].includes(rawPos) || rawPos.startsWith('D')) normalizedPos = 'DF';
+    if (rawPos === 'GK' || rawPos.includes('GOAL')) normalizedPos = 'GK';
+    else if (['CB', 'LB', 'RB', 'FB', 'LWB', 'RWB', 'SW', 'WB', 'DR', 'DL'].includes(rawPos) || rawPos.startsWith('D')) normalizedPos = 'DF';
     else if (['ST', 'CF', 'FW', 'FWD', 'SS', 'TS'].includes(rawPos) || rawPos.startsWith('F')) normalizedPos = 'FW';
-    else if (['CM', 'CDM', 'CAM', 'AM', 'DM', 'RM', 'LM', 'MM'].includes(rawPos) || rawPos.startsWith('M')) normalizedPos = 'MF';
 
-    const playerImage = shopPlayer.images && shopPlayer.images.length > 0 
+    const playerImage = shopPlayer.images?.length
       ? (shopPlayer.images[0].startsWith('http') || shopPlayer.images[0].startsWith('/uploads/')
           ? shopPlayer.images[0]
           : `/uploads/players/${shopPlayer.images[0]}`)
       : null;
 
     const newPlayer = {
+      shopPlayerId: shopPlayer._id,
       name: shopPlayer.name,
       position: normalizedPos,
       image: playerImage,
-      skills: shopPlayer.skills || {},
+      skills,
       age: 25,
-      overall: overallCalculated || 50,
+      overall: overallCalculated,
       contract: {
         expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-        originalCost: cost
+        originalCost: cost,
+        isBasePlayer: false
       }
     };
 
-    user.players.push(newPlayer);
-    user.teamPower = calculateTeamPower(user);
-    await user.save();
+    const balanceField = paymentType === 'coins' ? 'coins' : 'banknotes';
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        [balanceField]: { $gte: cost },
+        'players.shopPlayerId': { $ne: shopPlayer._id },
+        $expr: { $lt: [{ $size: { $ifNull: ['$players', []] } }, 22] }
+      },
+      {
+        $inc: { [balanceField]: -cost },
+        $push: { players: newPlayer }
+      },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedUser) {
+      const latest = await User.findById(userId);
+      if (!latest) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
+      if ((latest.players || []).some((player) => player.shopPlayerId?.toString() === shopPlayer._id.toString())) {
+        return res.status(409).json({ success: false, message: 'این بازیکن قبلاً در تیم شما حضور دارد' });
+      }
+      if ((latest.players || []).length >= 22) {
+        return res.status(400).json({ success: false, message: 'تیم شما پُر است (حداکثر ۲۲ بازیکن)' });
+      }
+      if ((Number(latest[balanceField]) || 0) < cost) {
+        return res.status(400).json({ success: false, message: paymentType === 'coins' ? 'سکه کافی ندارید' : 'اسکناس کافی ندارید' });
+      }
+      return res.status(409).json({ success: false, message: 'درخواست خرید هم‌زمان تغییر کرده؛ دوباره تلاش کنید' });
+    }
+
+    updatedUser.teamPower = calculateTeamPower(updatedUser);
+    await updatedUser.save();
 
     const io = require('../app').io;
     if (io) {
-      io.to(`user:${user._id.toString()}`).emit('user:update', {
-        coins: user.coins,
-        banknotes: user.banknotes,
-        playersCount: user.players.length,
-        teamPower: user.teamPower,
-        players: user.players
+      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+        coins: updatedUser.coins,
+        banknotes: updatedUser.banknotes,
+        playersCount: updatedUser.players.length,
+        teamPower: updatedUser.teamPower,
+        players: updatedUser.players
       });
     }
 
-    res.json({
+    return res.json({
       success: true,
       message: `بازیکن ${shopPlayer.name} خریداری شد`,
-      player: newPlayer,
-      coins: user.coins,
-      banknotes: user.banknotes,
-      playersCount: user.players.length,
-      teamPower: user.teamPower,
-      players: user.players
+      player: updatedUser.players[updatedUser.players.length - 1],
+      coins: updatedUser.coins,
+      banknotes: updatedUser.banknotes,
+      playersCount: updatedUser.players.length,
+      teamPower: updatedUser.teamPower,
+      players: updatedUser.players
     });
   } catch (error) {
     console.error('Error buying player:', error);
-    res.status(500).json({ success: false, message: 'خطا در خرید بازیکن' });
+    return res.status(500).json({ success: false, message: 'خطا در خرید بازیکن' });
   }
-});
+});;
 
 // خرید مربی
 router.post('/buy-coach', authMiddleware(), async (req, res) => {
   try {
     const userId = req.user.id || req.user._id;
-    const { coachId, paymentType } = req.body;
+    const { coachId, paymentType } = req.body || {};
+    if (!['coins', 'banknotes'].includes(paymentType)) {
+      return res.status(400).json({ success: false, message: 'نوع پرداخت نامعتبر است' });
+    }
 
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
@@ -128,57 +167,77 @@ router.post('/buy-coach', authMiddleware(), async (req, res) => {
     const shopCoach = await Coach.findById(coachId);
     if (!shopCoach) return res.status(404).json({ success: false, message: 'مربی یافت نشد' });
 
-    let cost;
-    if (paymentType === 'coins') {
-      cost = shopCoach.priceCoin;
-      if (!cost) return res.status(400).json({ success: false, message: 'این مربی با سکه فروخته نمی‌شود' });
-      if ((user.coins || 0) < cost) return res.status(400).json({ success: false, message: 'سکه کافی ندارید' });
-      user.coins -= cost;
-    } else if (paymentType === 'banknotes') {
-      cost = shopCoach.priceCash;
-      if (!cost) return res.status(400).json({ success: false, message: 'این مربی با اسکناس فروخته نمی‌شود' });
-      if ((user.banknotes || 0) < cost) return res.status(400).json({ success: false, message: 'اسکناس کافی ندارید' });
-      user.banknotes -= cost;
-    } else {
-      return res.status(400).json({ success: false, message: 'نوع پرداخت نامعتبر' });
+    const cost = Number(paymentType === 'coins' ? shopCoach.priceCoin : shopCoach.priceCash);
+    if (!Number.isFinite(cost) || cost <= 0) {
+      return res.status(400).json({ success: false, message: 'این مربی با این نوع اعتبار قابل خرید نیست' });
+    }
+    if (user.coach?.shopCoachId?.toString() === shopCoach._id.toString()) {
+      return res.status(409).json({ success: false, message: 'این مربی در حال حاضر مربی تیم شماست' });
     }
 
     const newCoach = {
+      shopCoachId: shopCoach._id,
       name: shopCoach.name || 'مربی',
-      quality: shopCoach.quality || 3,
+      quality: Math.min(5, Math.max(1, Number(shopCoach.quality) || 3)),
       contract: {
         expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
         originalCost: cost
       }
     };
 
-    user.coach = newCoach;
-    user.teamPower = calculateTeamPower(user);
-    await user.save();
+    const balanceField = paymentType === 'coins' ? 'coins' : 'banknotes';
+    const previousCoachId = user.coach?.shopCoachId || null;
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        [balanceField]: { $gte: cost },
+        'coach.shopCoachId': previousCoachId
+      },
+      {
+        $inc: { [balanceField]: -cost },
+        $set: { coach: newCoach }
+      },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedUser) {
+      const latest = await User.findById(userId);
+      if (!latest) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
+      if ((Number(latest[balanceField]) || 0) < cost) {
+        return res.status(400).json({ success: false, message: paymentType === 'coins' ? 'سکه کافی ندارید' : 'اسکناس کافی ندارید' });
+      }
+      if (latest.coach?.shopCoachId?.toString() === shopCoach._id.toString()) {
+        return res.status(409).json({ success: false, message: 'این مربی در حال حاضر مربی تیم شماست' });
+      }
+      return res.status(409).json({ success: false, message: 'خرید مربی هم‌زمان تغییر کرده؛ دوباره تلاش کنید' });
+    }
+
+    updatedUser.teamPower = calculateTeamPower(updatedUser);
+    await updatedUser.save();
 
     const io = require('../app').io;
     if (io) {
-      io.to(`user:${user._id.toString()}`).emit('user:update', {
-        coins: user.coins,
-        banknotes: user.banknotes,
-        coach: newCoach,
-        teamPower: user.teamPower
+      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+        coins: updatedUser.coins,
+        banknotes: updatedUser.banknotes,
+        coach: updatedUser.coach,
+        teamPower: updatedUser.teamPower
       });
     }
 
-    res.json({
+    return res.json({
       success: true,
       message: `مربی ${shopCoach.name} خریداری شد`,
-      coach: newCoach,
-      coins: user.coins,
-      banknotes: user.banknotes,
-      teamPower: user.teamPower
+      coach: updatedUser.coach,
+      coins: updatedUser.coins,
+      banknotes: updatedUser.banknotes,
+      teamPower: updatedUser.teamPower
     });
   } catch (error) {
     console.error('Error buying coach:', error);
-    res.status(500).json({ success: false, message: 'خطا در خرید مربی' });
+    return res.status(500).json({ success: false, message: 'خطا در خرید مربی' });
   }
-});
+});;
 
 // بهبود تسهیلات
 router.post('/upgrade-facility', authMiddleware(), async (req, res) => {
