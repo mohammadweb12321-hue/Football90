@@ -59,6 +59,7 @@ jobs:
             services/CupMatchService.js \
             services/OfferService.js \
             services/ContractService.js \
+            services/YouthCampService.js \
             services/DailyRewardService.js \
             config/zarinpal.js \
             models/Transaction.js \
