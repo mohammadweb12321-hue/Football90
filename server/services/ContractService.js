@@ -6,28 +6,31 @@ class ContractService {
   static async renewPlayerContract(userId, playerId) {
     const user = await User.findById(userId);
     if (!user) throw new Error('کاربر یافت نشد');
-
     const player = user.players.id(playerId);
     if (!player) throw new Error('بازیکن یافت نشد');
 
-    // محاسبه هزینه تمدید (یک سوم قیمت اصلی)
-    const renewalCost = Math.floor(player.contract.originalCost / 3);
-    
-    if (user.coins < renewalCost) {
-      throw new Error('سکه کافی برای تمدید قرارداد نیست');
+    const renewalCost = Math.max(0, Math.floor(Number(player.contract?.originalCost || 0) / 3));
+    const newExpiry = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        coins: { $gte: renewalCost },
+        'players._id': playerId
+      },
+      {
+        $inc: { coins: -renewalCost },
+        $set: { 'players.$.contract.expiresAt': newExpiry }
+      },
+      { new: true }
+    );
+
+    if (!updatedUser) {
+      const latest = await User.findById(userId);
+      if (!latest || !latest.players.id(playerId)) throw new Error('بازیکن یافت نشد');
+      throw new Error('سکه کافی برای تمدید قرارداد نیست یا قرارداد هم‌زمان تغییر کرده است');
     }
 
-    // کسر هزینه و تمدید قرارداد
-    user.coins -= renewalCost;
-    player.contract.expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 روز دیگر
-
-    await user.save();
-    
-    return { 
-      success: true, 
-      renewalCost,
-      newExpiry: player.contract.expiresAt 
-    };
+    return { success: true, renewalCost, newExpiry };
   }
 
   // تمدید قرارداد سرمربی
@@ -35,22 +38,20 @@ class ContractService {
     const user = await User.findById(userId);
     if (!user || !user.coach) throw new Error('سرمربی یافت نشد');
 
-    const renewalCost = Math.floor(user.coach.contract.originalCost / 3);
-    
-    if (user.coins < renewalCost) {
-      throw new Error('سکه کافی برای تمدید قرارداد سرمربی نیست');
-    }
+    const renewalCost = Math.max(0, Math.floor(Number(user.coach.contract?.originalCost || 0) / 3));
+    const previousExpiry = user.coach.contract?.expiresAt || null;
+    const newExpiry = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+    const updatedUser = await User.findOneAndUpdate(
+      { _id: userId, coins: { $gte: renewalCost }, 'coach.contract.expiresAt': previousExpiry },
+      {
+        $inc: { coins: -renewalCost },
+        $set: { 'coach.contract.expiresAt': newExpiry }
+      },
+      { new: true }
+    );
 
-    user.coins -= renewalCost;
-    user.coach.contract.expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-
-    await user.save();
-    
-    return { 
-      success: true, 
-      renewalCost,
-      newExpiry: user.coach.contract.expiresAt 
-    };
+    if (!updatedUser) throw new Error('سکه کافی نیست یا قرارداد مربی هم‌زمان تغییر کرده است');
+    return { success: true, renewalCost, newExpiry };
   }
 
   // بررسی قراردادهای منقضی شده
@@ -67,10 +68,16 @@ class ContractService {
         new Date(player.contract.expiresAt) < now && !player.contract.isBasePlayer
       );
 
+      const expiredIds = new Set(expiredPlayers.map((player) => player._id.toString()));
       for (const player of expiredPlayers) {
         user.players.pull(player._id);
         console.log(`📝 Player ${player.name} removed from ${user.teamName} due to expired contract`);
       }
+
+      user.squad.fieldPlayers = (user.squad?.fieldPlayers || []).filter(
+        (item) => !expiredIds.has(item.playerId?.toString())
+      );
+      if (user.squad.fieldPlayers.length < 11) user.squad.applied = false;
 
       if (expiredPlayers.length > 0) {
         await user.save();
