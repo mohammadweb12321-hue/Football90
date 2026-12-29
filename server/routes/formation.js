@@ -198,7 +198,50 @@ async function applyCurrentFormation(req, res) {
 }
 
 router.post('/apply/current', authMiddleware(), applyCurrentFormation);
-router.post('/apply/:formationId', authMiddleware(), applyCurrentFormation);
+
+router.post('/apply/:formationId', authMiddleware(), async (req, res) => {
+  try {
+    const user = await User.findById(getUserId(req));
+    if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
+
+    const saved = (user.squad?.savedFormations || []).find((item) => {
+      const savedId = item?._id || item?.id || item?.formationId;
+      return savedId && toId(savedId) === toId(req.params.formationId);
+    });
+    if (!saved) return res.status(404).json({ success: false, message: 'ترکیب ذخیره‌شده یافت نشد' });
+
+    let savedPlayers = saved.players;
+    if ((!savedPlayers || Array.isArray(savedPlayers)) && Array.isArray(saved.fieldPlayers)) {
+      savedPlayers = Object.fromEntries(
+        saved.fieldPlayers.map((item) => [item.positionId, {
+          _id: item.playerId || item.playerData?._id
+        }])
+      );
+    }
+
+    const validated = getValidFieldPlayers(user, savedPlayers);
+    if (validated.error) return res.status(400).json({ success: false, message: validated.error });
+
+    user.squad.formation = saved.formation || user.squad.formation || '4-4-2';
+    user.squad.fieldPlayers = validated.fieldPlayers;
+    user.squad.gameStyle = saved.gameStyle || {};
+    user.squad.specialRoles = saved.specialRoles || {};
+    user.squad.gameStates = saved.gameStates || {};
+    const validation = validateStartingEleven(user);
+    if (!validation.valid) return res.status(400).json({ success: false, message: validation.message });
+
+    const power = calculateTeamPower(user);
+    user.teamPower = power.teamPower;
+    user.squad.applied = true;
+    user.squad.appliedAt = new Date();
+    await user.save();
+
+    return res.json({ success: true, message: 'ترکیب ذخیره‌شده اعمال شد', ...power });
+  } catch (error) {
+    console.error('Error applying saved formation:', error);
+    return res.status(500).json({ success: false, message: 'خطا در اعمال ترکیب ذخیره‌شده' });
+  }
+});
 
 // دریافت قدرت تیم فعلی
 router.get('/team-power', authMiddleware(), async (req, res) => {
