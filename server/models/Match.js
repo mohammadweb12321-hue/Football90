@@ -46,6 +46,7 @@ const matchSchema = new mongoose.Schema({
   events: [matchEventSchema],
   isFinished: { type: Boolean, default: false },
   resultProcessedAt: { type: Date, default: null },
+  resultProcessingPending: { type: Boolean, default: false },
   simulationStarted: { type: Boolean, default: false },
   matchTime: { type: Number, default: 0 },
   startTime: { type: Date, default: Date.now },
