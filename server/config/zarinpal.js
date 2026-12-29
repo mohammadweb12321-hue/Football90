@@ -4,7 +4,7 @@ const ZARINPAL_CONFIG = {
   merchantId: process.env.ZARINPAL_MERCHANT_ID || '',
   sandbox: !isProduction,
   baseURL: isProduction
-    ? 'https://api.zarinpal.com/pg/v4/payment/'
+    ? 'https://payment.zarinpal.com/pg/v4/payment/'
     : 'https://sandbox.zarinpal.com/pg/v4/payment/',
   startPayURL: isProduction
     ? 'https://www.zarinpal.com/pg/StartPay/'
