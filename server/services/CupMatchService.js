@@ -80,7 +80,7 @@ class CupMatchService {
     const index = match.cupMatchIndex;
     const matches = CupMatchService.getRoundMatches(cup.bracket, roundKey);
     const bracketMatch = matches[index];
-    if (!bracketMatch) return;
+    if (!bracketMatch || bracketMatch.status === 'finished') return;
 
     bracketMatch.team1Score = match.score.home;
     bracketMatch.team2Score = match.score.away;
