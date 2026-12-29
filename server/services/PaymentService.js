@@ -1,203 +1,195 @@
-const { Transaction } = require('../models/Transaction');
-const { User } = require('../models/user');
-const { ZARINPAL_CONFIG, PAYMENT_PACKAGES } = require('../config/zarinpal');
+const mongoose = require('mongoose');
 const axios = require('axios');
+const Transaction = require('../models/Transaction');
+const User = require('../models/user');
+const { ZARINPAL_CONFIG, PAYMENT_PACKAGES } = require('../config/zarinpal');
 
-
-export class PaymentService {
-  
-  // ایجاد درخواست پرداخت
-  static async createPaymentRequest(userId, packageId, mobile = null, email = null) {
-    const user = await User.findById(userId);
-    if (!user) {
-      throw new Error('کاربر یافت نشد');
-    }
-
-    // پیدا کردن پکیج
-    const packageItem = this.findPackageById(packageId);
-    if (!packageItem) {
-      throw new Error('پکیج مورد نظر یافت نشد');
-    }
-
-    // ایجاد تراکنش در دیتابیس
-    const transaction = new Transaction({
-      user: userId,
-      amount: packageItem.price,
-      package: packageItem,
-      status: 'pending'
-    });
-
-    await transaction.save();
-
-    // درخواست به زرین‌پال
-    const paymentData = {
-      merchant_id: ZARINPAL_CONFIG.merchantId,
-      amount: packageItem.price,
-      callback_url: ZARINPAL_CONFIG.callbackURL,
-      description: `خرید ${packageItem.description} - ${user.teamName}`,
-      metadata: {
-        mobile: mobile,
-        email: email
-      }
-    };
-
-    try {
-      const response = await axios.post(
-        `${ZARINPAL_CONFIG.baseURL}request.json`,
-        paymentData
-      );
-
-      if (response.data.data && response.data.data.authority) {
-        // ذخیره authority در تراکنش
-        transaction.authority = response.data.data.authority;
-        await transaction.save();
-
-        return {
-          success: true,
-          paymentURL: `${ZARINPAL_CONFIG.baseURL.replace('/payment/', '')}/pg/StartPay/${response.data.data.authority}`,
-          authority: response.data.data.authority,
-          transactionId: transaction._id
-        };
-      } else {
-        throw new Error('خطا در ارتباط با درگاه پرداخت');
-      }
-    } catch (error) {
-      transaction.status = 'failed';
-      await transaction.save();
-      throw new Error('خطا در ایجاد درخواست پرداخت');
-    }
-  }
-
-  // تأیید پرداخت
-  static async verifyPayment(authority, status) {
-    const transaction = await Transaction.findOne({ authority });
-    if (!transaction) {
-      throw new Error('تراکنش یافت نشد');
-    }
-
-    if (status !== 'OK') {
-      transaction.status = 'failed';
-      await transaction.save();
-      throw new Error('پرداخت توسط کاربر لغو شد');
-    }
-
-    // درخواست تأیید به زرین‌پال
-    const verifyData = {
-      merchant_id: ZARINPAL_CONFIG.merchantId,
-      authority: authority,
-      amount: transaction.amount
-    };
-
-    try {
-      const response = await axios.post(
-        `${ZARINPAL_CONFIG.baseURL}verify.json`,
-        verifyData
-      );
-
-      if (response.data.data && response.data.data.code === 100) {
-        // پرداخت موفق
-        transaction.status = 'verified';
-        transaction.refId = response.data.data.ref_id;
-        transaction.zarinpalData = response.data.data;
-        await transaction.save();
-
-        // واریز سکه/اسکناس به کاربر
-        await this.depositToUser(transaction.user, transaction.package);
-
-        return {
-          success: true,
-          refId: response.data.data.ref_id,
-          amount: transaction.amount,
-          package: transaction.package
-        };
-      } else {
-        transaction.status = 'failed';
-        await transaction.save();
-        throw new Error('پرداخت ناموفق بود');
-      }
-    } catch (error) {
-      transaction.status = 'failed';
-      await transaction.save();
-      throw new Error('خطا در تأیید پرداخت');
-    }
-  }
-
-  // وب‌هوک زرین‌پال
-  static async handleWebhook(webhookData) {
-    const { authority, status, ref_id, amount } = webhookData;
-
-    const transaction = await Transaction.findOne({ authority });
-    if (!transaction) {
-      throw new Error('تراکنش یافت نشد');
-    }
-
-    // ذخیره داده‌های وب‌هوک
-    transaction.webhookData = webhookData;
-
-    if (status === 'success' && ref_id) {
-      // پرداخت موفق از طریق وب‌هوک
-      transaction.status = 'success';
-      transaction.refId = ref_id;
-      await transaction.save();
-
-      // واریز به کاربر (اگر قبلاً انجام نشده)
-      if (!transaction.zarinpalData) {
-        await this.depositToUser(transaction.user, transaction.package);
-      }
-
-      return { success: true, message: 'وب‌هوک با موفقیت پردازش شد' };
-    } else {
-      transaction.status = 'failed';
-      await transaction.save();
-      throw new Error('پرداخت در وب‌هوک ناموفق بود');
-    }
-  }
-
-  // واریز به کاربر
-  static async depositToUser(userId, packageItem) {
-    const user = await User.findById(userId);
-    if (!user) {
-      throw new Error('کاربر یافت نشد');
-    }
-
-    // واریز سکه
-    if (packageItem.coins) {
-      user.coins += packageItem.coins;
-    }
-
-    // واریز اسکناس
-    if (packageItem.banknotes) {
-      user.banknotes += packageItem.banknotes;
-    }
-
-    await user.save();
-
-    // لاگ واریز
-    console.log(`💰 واریز موفق: ${packageItem.coins || 0} سکه و ${packageItem.banknotes || 0} اسکناس به کاربر ${user.username}`);
-  }
-
-  // پیدا کردن پکیج بر اساس ID
+class PaymentService {
   static findPackageById(packageId) {
+    const id = Number.parseInt(packageId, 10);
+    if (!Number.isInteger(id)) return null;
     const allPackages = [
       ...PAYMENT_PACKAGES.coins,
       ...PAYMENT_PACKAGES.banknotes,
       ...PAYMENT_PACKAGES.special
     ];
-    
-    return allPackages.find(pkg => pkg.id === parseInt(packageId));
+    return allPackages.find((item) => item.id === id) || null;
   }
 
-  // دریافت تاریخچه تراکنش‌های کاربر
+  static async createPaymentRequest(userId, packageId, mobile = null, email = null) {
+    const user = await User.findById(userId).select('_id teamName email');
+    if (!user) throw new Error('کاربر یافت نشد');
+
+    const packageItem = this.findPackageById(packageId);
+    if (!packageItem) throw new Error('پکیج مورد نظر یافت نشد');
+
+    if (!ZARINPAL_CONFIG.merchantId || ZARINPAL_CONFIG.merchantId.includes('xxxx')) {
+      throw new Error('شناسه پذیرنده زرین‌پال در تنظیمات سرور ثبت نشده است');
+    }
+    if (process.env.NODE_ENV === 'production' && /localhost|127\.0\.0\.1/i.test(ZARINPAL_CONFIG.callbackURL)) {
+      throw new Error('آدرس بازگشت پرداخت در محیط production تنظیم نشده است');
+    }
+
+    const transaction = await Transaction.create({
+      user: user._id,
+      amount: packageItem.price,
+      package: packageItem,
+      status: 'pending'
+    });
+
+    try {
+      const response = await axios.post(
+        `${ZARINPAL_CONFIG.baseURL}request.json`,
+        {
+          merchant_id: ZARINPAL_CONFIG.merchantId,
+          amount: packageItem.price,
+          callback_url: ZARINPAL_CONFIG.callbackURL,
+          description: `خرید ${packageItem.description} - ${user.teamName || user.email}`,
+          metadata: {
+            mobile: mobile || undefined,
+            email: email || user.email || undefined
+          }
+        },
+        { timeout: 15000 }
+      );
+
+      const authority = response.data?.data?.authority;
+      if (!authority) {
+        const gatewayMessage = response.data?.errors?.message || response.data?.data?.message;
+        throw new Error(gatewayMessage || 'درگاه پرداخت شناسه پرداخت برنگرداند');
+      }
+
+      transaction.authority = authority;
+      await transaction.save();
+
+      return {
+        paymentURL: `${ZARINPAL_CONFIG.startPayURL}${authority}`,
+        authority,
+        transactionId: transaction._id
+      };
+    } catch (error) {
+      transaction.status = 'failed';
+      await transaction.save();
+      throw new Error(error.response?.data?.errors?.message || error.message || 'خطا در ایجاد درخواست پرداخت');
+    }
+  }
+
+  static async verifyPayment(authority, status) {
+    if (!authority || typeof authority !== 'string') {
+      throw new Error('شناسه پرداخت نامعتبر است');
+    }
+
+    const transaction = await Transaction.findOne({ authority });
+    if (!transaction) throw new Error('تراکنش یافت نشد');
+
+    if (transaction.creditedAt || transaction.status === 'verified') {
+      return {
+        success: true,
+        refId: transaction.refId,
+        amount: transaction.amount,
+        package: transaction.package,
+        alreadyProcessed: true
+      };
+    }
+
+    if (status !== 'OK') {
+      await Transaction.updateOne(
+        { _id: transaction._id, status: 'pending', creditedAt: null },
+        { $set: { status: 'failed' } }
+      );
+      throw new Error('پرداخت توسط کاربر لغو شد');
+    }
+
+    const response = await axios.post(
+      `${ZARINPAL_CONFIG.baseURL}verify.json`,
+      {
+        merchant_id: ZARINPAL_CONFIG.merchantId,
+        authority,
+        amount: transaction.amount
+      },
+      { timeout: 15000 }
+    );
+
+    const gatewayData = response.data?.data;
+    if (![100, 101].includes(gatewayData?.code)) {
+      await Transaction.updateOne(
+        { _id: transaction._id, status: 'pending', creditedAt: null },
+        { $set: { status: 'failed', zarinpalData: response.data || {} } }
+      );
+      throw new Error(response.data?.errors?.message || 'پرداخت توسط درگاه تأیید نشد');
+    }
+
+    const session = await mongoose.startSession();
+    let result;
+    try {
+      await session.withTransaction(async () => {
+        const claimed = await Transaction.findOneAndUpdate(
+          { _id: transaction._id, status: 'pending', creditedAt: null },
+          {
+            $set: {
+              status: 'verified',
+              refId: String(gatewayData.ref_id || ''),
+              zarinpalData: response.data,
+              creditedAt: new Date()
+            }
+          },
+          { new: true, session }
+        );
+
+        if (!claimed) {
+          const latest = await Transaction.findById(transaction._id).session(session);
+          if (latest?.creditedAt || latest?.status === 'verified') {
+            result = {
+              success: true,
+              refId: latest.refId,
+              amount: latest.amount,
+              package: latest.package,
+              alreadyProcessed: true
+            };
+            return;
+          }
+          throw new Error('وضعیت تراکنش تغییر کرده است؛ دوباره وضعیت را بررسی کنید');
+        }
+
+        const increments = {};
+        if (claimed.package?.coins) increments.coins = claimed.package.coins;
+        if (claimed.package?.banknotes) increments.banknotes = claimed.package.banknotes;
+
+        const update = await User.updateOne(
+          { _id: claimed.user },
+          { $inc: increments },
+          { session }
+        );
+        if (update.matchedCount !== 1) throw new Error('حساب کاربر برای واریز پیدا نشد');
+
+        result = {
+          success: true,
+          refId: claimed.refId,
+          amount: claimed.amount,
+          package: claimed.package,
+          alreadyProcessed: false
+        };
+      });
+    } finally {
+      await session.endSession();
+    }
+
+    return result;
+  }
+
   static async getUserTransactions(userId, limit = 10) {
-    return await Transaction.find({ user: userId })
+    const safeLimit = Math.min(Math.max(Number.parseInt(limit, 10) || 10, 1), 50);
+    return Transaction.find({ user: userId })
       .sort({ createdAt: -1 })
-      .limit(limit)
-      .select('amount package status refId createdAt');
+      .limit(safeLimit)
+      .select('amount package status refId createdAt creditedAt');
   }
 
-  // بررسی وضعیت تراکنش
-  static async getTransactionStatus(transactionId) {
-    return await Transaction.findById(transactionId)
-      .populate('user', 'username teamName');
+  static async getTransactionStatus(transactionId, userId) {
+    if (!mongoose.isValidObjectId(transactionId)) return null;
+    return Transaction.findOne({ _id: transactionId, user: userId })
+      .select('amount package status refId createdAt creditedAt');
   }
 }
+
+module.exports = PaymentService;
