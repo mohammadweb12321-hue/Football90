@@ -178,7 +178,7 @@ class OfferService {
 
     const transaction = new Transaction({
       user: userId,
-      amount: offer.price,
+      amount: offer.price * 10,
       package: {
         type: 'offer',
         offerId: offer._id,
@@ -256,7 +256,7 @@ class OfferService {
       {
         merchant_id: ZARINPAL_CONFIG.merchantId,
         authority,
-        amount: transaction.amount
+        amount: transaction.amount * 10
       },
       { timeout: 15000 }
     );
