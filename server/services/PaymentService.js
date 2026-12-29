@@ -80,6 +80,9 @@ class PaymentService {
 
     const transaction = await Transaction.findOne({ authority });
     if (!transaction) throw new Error('تراکنش یافت نشد');
+    if (transaction.package?.type === 'offer') {
+      throw new Error('پرداخت آفر ویژه باید از مسیر تأیید آفر انجام شود');
+    }
 
     if (transaction.creditedAt || transaction.status === 'verified') {
       return {
