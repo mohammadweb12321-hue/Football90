@@ -30,9 +30,9 @@ class CoinService {
     const hoursPassed = Math.max(0, (now.getTime() - lastCollection.getTime()) / 3600000);
     const maxCoins = productionRate * 10;
     const producedCoins = Math.min(productionRate * hoursPassed, maxCoins);
-    const storedCoins = Math.max(0, Number(facility.currentCoins) || 0);
-
-    return Math.min(producedCoins + storedCoins, maxCoins);
+    // currentCoins فقط مقدار نمایشیِ کش‌شده توسط job است؛
+    // جمع‌کردن آن با تولید محاسبه‌شده باعث دوبرابر شدن درآمد می‌شد.
+    return Math.min(producedCoins, maxCoins);
   }
 
   static async collectCoins(userId, facilityType) {
@@ -137,11 +137,14 @@ class CoinService {
       await Promise.all(batch.map(async (user) => {
         const updates = {};
         const facilityUpdates = {};
+        const collectionSnapshot = {};
 
         for (const facilityType of FACILITY_TYPES) {
           const facility = user.facilities?.[facilityType];
           if (!facility) continue;
 
+          collectionSnapshot[`facilities.${facilityType}.lastCollection`] =
+            facility.lastCollection ? new Date(facility.lastCollection) : null;
           const config = this.getFacilityConfig(facilityType);
           const level = Math.min(Math.max(Number(facility.level) || 1, 1), config.maxLevel);
           const collectable = this.calculateCollectableCoins(user, facilityType);
@@ -152,7 +155,11 @@ class CoinService {
         }
 
         if (Object.keys(updates).length) {
-          await User.updateOne({ _id: user._id }, { $set: updates });
+          // اگر برداشت در همین فاصله انجام شده باشد، snapshot قدیمی نباید موجودی نمایشی را برگرداند.
+          await User.updateOne(
+            { _id: user._id, ...collectionSnapshot },
+            { $set: updates }
+          );
         }
 
         if (io && Object.keys(facilityUpdates).length) {
