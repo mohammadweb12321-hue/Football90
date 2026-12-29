@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import '../styles/AdminDashboard.css';
 
 const AdminDashboard = () => {
@@ -12,18 +12,13 @@ const AdminDashboard = () => {
   const [message, setMessage] = useState({ text: '', type: '' });
   const [stats, setStats] = useState({ total: 0, admins: 0, regularUsers: 0 });
 
-  const API_URL = 'http://localhost:5000/api/auth';
-
   useEffect(() => {
     fetchUsers();
   }, []);
 
   const fetchUsers = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const res = await axios.get(`${API_URL}/admin/users`, {
-        headers: { 'x-auth-token': token },
-      });
+      const res = await api.get('/auth/admin/users');
       
       if (res.data.success) {
         setUsers(res.data.users);
@@ -42,12 +37,7 @@ const AdminDashboard = () => {
 
   const promoteToAdmin = async (userId) => {
     try {
-      const token = localStorage.getItem('token');
-      const res = await axios.post(
-        `${API_URL}/admin/promote-to-admin`,
-        { userId },
-        { headers: { 'x-auth-token': token } }
-      );
+      const res = await api.post('/auth/admin/promote-to-admin', { userId });
       
       if (res.data.success) {
         showMessage('کاربر به ادمین تبدیل شد!', 'success');
@@ -65,18 +55,13 @@ const AdminDashboard = () => {
   };
 
   const setPassword = async () => {
-    if (!newPassword || newPassword.length < 3) {
-      showMessage('پسورد باید حداقل ۳ کاراکتر باشد', 'error');
+    if (!newPassword || newPassword.length < 8) {
+      showMessage('پسورد باید حداقل ۸ کاراکتر باشد', 'error');
       return;
     }
 
     try {
-      const token = localStorage.getItem('token');
-      const res = await axios.post(
-        `${API_URL}/admin/set-password`,
-        { userId: selectedUser._id, password: newPassword },
-        { headers: { 'x-auth-token': token } }
-      );
+      const res = await api.post('/auth/admin/set-password', { userId: selectedUser._id, password: newPassword });
       
       if (res.data.success) {
         showMessage('پسورد با موفقیت تنظیم شد', 'success');
@@ -222,7 +207,7 @@ const AdminDashboard = () => {
             <h3>🔑 تنظیم پسورد برای {selectedUser?.username}</h3>
             <input
               type="password"
-              placeholder="پسورد جدید (حداقل ۳ کاراکتر)"
+              placeholder="پسورد جدید (حداقل ۸ کاراکتر)"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               minLength={3}
