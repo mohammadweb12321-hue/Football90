@@ -4,40 +4,14 @@ const authMiddleware = require('../Middleware/auth');
 const User = require('../models/user');
 const Player = require('../models/Player');
 const Coach = require('../models/Coach');
+const CoinService = require('../services/CoinService');
 
-// Helper: محاسبه قدرت تیم
+// قدرت پایه تیم با میانگین Overall بازیکنان محاسبه می‌شود.
 function calculateTeamPower(user) {
-  let power = 0;
-
-  // قدرت بازیکنان: میانگین Overall بازیکنان × تعداد بازیکنان
-  if (user.players && user.players.length > 0) {
-    const totalOverall = user.players.reduce((sum, p) => sum + (p.overall || 50), 0);
-    const avgOverall = totalOverall / user.players.length;
-    power += avgOverall * user.players.length;
-  }
-
-  // قدرت مربی: کیفیت مربی × 20
-  if (user.coach) {
-    power += (user.coach.quality || 1) * 20;
-  }
-
-  // بونوس تسهیلات
-  if (user.facilities) {
-    if (user.facilities.stadium?.level) {
-      power += user.facilities.stadium.level * 5;
-    }
-    if (user.facilities.sponsor?.level) {
-      power += user.facilities.sponsor.level * 3;
-    }
-    if (user.facilities.tvRights?.level) {
-      power += user.facilities.tvRights.level * 2;
-    }
-    if (user.facilities.youthCamp?.level) {
-      power += user.facilities.youthCamp.level * 3;
-    }
-  }
-
-  return Math.round(power);
+  const players = user.players || [];
+  if (!players.length) return 0;
+  const total = players.reduce((sum, player) => sum + (Number(player.overall) || 0), 0);
+  return Math.round(total / players.length);
 }
 
 // محاسبه Overall جدید بر اساس skills
@@ -62,8 +36,8 @@ router.post('/buy-player', authMiddleware(), async (req, res) => {
     if (!shopPlayer) return res.status(404).json({ success: false, message: 'بازیکن یافت نشد' });
 
     const teamPlayerCount = (user.players || []).length;
-    if (teamPlayerCount >= 20) {
-      return res.status(400).json({ success: false, message: 'تیم شما پُر است (حداکثر 20 بازیکن)' });
+    if (teamPlayerCount >= 22) {
+      return res.status(400).json({ success: false, message: 'تیم شما پُر است (حداکثر ۲۲ بازیکن)' });
     }
 
     let cost;
@@ -210,90 +184,36 @@ router.post('/buy-coach', authMiddleware(), async (req, res) => {
 router.post('/upgrade-facility', authMiddleware(), async (req, res) => {
   try {
     const userId = req.user.id || req.user._id;
-    const { facilityType } = req.body;
-
-    const user = await User.findById(userId);
-    if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
-
-    if (!user.facilities[facilityType]) {
-      return res.status(400).json({ success: false, message: 'تسهیل نامعتبر' });
-    }
-
-    const facility = user.facilities[facilityType];
-    const currentLevel = facility.level || 1;
-    const upgradeCost = currentLevel * 100;
-
-    if ((user.coins || 0) < upgradeCost) {
-      return res.status(400).json({
-        success: false,
-        message: `سکه کافی ندارید (نیاز: ${upgradeCost}، موجود: ${user.coins})`
-      });
-    }
-
-    user.coins -= upgradeCost;
-    facility.level = currentLevel + 1;
-    facility.lastCollection = new Date();
-    user.teamPower = calculateTeamPower(user);
-
-    await user.save();
-
-    const io = require('../app').io;
-    if (io) {
-      io.to(`user:${user._id.toString()}`).emit('user:update', {
-        coins: user.coins,
-        facilities: user.facilities,
-        teamPower: user.teamPower
-      });
-    }
-
-    res.json({
+    const { facilityType } = req.body || {};
+    const user = await CoinService.upgradeFacility(userId, facilityType);
+    return res.json({
       success: true,
-      message: `تسهیل ${facilityType} به سطح ${facility.level} بهبود یافت`,
-      facility: facility,
-      coins: user.coins,
-      teamPower: user.teamPower
+      newLevel: user.facilities[facilityType].level,
+      newCoinBalance: user.coins,
+      facility: user.facilities[facilityType]
     });
   } catch (error) {
-    console.error('Error upgrading facility:', error);
-    res.status(500).json({ success: false, message: 'خطا در بهبود تسهیل' });
+    return res.status(400).json({ success: false, message: error.message });
   }
-});
+});;
 
 // جمع‌آوری سکه‌های تولید شده
 router.post('/collect-coins', authMiddleware(), async (req, res) => {
   try {
     const userId = req.user.id || req.user._id;
-    const { facilityType } = req.body;
-
-    const user = await User.findById(userId);
-    if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
-
-    if (!user.facilities[facilityType]) {
-      return res.status(400).json({ success: false, message: 'تسهیل نامعتبر' });
-    }
-
-    const facility = user.facilities[facilityType];
-    const currentCoins = facility.currentCoins || 0;
-
-    if (currentCoins <= 0) {
-      return res.status(400).json({ success: false, message: 'سکه‌ای برای جمع‌آوری وجود ندارد' });
-    }
-
-    user.coins += currentCoins;
-    facility.currentCoins = 0;
-    await user.save();
-
-    res.json({
+    const { facilityType } = req.body || {};
+    const addedCoins = await CoinService.collectCoins(userId, facilityType);
+    const user = await User.findById(userId).select('coins');
+    return res.json({
       success: true,
-      message: `${currentCoins} سکه جمع‌آوری شد!`,
-      addedCoins: currentCoins,
-      totalCoins: user.coins
+      message: `${addedCoins} سکه جمع‌آوری شد!`,
+      addedCoins,
+      totalCoins: user?.coins || 0
     });
   } catch (error) {
-    console.error('Error collecting coins:', error);
-    res.status(500).json({ success: false, message: 'خطا در جمع‌آوری سکه' });
+    return res.status(400).json({ success: false, message: error.message });
   }
-});
+});;
 
 
 // تمرین دادن بازیکنان - داینامیک با محدودیت‌های مربی
