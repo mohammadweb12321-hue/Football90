@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const playerSchema = new mongoose.Schema({
+  shopPlayerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Player', default: null },
   name: { type: String, required: true },
   number: { type: Number, default: null },
   age: { type: Number, required: true },
@@ -30,6 +31,7 @@ const playerSchema = new mongoose.Schema({
 });
 
 const coachSchema = new mongoose.Schema({
+  shopCoachId: { type: mongoose.Schema.Types.ObjectId, ref: 'Coach', default: null },
   name: { type: String, required: true },
   quality: { type: Number, required: true, min: 1, max: 5 },
   contract: {
