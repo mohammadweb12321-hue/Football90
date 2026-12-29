@@ -120,10 +120,15 @@ class YouthCampService {
       
       const retiredPlayers = user.players.filter(player => player.age >= 38);
       
+      const retiredIds = new Set(retiredPlayers.map((player) => player._id.toString()));
       for (const player of retiredPlayers) {
         user.players.pull(player._id);
       }
-      
+      user.squad.fieldPlayers = (user.squad?.fieldPlayers || []).filter(
+        (item) => !retiredIds.has(item.playerId?.toString())
+      );
+      if (user.squad.fieldPlayers.length < 11) user.squad.applied = false;
+
       if (retiredPlayers.length > 0) {
         await user.save();
         console.log(`✅ ${retiredPlayers.length} players retired for user ${user.username}`);
