@@ -31,7 +31,7 @@ const upload = multer({ storage });
    اضافه کردن بازیکن توسط ادمین
 ================================= */
 
-router.post('/add', authMiddleware(), upload.array('images', 3), async (req, res) => {
+router.post('/add', authMiddleware(['admin']), upload.array('images', 3), async (req, res) => {
   try {
     const {
       name,
