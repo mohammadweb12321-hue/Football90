@@ -161,19 +161,26 @@ router.get('/saved', authMiddleware(), async (req, res) => {
 // حذف ترکیب ذخیره شده
 router.delete('/:id', authMiddleware(), async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(400).json({ success: false, message: 'شناسه ترکیب نامعتبر است' });
-    }
-    const result = await User.findByIdAndUpdate(getUserId(req), {
-      $pull: { 'squad.savedFormations': { _id: req.params.id } }
+    const user = await User.findById(getUserId(req));
+    if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
+
+    const before = user.squad?.savedFormations || [];
+    const after = before.filter((item) => {
+      const itemId = item?._id || item?.id || item?.formationId;
+      return !itemId || toId(itemId) !== toId(req.params.id);
     });
-    if (!result) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
+    if (after.length === before.length) {
+      return res.status(404).json({ success: false, message: 'ترکیب ذخیره‌شده یافت نشد' });
+    }
+
+    user.squad.savedFormations = after;
+    await user.save();
     return res.json({ success: true, message: 'ترکیب حذف شد' });
   } catch (error) {
     console.error('Error deleting formation:', error);
     return res.status(500).json({ success: false, message: 'خطا در حذف ترکیب' });
   }
-});
+});;
 
 // اعمال ترکیب فعلی به بازی
 async function applyCurrentFormation(req, res) {
