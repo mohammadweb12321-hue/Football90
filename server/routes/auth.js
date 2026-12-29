@@ -277,8 +277,8 @@ router.post('/admin/set-password', authMiddleware(['admin']), async (req, res) =
   const { userId, password } = req.body;
   
   try {
-    if (!userId || !password) {
-      return res.status(400).json({ success: false, message: 'شناسه کاربر و پسورد لازم است' });
+    if (!userId || typeof password !== 'string' || password.length < 8) {
+      return res.status(400).json({ success: false, message: 'شناسه کاربر و رمز عبور حداقل ۸ کاراکتری الزامی است' });
     }
 
     const user = await User.findById(userId);
@@ -310,7 +310,7 @@ router.post('/admin/set-password', authMiddleware(['admin']), async (req, res) =
 // لیست کاربران با جزئیات کامل
 router.get('/admin/users', authMiddleware(['admin']), async (req, res) => {
   try {
-    const users = await User.find().select('-password');
+    const users = await User.find().select('username email role coins banknotes teamName createdAt').lean();
     res.json({
       success: true,
       users,
