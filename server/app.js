@@ -880,7 +880,7 @@ app.get('/api/league/week-matches', authMiddleware(), async (req, res) => {
 });
 
 // API ایجاد مسابقات هفته
-app.post('/api/league/generate-week', authMiddleware(), async (req, res) => {
+app.post('/api/league/generate-week', authMiddleware(['admin']), async (req, res) => {
   try {
     const { leagueName, week } = req.body;
     const targetLeague = leagueName || 'لیگ محلات دسته 3';
@@ -900,7 +900,7 @@ app.post('/api/league/generate-week', authMiddleware(), async (req, res) => {
   }
 });
 
-app.post('/api/league/schedule', authMiddleware(), async (req, res) => {
+app.post('/api/league/schedule', authMiddleware(['admin']), async (req, res) => {
   try {
     const leagueName = req.body.league || null;
     if (leagueName) {
@@ -919,47 +919,95 @@ app.post('/api/shop/buy-player', authMiddleware(), async (req, res) => {
   try {
     const userId = req.user.id || req.user._id;
     const user = await User.findById(userId);
-    if (!user || !user.players) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
-    if (user.players.length >= 22) return res.status(400).json({ success: false, message: 'تیم کامل است (حداکثر ۲۲ بازیکن)' });
+    if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
+
     const price = 3000 + Math.floor(Math.random() * 2000);
-    if ((user.coins || 0) < price) return res.status(400).json({ success: false, message: `سکه کافی نیست. نیاز: ${price}` });
     const positions = ['GK', 'DF', 'MF', 'FW'];
-    const pos = positions[Math.floor(Math.random() * 4)];
+    const position = positions[Math.floor(Math.random() * positions.length)];
     const overall = 58 + Math.floor(Math.random() * 15);
     const base = 50;
     const newPlayer = {
       _id: new mongoose.Types.ObjectId(),
-      name: `بازیکن جدید ${user.players.length + 1}`,
+      name: `بازیکن جدید ${Date.now()}`,
       age: 19 + Math.floor(Math.random() * 10),
       overall,
-      position: pos,
-      skills: { speed: base, shot: base, pass: base, stamina: base, defense: base, dribble: base, physical: base },
-      contract: { expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000), originalCost: price, isBasePlayer: false },
+      position,
+      skills: {
+        speed: base, shot: base, pass: base, stamina: base,
+        defense: base, dribble: base, physical: base
+      },
+      contract: {
+        expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+        originalCost: price,
+        isBasePlayer: false
+      },
       isInjured: false
     };
-    user.players.push(newPlayer);
-    user.coins -= price;
-    await user.save();
-    if (io) io.to(`user:${user._id.toString()}`).emit('user:update', { coins: user.coins, teamPower: user.teamPower });
-    res.json({ success: true, player: newPlayer, coins: user.coins, message: 'بازیکن با موفقیت خریداری شد' });
+
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        coins: { $gte: price },
+        $expr: { $lt: [{ $size: { $ifNull: ['$players', []] } }, 22] }
+      },
+      {
+        $inc: { coins: -price },
+        $push: { players: newPlayer }
+      },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedUser) {
+      const latest = await User.findById(userId);
+      if (!latest) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
+      if ((latest.players || []).length >= 22) {
+        return res.status(400).json({ success: false, message: 'تیم کامل است (حداکثر ۲۲ بازیکن)' });
+      }
+      if ((Number(latest.coins) || 0) < price) {
+        return res.status(400).json({ success: false, message: `سکه کافی نیست. نیاز: ${price}` });
+      }
+      return res.status(409).json({ success: false, message: 'خرید هم‌زمان تغییر کرده؛ دوباره تلاش کنید' });
+    }
+
+    const playerAverage = updatedUser.players.reduce((sum, player) => sum + (Number(player.overall) || 0), 0) / updatedUser.players.length;
+    updatedUser.teamPower = Math.round(playerAverage);
+    await updatedUser.save();
+
+    if (io) {
+      io.to(`user:${updatedUser._id.toString()}`).emit('user:update', {
+        coins: updatedUser.coins,
+        teamPower: updatedUser.teamPower,
+        playersCount: updatedUser.players.length
+      });
+    }
+    return res.json({
+      success: true,
+      player: updatedUser.players[updatedUser.players.length - 1],
+      coins: updatedUser.coins,
+      message: 'بازیکن با موفقیت خریداری شد'
+    });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    console.error('Shop player purchase error:', err);
+    return res.status(500).json({ success: false, message: 'خطا در خرید بازیکن' });
   }
-});
+});;
 
 // تمرین: افزایش مهارت بازیکنان
 app.post('/api/training/apply', authMiddleware(), async (req, res) => {
   try {
     const userId = req.user.id || req.user._id;
     const { playerIds, trainingType } = req.body;
-    if (!Array.isArray(playerIds) || playerIds.length === 0 || !trainingType) {
-      return res.status(400).json({ success: false, message: 'playerIds و trainingType الزامی است' });
+    const allowedTrainingTypes = ['speed', 'dribble', 'shot', 'pass', 'defense', 'physical'];
+    if (!Array.isArray(playerIds) || playerIds.length === 0 || playerIds.length > 22 ||
+        !allowedTrainingTypes.includes(trainingType)) {
+      return res.status(400).json({ success: false, message: 'فهرست بازیکنان یا نوع تمرین معتبر نیست' });
     }
-    const skillKey = { speed: 'speed', dribble: 'dribble', shot: 'shot', pass: 'pass', defense: 'defense', physical: 'physical' }[trainingType] || 'speed';
+    const uniquePlayerIds = [...new Set(playerIds.map((id) => String(id)))];
+    const skillKey = trainingType;
     const user = await User.findById(userId);
     if (!user || !user.players) return res.status(404).json({ success: false, message: 'کاربر یا بازیکنان یافت نشد' });
     let updated = 0;
-    for (const pid of playerIds) {
+    for (const pid of uniquePlayerIds) {
       const p = user.players.id(pid);
       if (p && p.skills && typeof p.skills[skillKey] === 'number') {
         p.skills[skillKey] = Math.min(99, p.skills[skillKey] + 1 + Math.floor(Math.random() * 2));
