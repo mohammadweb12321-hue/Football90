@@ -293,10 +293,13 @@ class MatchService {
         );
       };
 
-      await Promise.all([
+      const leagueUpdates = await Promise.all([
         updateLeagueRecord(currentMatch.homeTeam, homeGoals, awayGoals, homePoints),
         updateLeagueRecord(currentMatch.awayTeam, awayGoals, homeGoals, awayPoints)
       ]);
+      if (leagueUpdates.some((result) => result.matchedCount !== 1)) {
+        throw new Error('یکی از تیم‌های مسابقه برای ثبت نتیجه پیدا نشد');
+      }
 
       const incomeFacilities = ['sponsor', 'stadium', 'tvRights', 'youthCamp'];
       for (const facilityType of incomeFacilities) {
