@@ -21,6 +21,10 @@ class MatchService {
       if (style.counter_attack) power += 3;
       if (style.passing) power += 4;
       if (style.dribbling) power += 3;
+      const captainId = team.squad.specialRoles?.captain?.toString();
+      if (captainId && team.squad.fieldPlayers.some((player) => player.playerId?.toString() === captainId)) {
+        power += 2;
+      }
       return power;
     }
 
