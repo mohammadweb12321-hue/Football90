@@ -127,6 +127,7 @@ const userSchema = new mongoose.Schema({
     playersFired: { type: Number, default: 0 },
     lastReset: { type: Date, default: Date.now }
   },
+  monthlyRewardMonth: { type: String, default: null },
   
   settings: {
     teamNameChanged: { type: Boolean, default: false }
