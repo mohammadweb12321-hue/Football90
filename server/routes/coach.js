@@ -23,7 +23,16 @@ const storage = multer.diskStorage({
   }
 });
 
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, callback) => {
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype)) {
+      return callback(new Error('فقط تصاویر JPG، PNG یا WebP مجاز هستند'));
+    }
+    callback(null, true);
+  }
+});
 
 // اضافه کردن مربی
 router.post('/add', authMiddleware(['admin']), upload.single('image'), async (req, res) => {
