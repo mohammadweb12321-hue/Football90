@@ -128,6 +128,8 @@ const userSchema = new mongoose.Schema({
     lastReset: { type: Date, default: Date.now }
   },
   monthlyRewardMonth: { type: String, default: null },
+  championships: { type: Number, default: 0, min: 0 },
+  creditedPaymentTransactions: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Transaction' }],
   
   settings: {
     teamNameChanged: { type: Boolean, default: false }
