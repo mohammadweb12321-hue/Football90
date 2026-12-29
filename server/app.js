@@ -601,11 +601,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/facilities', require('./routes/facilities'));
 app.use('/api/youth-camp', require('./routes/youthCamp'));
 
-// پکیج‌های پرداخت (از constants)
-const { PAYMENT_PACKAGES } = require('./config/constants');
-app.get('/api/payment/packages', (req, res) => {
-  res.json({ success: true, packages: PAYMENT_PACKAGES });
-});
+// پرداخت‌ها: پکیج‌ها، ایجاد درخواست، callback و تاریخچه تراکنش
+app.use('/api/payment', require('./routes/payment'));
 
 app.use('/api/purchase', require('./routes/purchase'));
 app.use('/api/player', playerRoutes);
