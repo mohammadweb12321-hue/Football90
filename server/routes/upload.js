@@ -42,7 +42,7 @@ router.post('/logo', authMiddleware(), upload.single('logo'), async (req, res) =
       .toFile(filePath);
 
     const relativePath = `/uploads/team-logos/${fileName}`;
-    const baseUrl = (process.env.API_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+    const baseUrl = (process.env.API_URL || `${req.protocol}://${req.get('host')}`).replace(/\/api\/?$/, '').replace(/\/$/, '');
     const url = `${baseUrl}${relativePath}`;
 
     user.teamLogo = url;
