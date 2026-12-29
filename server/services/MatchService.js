@@ -92,10 +92,13 @@ class MatchService {
     match.simulationStarted = true;
     await match.save();
 
-    const homeTeam = await User.findById(match.homeTeam);
-    const awayTeam = await User.findById(match.awayTeam);
-
     try {
+      const homeTeam = await User.findById(match.homeTeam);
+      const awayTeam = await User.findById(match.awayTeam);
+      if (!homeTeam || !awayTeam) {
+        throw new Error('یکی از تیم‌های مسابقه دیگر وجود ندارد');
+      }
+
       for (let minute = match.matchTime + 1; minute <= 90; minute++) {
         await MatchService.delay(2000);
 
@@ -231,44 +234,83 @@ class MatchService {
     }
   }
 
-  static async processMatchResult(match, homeTeam, awayTeam) {
-    if (match.matchType === 'league') {
-      if (match.score.home > match.score.away) {
-        homeTeam.league.points += 3;
-      } else if (match.score.home < match.score.away) {
-        awayTeam.league.points += 3;
-      } else {
-        homeTeam.league.points += 1;
-        awayTeam.league.points += 1;
+  static async processMatchResult(match, homeTeam = null, awayTeam = null) {
+    const currentMatch = await Match.findById(match._id || match);
+    if (!currentMatch || !currentMatch.isFinished || currentMatch.resultProcessedAt) return;
+
+    if (currentMatch.matchType === 'league') {
+      const homeGoals = Number(currentMatch.score?.home) || 0;
+      const awayGoals = Number(currentMatch.score?.away) || 0;
+      const homePoints = homeGoals > awayGoals ? 3 : homeGoals === awayGoals ? 1 : 0;
+      const awayPoints = awayGoals > homeGoals ? 3 : homeGoals === awayGoals ? 1 : 0;
+      const matchId = currentMatch._id;
+
+      const updateLeagueRecord = async (teamId, goalsFor, goalsAgainst, points) => {
+        await User.updateOne(
+          { _id: teamId },
+          [
+            {
+              $set: {
+                'league.matchesPlayed': {
+                  $add: [
+                    { $ifNull: ['$league.matchesPlayed', 0] },
+                    { $cond: [{ $in: [matchId, { $ifNull: ['$processedLeagueMatchIds', []] }] }, 0, 1] }
+                  ]
+                },
+                'league.goalsFor': {
+                  $add: [
+                    { $ifNull: ['$league.goalsFor', 0] },
+                    { $cond: [{ $in: [matchId, { $ifNull: ['$processedLeagueMatchIds', []] }] }, 0, goalsFor] }
+                  ]
+                },
+                'league.goalsAgainst': {
+                  $add: [
+                    { $ifNull: ['$league.goalsAgainst', 0] },
+                    { $cond: [{ $in: [matchId, { $ifNull: ['$processedLeagueMatchIds', []] }] }, 0, goalsAgainst] }
+                  ]
+                },
+                'league.points': {
+                  $add: [
+                    { $ifNull: ['$league.points', 0] },
+                    { $cond: [{ $in: [matchId, { $ifNull: ['$processedLeagueMatchIds', []] }] }, 0, points] }
+                  ]
+                },
+                processedLeagueMatchIds: {
+                  $setUnion: [
+                    { $ifNull: ['$processedLeagueMatchIds', []] },
+                    [matchId]
+                  ]
+                }
+              }
+            }
+          ]
+        );
+      };
+
+      await Promise.all([
+        updateLeagueRecord(currentMatch.homeTeam, homeGoals, awayGoals, homePoints),
+        updateLeagueRecord(currentMatch.awayTeam, awayGoals, homeGoals, awayPoints)
+      ]);
+
+      const incomeFacilities = ['sponsor', 'stadium', 'tvRights', 'youthCamp'];
+      for (const facilityType of incomeFacilities) {
+        await CoinService.addMatchIncome(currentMatch.homeTeam, facilityType, matchId);
       }
-
-      homeTeam.league.goalsFor += match.score.home;
-      homeTeam.league.goalsAgainst += match.score.away;
-      homeTeam.league.matchesPlayed += 1;
-
-      awayTeam.league.goalsFor += match.score.away;
-      awayTeam.league.goalsAgainst += match.score.home;
-      awayTeam.league.matchesPlayed += 1;
-
-      await homeTeam.save();
-      await awayTeam.save();
-
-      await CoinService.addMatchIncome(homeTeam._id, 'sponsor');
-      await CoinService.addMatchIncome(homeTeam._id, 'stadium');
-      await CoinService.addMatchIncome(homeTeam._id, 'tvRights');
-      await CoinService.addMatchIncome(homeTeam._id, 'youthCamp');
-
-      await CoinService.addMatchIncome(awayTeam._id, 'sponsor');
-      await CoinService.addMatchIncome(awayTeam._id, 'tvRights');
-      await CoinService.addMatchIncome(awayTeam._id, 'youthCamp');
+      for (const facilityType of ['sponsor', 'tvRights', 'youthCamp']) {
+        await CoinService.addMatchIncome(currentMatch.awayTeam, facilityType, matchId);
+      }
     }
 
-    if (match.matchType === 'cup') {
+    if (currentMatch.matchType === 'cup') {
       const CupMatchService = require('./CupMatchService');
-      await CupMatchService.processCupResult(match);
+      await CupMatchService.processCupResult(currentMatch);
     }
 
-    MatchService.emitMatchUpdate(match, true);
+    await Match.updateOne(
+      { _id: currentMatch._id, resultProcessedAt: null },
+      { $set: { resultProcessedAt: new Date() } }
+    );
+    MatchService.emitMatchUpdate(currentMatch, true);
   }
 
   static generateEventDescription(type, team, minute, teamDoc, match) {
@@ -339,14 +381,27 @@ class MatchService {
   }
 
   static async resumePendingMatches() {
+    const unfinishedResults = await Match.find({
+      isFinished: true,
+      resultProcessedAt: null
+    });
+
+    for (const match of unfinishedResults) {
+      try {
+        await MatchService.processMatchResult(match);
+      } catch (error) {
+        console.error(`Failed to recover result for match ${match._id}:`, error.message);
+      }
+    }
+
     const pending = await Match.find({
       isFinished: false,
       simulationStarted: true,
       matchTime: { $lt: 90 }
     });
 
-    for (const m of pending) {
-      MatchService.runSimulationLoop(m._id);
+    for (const match of pending) {
+      MatchService.runSimulationLoop(match._id);
     }
 
     const due = await Match.find({
@@ -354,11 +409,11 @@ class MatchService {
       simulationStarted: false
     });
 
-    for (const m of due) {
-      MatchService.scheduleMatch(m._id);
+    for (const match of due) {
+      MatchService.scheduleMatch(match._id);
     }
 
-    console.log(`✅ Resumed ${pending.length} active + scheduled ${due.length} pending matches`);
+    console.log(`✅ Recovered ${unfinishedResults.length} results, resumed ${pending.length} active + scheduled ${due.length} pending matches`);
   }
 }
 
