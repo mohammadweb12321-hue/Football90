@@ -58,10 +58,12 @@ jobs:
             services/MatchService.js \
             services/CupMatchService.js \
             services/OfferService.js \
+            services/ContractService.js \
             services/DailyRewardService.js \
             config/zarinpal.js \
             models/Transaction.js \
             models/Offer.js \
+            models/Cup.js \
             models/purchase.js \
             models/user.js \
             models/Match.js; do
