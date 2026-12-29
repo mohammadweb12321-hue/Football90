@@ -1,6 +1,6 @@
-const { User } = require('../models/user');
+const User = require('../models/user');
 
-export class ContractService {
+class ContractService {
   
   // تمدید قرارداد بازیکن
   static async renewPlayerContract(userId, playerId) {
@@ -127,3 +127,5 @@ export class ContractService {
     return newPlayer;
   }
 }
+
+module.exports = ContractService;
