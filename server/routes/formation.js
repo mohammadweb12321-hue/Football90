@@ -211,7 +211,13 @@ router.post('/apply/:formationId', authMiddleware(), async (req, res) => {
     if (!saved) return res.status(404).json({ success: false, message: 'ترکیب ذخیره‌شده یافت نشد' });
 
     let savedPlayers = saved.players;
-    if ((!savedPlayers || Array.isArray(savedPlayers)) && Array.isArray(saved.fieldPlayers)) {
+    if (Array.isArray(savedPlayers)) {
+      savedPlayers = Object.fromEntries(
+        savedPlayers.map((item) => [item.positionId, {
+          _id: item.playerId || item.playerData?._id || item._id
+        }])
+      );
+    } else if (!savedPlayers && Array.isArray(saved.fieldPlayers)) {
       savedPlayers = Object.fromEntries(
         saved.fieldPlayers.map((item) => [item.positionId, {
           _id: item.playerId || item.playerData?._id
