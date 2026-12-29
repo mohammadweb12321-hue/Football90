@@ -23,7 +23,7 @@ const transactionSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['pending', 'success', 'failed', 'verified'],
+    enum: ['pending', 'verifying', 'success', 'failed', 'verified'],
     default: 'pending',
     index: true
   },
