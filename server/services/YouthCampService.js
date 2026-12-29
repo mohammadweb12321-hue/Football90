@@ -9,27 +9,11 @@ class YouthCampService {
     const user = await User.findById(userId);
     if (!user) throw new Error('کاربر یافت نشد');
 
-    if (!user.players) {
-      user.players = [];
-    }
-
-    // بررسی تعداد بازیکنان
-    if (user.players.length >= 22) {
-      throw new Error('تیم کامل است. حداکثر 22 بازیکن مجاز است');
-    }
-
-    if (!user.facilities || !user.facilities.youthCamp) {
-      user.facilities = user.facilities || {};
-      user.facilities.youthCamp = {
-        level: 1,
-        lastCollection: new Date(),
-        currentCoins: 0
-      };
-    }
-
-    const youthCampLevel = user.facilities.youthCamp.level;
+    const youthCampLevel = Math.min(
+      Math.max(Number(user.facilities?.youthCamp?.level) || 1, 1),
+      FACILITY_DATA.youthCamp.maxLevel
+    );
     const overall = FACILITY_DATA.youthCamp.playerOverall[youthCampLevel - 1];
-    
     const position = this.generatePosition();
     const base = 50;
     const newPlayer = {
@@ -55,50 +39,74 @@ class YouthCampService {
       isInjured: false
     };
 
-    user.players.push(newPlayer);
-    await user.save();
-    
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        $expr: { $lt: [{ $size: { $ifNull: ['$players', []] } }, 22] }
+      },
+      { $push: { players: newPlayer } },
+      { new: true, runValidators: true }
+    );
+    if (!updatedUser) throw new Error('تیم کامل است. حداکثر ۲۲ بازیکن مجاز است');
+
+    if (!updatedUser.squad?.applied) {
+      const total = updatedUser.players.reduce((sum, player) => sum + (Number(player.overall) || 0), 0);
+      updatedUser.teamPower = Math.round(total / Math.max(1, updatedUser.players.length));
+      await updatedUser.save();
+    }
+
     return newPlayer;
   }
 
   // اخراج بازیکن
   static async firePlayer(userId, playerId) {
-    const user = await User.findById(userId);
+    if (!mongoose.isValidObjectId(playerId)) throw new Error('شناسه بازیکن نامعتبر است');
+
+    let user = await User.findById(userId);
     if (!user) throw new Error('کاربر یافت نشد');
 
-    if (!user.monthlyStats) {
-      user.monthlyStats = {
-        playersFired: 0,
-        lastReset: new Date()
-      };
-    }
-
-    // بررسی محدودیت ماهانه
     const now = new Date();
-    const lastReset = new Date(user.monthlyStats.lastReset);
-    
-    // اگر ماه تغییر کرده، ریست کن
-    if (now.getMonth() !== lastReset.getMonth() || now.getFullYear() !== lastReset.getFullYear()) {
-      user.monthlyStats.playersFired = 0;
-      user.monthlyStats.lastReset = now;
+    const lastReset = user.monthlyStats?.lastReset ? new Date(user.monthlyStats.lastReset) : null;
+    if (!lastReset || now.getMonth() !== lastReset.getMonth() || now.getFullYear() !== lastReset.getFullYear()) {
+      await User.updateOne(
+        { _id: userId, 'monthlyStats.lastReset': lastReset },
+        { $set: { 'monthlyStats.playersFired': 0, 'monthlyStats.lastReset': now } }
+      );
     }
 
-    if (user.monthlyStats.playersFired >= 3) {
-      throw new Error('حداکثر 3 بازیکن در ماه می‌توانید اخراج کنید');
+    user = await User.findOneAndUpdate(
+      {
+        _id: userId,
+        'players._id': playerId,
+        $expr: { $lt: [{ $ifNull: ['$monthlyStats.playersFired', 0] }, 3] }
+      },
+      {
+        $pull: {
+          players: { _id: playerId },
+          'squad.fieldPlayers': { playerId }
+        },
+        $inc: { 'monthlyStats.playersFired': 1 }
+      },
+      { new: true }
+    );
+
+    if (!user) {
+      const latest = await User.findById(userId).select('monthlyStats.playersFired');
+      if (!latest) throw new Error('کاربر یافت نشد');
+      if ((latest.monthlyStats?.playersFired || 0) >= 3) {
+        throw new Error('حداکثر ۳ بازیکن در ماه می‌توانید اخراج کنید');
+      }
+      throw new Error('بازیکن یافت نشد یا قبلاً از تیم خارج شده است');
     }
 
-    const player = user.players.id(playerId);
-    if (!player) {
-      throw new Error('بازیکن یافت نشد');
+    if ((user.squad?.fieldPlayers || []).length < 11) {
+      user.squad.applied = false;
+      const total = (user.players || []).reduce((sum, player) => sum + (Number(player.overall) || 0), 0);
+      user.teamPower = Math.round(total / Math.max(1, user.players.length));
+      await user.save();
     }
 
-    // حذف بازیکن
-    user.players.pull(playerId);
-    user.monthlyStats.playersFired += 1;
-    
-    await user.save();
-    
-    return { success: true, remainingFires: 3 - user.monthlyStats.playersFired };
+    return { success: true, remainingFires: Math.max(0, 3 - (user.monthlyStats?.playersFired || 0)) };
   }
 
   // بررسی بازنشستگی
