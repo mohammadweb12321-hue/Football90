@@ -83,12 +83,12 @@ router.get('/:id', authMiddleware(), async (req, res) => {
     }
 
     const user = await User.findById(userId).lean();
-    const isRegistered = cup.registered.includes(userId);
+    const isRegistered = (cup.registered || []).some((id) => id.toString() === userId.toString());
     const isAdmin = user?.role === 'admin';
 
     res.json({
       success: true,
-      cup: { ...cup, isRegistered, isAdmin, canRegister: cup.status === 'registration' && !isRegistered && !cup.isFull() }
+      cup: { ...cup, isRegistered, isAdmin, canRegister: cup.status === 'registration' && !isRegistered && (cup.registered || []).length < cup.maxTeams }
     });
   } catch (error) {
     res.status(500).json({ success: false, message: 'خطا' });
@@ -228,7 +228,7 @@ router.post('/match/:round/:index/result', authMiddleware(['admin']), async (req
 
     if (round === 'final') {
       cup.winner = match.winner;
-      cup.runnerUp = match.winner === match.team1 ? match.team2 : match.team1;
+      cup.runnerUp = match.winner?.toString() === match.team1?.toString() ? match.team2 : match.team1;
       cup.status = 'finished';
       cup.finishedAt = new Date();
       await cup.save();
