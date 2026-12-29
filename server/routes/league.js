@@ -39,21 +39,59 @@ router.get('/standings', authMiddleware(), async (req, res) => {
     .limit(20)
     .lean();
 
-    const standings = teams.map((team, index) => ({
-      rank: index + 1,
-      team: team.teamName || team.username,
-      played: team.league?.matchesPlayed || 0,
-      won: 0,
-      drawn: 0,
-      lost: 0,
-      goalsFor: team.league?.goalsFor || 0,
-      goalsAgainst: team.league?.goalsAgainst || 0,
-      goalDiff: (team.league?.goalsFor || 0) - (team.league?.goalsAgainst || 0),
-      points: team.league?.points || 0,
-      teamLogo: team.teamLogo || null,
-      teamPower: team.teamPower || 0,
-      isCurrentUser: team._id.toString() === userId.toString()
-    }));
+    const teamIds = teams.map((team) => team._id);
+    const finishedMatches = teamIds.length
+      ? await Match.find({
+          matchType: 'league',
+          league: leagueName,
+          isFinished: true,
+          $or: [
+            { homeTeam: { $in: teamIds } },
+            { awayTeam: { $in: teamIds } }
+          ]
+        }).select('homeTeam awayTeam score').lean()
+      : [];
+
+    const records = new Map(teamIds.map((id) => [id.toString(), { won: 0, drawn: 0, lost: 0 }]));
+    for (const match of finishedMatches) {
+      const homeId = match.homeTeam?.toString();
+      const awayId = match.awayTeam?.toString();
+      const home = records.get(homeId);
+      const away = records.get(awayId);
+      if (!home || !away) continue;
+
+      const homeGoals = Number(match.score?.home) || 0;
+      const awayGoals = Number(match.score?.away) || 0;
+      if (homeGoals > awayGoals) {
+        home.won += 1;
+        away.lost += 1;
+      } else if (homeGoals < awayGoals) {
+        away.won += 1;
+        home.lost += 1;
+      } else {
+        home.drawn += 1;
+        away.drawn += 1;
+      }
+    }
+
+    const standings = teams.map((team, index) => {
+      const record = records.get(team._id.toString()) || { won: 0, drawn: 0, lost: 0 };
+      const goalsFor = team.league?.goalsFor || 0;
+      const goalsAgainst = team.league?.goalsAgainst || 0;
+      return {
+        rank: index + 1,
+        team: team.teamName || team.username,
+        played: team.league?.matchesPlayed || 0,
+        ...record,
+        goalsFor,
+        goalsAgainst,
+        goalDiff: goalsFor - goalsAgainst,
+        points: team.league?.points || 0,
+        teamLogo: team.teamLogo || null,
+        teamPower: team.teamPower || 0,
+        isCurrentUser: team._id.toString() === userId.toString()
+      };
+    });
 
     res.json({
       success: true,
@@ -228,19 +266,30 @@ router.get('/match/:id', authMiddleware(), async (req, res) => {
 // شبیه‌سازی بازی‌های لیگ (ادمین)
 router.post('/simulate', authMiddleware(['admin']), async (req, res) => {
   try {
-    const { leagueName } = req.body;
+    const leagueName = typeof req.body?.leagueName === 'string' ? req.body.leagueName.trim() : '';
+    if (!leagueName || !LEAGUES.includes(leagueName)) {
+      return res.status(400).json({ success: false, message: 'لیگ انتخاب‌شده معتبر نیست' });
+    }
+
+    const existing = await Match.countDocuments({
+      league: leagueName,
+      matchType: 'league',
+      week: 0
+    });
+    if (existing > 0) {
+      return res.status(409).json({ success: false, message: 'بازی‌های آزمایشی این لیگ قبلاً ایجاد شده‌اند' });
+    }
+
     const teams = await User.find({
       'league.currentLeague': leagueName,
-      teamName: { $exists: true, $ne: '', $ne: null },
-      players: { $exists: true, $not: { $size: 0 } }
-
+      teamName: { $exists: true, $nin: ['', null] },
+      'players.0': { $exists: true }
     }).limit(10).lean();
 
     if (teams.length < 2) {
       return res.status(400).json({ success: false, message: 'تیم کافی نیست' });
     }
 
-    // تولید fixture
     const fixtures = [];
     for (let i = 0; i < teams.length; i++) {
       for (let j = i + 1; j < teams.length; j++) {
@@ -251,59 +300,51 @@ router.post('/simulate', authMiddleware(['admin']), async (req, res) => {
 
     let simulated = 0;
     for (const fixture of fixtures) {
-      // شبیه‌سازی نتیجه
-      const homePower = fixture.home.teamPower || 50;
-      const awayPower = fixture.away.teamPower || 50;
-      const homeAdvantage = homePower * 1.15; // مزیت میزبانی
+      const homePower = Math.max(1, Number(fixture.home.teamPower) || 50);
+      const awayPower = Math.max(1, Number(fixture.away.teamPower) || 50);
+      const homeAdvantage = homePower * 1.15;
+      const totalPower = homeAdvantage + awayPower;
+      const homeScore = Math.max(0, Math.round((homeAdvantage / totalPower) * 5 + Math.random() * 3));
+      const awayScore = Math.max(0, Math.round((awayPower / totalPower) * 5 + Math.random() * 3));
 
-      const homeScore = Math.max(0, Math.round((homeAdvantage / (homeAdvantage + awayPower)) * 5 + (Math.random() * 3)));
-      const awayScore = Math.max(0, Math.round((awayPower / (homeAdvantage + awayPower)) * 5 + (Math.random() * 3)));
-
-      // ایجاد بازی
-      const match = new Match({
+      await Match.create({
         homeTeam: fixture.home._id,
         awayTeam: fixture.away._id,
         homeTeamName: fixture.home.teamName || fixture.home.username,
         awayTeamName: fixture.away.teamName || fixture.away.username,
         stadium: 'ورزشگاه مرکزی',
         league: leagueName,
+        matchType: 'league',
+        week: 0,
         score: { home: homeScore, away: awayScore },
         isFinished: true
       });
-      await match.save();
 
-      // آپدیت آمار تیم‌ها
-      await User.findByIdAndUpdate(fixture.home._id, {
-        $inc: {
-          'league.matchesPlayed': 1,
-          'league.goalsFor': homeScore,
-          'league.goalsAgainst': awayScore
-        }
-      });
+      const homeInc = {
+        'league.matchesPlayed': 1,
+        'league.goalsFor': homeScore,
+        'league.goalsAgainst': awayScore,
+        'league.points': homeScore > awayScore ? 3 : homeScore === awayScore ? 1 : 0
+      };
+      const awayInc = {
+        'league.matchesPlayed': 1,
+        'league.goalsFor': awayScore,
+        'league.goalsAgainst': homeScore,
+        'league.points': awayScore > homeScore ? 3 : awayScore === homeScore ? 1 : 0
+      };
 
-      if (homeScore > awayScore) {
-        await User.findByIdAndUpdate(fixture.home._id, { $inc: { 'league.points': 3 } });
-      } else if (homeScore === awayScore) {
-        await User.findByIdAndUpdate([
-          { $match: { _id: fixture.home._id }, $inc: { 'league.points': 1 } },
-          { $match: { _id: fixture.away._id }, $inc: { 'league.points': 1 } }
-        ]);
-      } else {
-        await User.findByIdAndUpdate(fixture.away._id, { $inc: { 'league.points': 3 } });
-      }
-
-      simulated++;
+      await Promise.all([
+        User.updateOne({ _id: fixture.home._id }, { $inc: homeInc }),
+        User.updateOne({ _id: fixture.away._id }, { $inc: awayInc })
+      ]);
+      simulated += 1;
     }
 
-    res.json({
-      success: true,
-      message: `${simulated} بازی شبیه‌سازی شد`,
-      simulated
-    });
+    return res.json({ success: true, message: `${simulated} بازی شبیه‌سازی شد`, simulated });
   } catch (error) {
     console.error('Error simulating matches:', error);
-    res.status(500).json({ success: false, message: 'خطا در شبیه‌سازی' });
+    return res.status(500).json({ success: false, message: 'خطا در شبیه‌سازی' });
   }
-});
+});;
 
 module.exports = router;
