@@ -105,33 +105,57 @@ cupSchema.methods.getUser = async function(userId) {
 
 cupSchema.methods.generateBracket = async function() {
   const teams = [...this.registered];
-  
+
   for (let i = teams.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [teams[i], teams[j]] = [teams[j], teams[i]];
   }
 
-  while (teams.length < 16) {
-    teams.push(null);
+  if (teams.length < this.minTeamsToStart || teams.length > 16) {
+    throw new Error(`تعداد تیم‌ها باید بین ${this.minTeamsToStart} و ۱۶ باشد`);
   }
 
+  // Bye slots are distributed as separate one-team matches so 14/15-team cups
+  // advance correctly instead of leaving empty round-of-16 fixtures.
+  const byeCount = 16 - teams.length;
+  const slots = [];
+  teams.forEach((team, index) => {
+    slots.push(team);
+    if (index < byeCount) slots.push(null);
+  });
+
+  const round16 = Array.from({ length: 8 }, (_, index) => {
+    const team1 = slots[index * 2] || null;
+    const team2 = slots[index * 2 + 1] || null;
+    const winner = team1 && !team2 ? team1 : (!team1 && team2 ? team2 : null);
+    return {
+      team1,
+      team2,
+      team1Score: null,
+      team2Score: null,
+      winner,
+      status: winner ? 'finished' : 'scheduled'
+    };
+  });
+
+  const quarterfinal = Array.from({ length: 4 }, () => ({
+    team1: null,
+    team2: null,
+    team1Score: null,
+    team2Score: null,
+    winner: null,
+    status: 'scheduled'
+  }));
+
+  round16.forEach((match, index) => {
+    if (!match.winner) return;
+    const nextMatch = quarterfinal[Math.floor(index / 2)];
+    nextMatch[index % 2 === 0 ? 'team1' : 'team2'] = match.winner;
+  });
+
   this.bracket = {
-    round16: [
-      { team1: teams[0], team2: teams[1], team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: teams[2], team2: teams[3], team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: teams[4], team2: teams[5], team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: teams[6], team2: teams[7], team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: teams[8], team2: teams[9], team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: teams[10], team2: teams[11], team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: teams[12], team2: teams[13], team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: teams[14], team2: teams[15], team1Score: null, team2Score: null, winner: null, status: 'scheduled' }
-    ],
-    quarterfinal: [
-      { team1: null, team2: null, team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: null, team2: null, team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: null, team2: null, team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
-      { team1: null, team2: null, team1Score: null, team2Score: null, winner: null, status: 'scheduled' }
-    ],
+    round16,
+    quarterfinal,
     semifinal: [
       { team1: null, team2: null, team1Score: null, team2Score: null, winner: null, status: 'scheduled' },
       { team1: null, team2: null, team1Score: null, team2Score: null, winner: null, status: 'scheduled' }
