@@ -70,8 +70,9 @@ function calculateTeamPower(user) {
   if (style.counter_attack) tacticBonus += 3;
   if (style.passing) tacticBonus += 4;
   if (style.dribbling) tacticBonus += 3;
-  if (user.squad?.specialRoles?.captain &&
-      fieldPlayers.some((item) => toId(item.playerId) === toId(user.squad.specialRoles.captain))) {
+  const captainValue = user.squad?.specialRoles?.captain;
+  const captainId = toId(captainValue?._id || captainValue?.playerId || captainValue);
+  if (captainId && fieldPlayers.some((item) => toId(item.playerId) === captainId)) {
     tacticBonus += 2;
   }
   return { basePower, tacticBonus, teamPower: basePower + tacticBonus };
