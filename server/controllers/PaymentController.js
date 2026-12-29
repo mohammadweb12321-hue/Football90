@@ -8,14 +8,14 @@ class PaymentController {
 
   static async createPayment(req, res) {
     try {
-      const { packageId, mobile, email } = req.body || {};
+      const { packageId, mobile, phone, email } = req.body || {};
       const userId = req.user?.id || req.user?._id;
       if (!userId) return res.status(401).json({ success: false, message: 'احراز هویت لازم است' });
       if (packageId === undefined || packageId === null || packageId === '') {
         return res.status(400).json({ success: false, message: 'شناسه پکیج الزامی است' });
       }
 
-      const result = await PaymentService.createPaymentRequest(userId, packageId, mobile, email);
+      const result = await PaymentService.createPaymentRequest(userId, packageId, mobile || phone || null, email || null);
       return res.json({ success: true, ...result });
     } catch (error) {
       console.error('Create payment error:', error.message);
@@ -30,6 +30,9 @@ class PaymentController {
       const status = params?.Status || params?.status;
       const result = await PaymentService.verifyPayment(authority, status);
 
+      if (req.method === 'POST') {
+        return res.json({ success: true, ...result });
+      }
       return res.status(200).send(`<!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نتیجه پرداخت</title></head>
 <body style="font-family:Tahoma,Arial;text-align:center;padding:40px">
@@ -40,6 +43,9 @@ class PaymentController {
 </body></html>`);
     } catch (error) {
       console.error('Verify payment error:', error.message);
+      if (req.method === 'POST') {
+        return res.status(400).json({ success: false, message: error.message || 'تأیید پرداخت ناموفق بود' });
+      }
       return res.status(400).send(`<!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خطا در پرداخت</title></head>
 <body style="font-family:Tahoma,Arial;text-align:center;padding:40px">
