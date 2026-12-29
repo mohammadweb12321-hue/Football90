@@ -137,8 +137,10 @@ const userSchema = new mongoose.Schema({
 
 // محاسبه قدرت تیم
 userSchema.pre('save', function(next) {
-  if (this.players.length > 0) {
-    const totalPower = this.players.reduce((sum, player) => sum + player.overall, 0);
+  // فقط هنگام تغییر فهرست بازیکنان، قدرت پایه تیم را دوباره محاسبه کن.
+  // در غیر این صورت قدرتی که از ترکیب و تاکتیک اعمال شده نباید بازنویسی شود.
+  if (this.isModified('players') && this.players.length > 0) {
+    const totalPower = this.players.reduce((sum, player) => sum + (Number(player.overall) || 0), 0);
     this.teamPower = Math.round(totalPower / this.players.length);
   }
   next();
