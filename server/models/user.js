@@ -133,6 +133,7 @@ const userSchema = new mongoose.Schema({
   processedLeagueMatchIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Match' }],
   processedMatchIncomeKeys: [{ type: String }],
   processedPurchaseIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Purchase' }],
+  processedOfferIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Offer' }],
   
   settings: {
     teamNameChanged: { type: Boolean, default: false }
