@@ -711,6 +711,7 @@ function generateBasePlayers() {
 
 // احراز هویت واقعی
 app.use('/api/auth', authRoutes);
+app.use('/api/upload', require('./routes/upload'));
 
 // امکانات و کمپ جوانان (واقعی)
 app.use('/api/facilities', require('./routes/facilities'));
